@@ -22,13 +22,13 @@ Exit code 2 means text overflowed (or a key is missing): shorten and re-render.
 Sample specs and renders are in `templates/samples/`.
 
 ### CEI Career Spotlight spec
-`category` (career field as the site labels it), `career`, `tagline` (≤ ~45 chars), `summary` (one sentence, ≤ ~140 chars),
+`hook` (opening question or problem aimed at the reader, ≤ ~60 chars), `category` (career field as the site labels it), `career`, `summary` (one sentence, ≤ ~140 chars),
 `median_pay`, `growth_label` (e.g. "Growth 2025–35"), `growth`, `time_to_train` (≤ ~32 chars),
 `bullets` (exactly 3 duties, ≤ ~48 chars each), `source_note`. All figures must come from the career's page on cei.ictraining.us.
 
 ### LJ Web Management spec
 `kind` (`tip` = numbered steps, `service` = check marks), `eyebrow` (e.g. "Automation idea" / "What we build"),
-`headline` (≤ ~55 chars), `subhead` (≤ ~110 chars), `points` (exactly 3, ≤ ~42 chars each), `cta` (≤ ~30 chars).
+`hook` (the reader's problem, as a question or blunt statement, ≤ ~50 chars), `fix` (one sentence on what solves it, ≤ ~80 chars), `points` (exactly 3, ≤ ~42 chars each), `cta` (≤ ~30 chars).
 All claims must come from ljwebmanagement.com.
 
 Fonts (Inter, Sora, Source Serif 4, JetBrains Mono) are SIL Open Font License, from Fontsource.
