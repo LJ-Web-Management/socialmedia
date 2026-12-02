@@ -19,11 +19,12 @@ body{background:var(--night);color:var(--text);font-family:var(--sans);-webkit-f
 .brand img{width:76px;height:76px;display:block}
 .brand .n{font:700 30px/1.1 var(--display);color:#fff}
 .brand .n span{display:block;font:600 18px/1.3 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
-.eyebrow{position:relative;display:inline-flex;align-items:center;gap:14px;margin-top:96px;font:700 22px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--cyan);white-space:nowrap}
+.eyebrow{position:relative;display:inline-flex;align-items:center;gap:14px;margin-top:84px;font:700 22px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--cyan);white-space:nowrap}
 .eyebrow::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--cyan);box-shadow:0 0 16px rgba(30,180,230,.9)}
 h1{position:relative;font:700 82px/1.08 var(--display);letter-spacing:-.025em;color:#fff;margin-top:26px;max-height:270px;overflow:hidden}
-.sub{position:relative;font:400 31px/1.42 var(--sans);color:#b8c2d2;margin-top:26px;max-height:134px;overflow:hidden}
-.points{position:relative;list-style:none;margin-top:64px;counter-reset:p}
+.fix{position:relative;margin-top:34px;font:700 20px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--cyan)}
+.sub{position:relative;font:500 32px/1.4 var(--sans);color:#dbe3ee;margin-top:12px;max-height:134px;overflow:hidden}
+.points{position:relative;list-style:none;margin-top:44px;counter-reset:p}
 .points li{position:relative;counter-increment:p;display:flex;align-items:center;min-height:118px;padding:20px 28px 20px 110px;margin-top:18px;border:1px solid #22314a;border-radius:18px;background:rgba(18,40,75,.55);font:500 29px/1.3 var(--sans);color:#fff;white-space:nowrap;overflow:hidden}
 .points li::before{content:counter(p,decimal-leading-zero);position:absolute;left:28px;top:50%;transform:translateY(-50%);font:700 30px/1 var(--mono);color:var(--cyan)}
 .kind-service .points li::before{content:"";width:30px;height:16px;left:36px;margin-top:-6px;border-left:5px solid var(--cyan);border-bottom:5px solid var(--cyan);transform:translateY(-50%) rotate(-45deg)}
@@ -37,8 +38,9 @@ h1{position:relative;font:700 82px/1.08 var(--display);letter-spacing:-.025em;co
   <div class="grid"></div>
   <div class="brand"><img src="brand/lj-logo.png" alt=""><div class="n">LJ Web Management<span>Custom business automation</span></div></div>
   <div class="eyebrow" data-key="eyebrow" data-fit></div>
-  <h1 data-key="headline" data-fit></h1>
-  <p class="sub" data-key="subhead" data-fit></p>
+  <h1 data-key="hook" data-fit></h1>
+  <div class="fix">The fix</div>
+  <p class="sub" data-key="fix" data-fit></p>
   <ul class="points" data-list="points" data-count="3"></ul>
   <div class="foot"><b data-key="cta" data-fit></b><span>Link in bio</span></div>
 </div>

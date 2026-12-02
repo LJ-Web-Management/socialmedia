@@ -20,8 +20,9 @@ body{background:var(--paper);color:var(--text);font-family:var(--sans);-webkit-f
 .tag::before{content:"";width:14px;height:14px;background:var(--gold)}
 .main{flex:1;padding:56px 72px 54px;display:flex;flex-direction:column;justify-content:space-between;min-height:0}
 .eyebrow{font:700 22px/1.2 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--teal);margin-bottom:18px;white-space:nowrap;overflow:hidden}
-h1{font:700 96px/1.04 var(--serif);color:var(--navy);letter-spacing:-.015em;max-height:204px;overflow:hidden}
-.tagline{font:italic 500 38px/1.25 var(--serif);color:var(--teal);margin-top:14px;white-space:nowrap;overflow:hidden}
+h1{font:700 92px/1.04 var(--serif);color:var(--navy);letter-spacing:-.015em;max-height:204px;overflow:hidden}
+.hook{font:italic 600 50px/1.16 var(--serif);color:var(--teal);max-height:118px;overflow:hidden;margin-bottom:26px}
+.meet{font:700 22px/1.2 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
 .summary{font:400 30px/1.45 var(--sans);color:var(--text);margin-top:26px;max-height:132px;overflow:hidden}
 .stats{display:grid;grid-template-columns:1.15fr 1fr 1.15fr;gap:0;background:var(--navy);border-radius:18px;overflow:hidden}
 .stat{padding:28px 26px 30px;border-left:1px solid rgba(255,255,255,.14);min-width:0}
@@ -48,9 +49,9 @@ h1{font:700 96px/1.04 var(--serif);color:var(--navy);letter-spacing:-.015em;max-
   <div class="top"><img src="brand/cei-logo.png" alt=""><div class="tag">Career Spotlight</div></div>
   <div class="main">
     <div class="head">
+    <div class="hook" data-key="hook" data-fit></div>
     <div class="eyebrow" data-key="category" data-fit></div>
     <h1 data-key="career" data-fit></h1>
-    <div class="tagline" data-key="tagline" data-fit></div>
     <p class="summary" data-key="summary" data-fit></p>
     </div>
     <div class="stats">
