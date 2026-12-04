@@ -5,7 +5,9 @@ Public hosting for social media images and videos (raw links used by posting aut
 - `ai-skills/reels-2026-11/` — 10 AI-Skills.work Reels/Shorts (1080x1920, 18s) + captions
 - `cei/instagram/` — Career Education Institute Instagram images, `YYYY-MM-DD-career-slug.png`
 - `lj-web-management/instagram/` — LJ Web Management Instagram images, `YYYY-MM-DD-topic-slug.png`
-- `templates/` — approved Instagram image templates (1080x1350)
+- `daily/YYYY-MM-DD/` — daily problem/fix Reels/Shorts for all 4 brands (made by the scheduled task)
+- `automation/` — daily posting playbook (`daily-posting.md`) and `post-log.csv`
+- `templates/` — approved Instagram image templates (1080x1350) and the Reel template (`reel.html`, 1080x1920)
 
 Never delete or rename published images: scheduled posts load them by URL.
 
@@ -20,6 +22,14 @@ python3 templates/render.py lj-automation spec.json lj-web-management/instagram/
 
 Exit code 2 means text overflowed (or a key is missing): shorten and re-render.
 Sample specs and renders are in `templates/samples/`.
+
+## Rendering a Reel
+
+```
+python3 templates/render_reel.py spec.json daily/2026-12-04/lj-missed-calls.mp4
+```
+
+Brands: `ai-skills`, `cei`, `lj`, `ict`. Keys and length limits are in the script's docstring; a sample is `templates/samples/reel-lj.json`. Writes the MP4 and `<name>-cover.jpg`.
 
 ### CEI Career Spotlight spec
 `hook` (opening question or problem aimed at the reader, ≤ ~60 chars), `category` (career field as the site labels it), `career`, `summary` (one sentence, ≤ ~140 chars),
