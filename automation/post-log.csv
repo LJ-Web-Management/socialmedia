@@ -11,3 +11,15 @@ date,brand,platform,topic,status,post_id_or_url,notes
 2026-12-04,lj,linkedin,lead-follow-up,posted,urn:li:share:7534671906336333826,
 2026-12-04,lj,instagram,lead-follow-up,posted,18122917051764999,reel
 2026-12-04,lj,youtube,lead-follow-up,posted,https://www.youtube.com/watch?v=L__V07cD34o,short; account 151440
+2026-12-05,ict,linkedin,one-standard-many-vendors,posted,urn:li:share:7535034259531673600,
+2026-12-05,ict,instagram,one-standard-many-vendors,posted,18103357286544804,reel
+2026-12-05,ict,youtube,one-standard-many-vendors,error: quota,,Windsor daily YouTube upload capacity used up; account 151445 (channel title Industrial Certified Training); not retried
+2026-12-05,cei,linkedin,salary-before-training,posted,urn:li:share:7535034264631947264,
+2026-12-05,cei,instagram,salary-before-training,posted,18132496762849802,reel
+2026-12-05,cei,youtube,salary-before-training,error: quota,,Windsor daily YouTube upload capacity used up; account 151441 (channel title Career Education Institute); not retried
+2026-12-05,ai-skills,linkedin,meeting-summaries,posted,urn:li:share:7535034270378029057,
+2026-12-05,ai-skills,instagram,meeting-summaries,posted,18053833268818572,reel
+2026-12-05,ai-skills,youtube,meeting-summaries,error: quota,,Windsor daily YouTube upload capacity used up; account 151160 (channel title AI Skills); not retried
+2026-12-05,lj,linkedin,appointment-reminders,posted,urn:li:share:7535034275432267776,
+2026-12-05,lj,instagram,appointment-reminders,posted,17909177883448203,reel
+2026-12-05,lj,youtube,appointment-reminders,error: quota,,Windsor daily YouTube upload capacity used up; account 151440 (channel title LJ Web Management); not retried
