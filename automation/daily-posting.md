@@ -78,6 +78,7 @@ CTA: book a free consultation, ROI calculator, AI Readiness Assessment, call (87
    with status `posted` for a brand/platform, don't post that one again.
 3. For each brand, write a reel spec (see `templates/render_reel.py` for keys and limits), then
    `python3 templates/render_reel.py spec.json daily/YYYY-MM-DD/<brand>-<topic-slug>.mp4`.
+   This makes an animated 18 s Reel with music (about a minute per reel).
    Exit code 2 = text too long: shorten and render again. Look at the cover JPG before using it.
 4. Commit the videos, covers and specs; `git push`. Then check each raw URL with
    `curl -sI` until it returns 200:

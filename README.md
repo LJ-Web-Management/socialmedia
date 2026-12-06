@@ -7,7 +7,7 @@ Public hosting for social media images and videos (raw links used by posting aut
 - `lj-web-management/instagram/` — LJ Web Management Instagram images, `YYYY-MM-DD-topic-slug.png`
 - `daily/YYYY-MM-DD/` — daily problem/fix Reels/Shorts for all 4 brands (made by the scheduled task)
 - `automation/` — daily posting playbook (`daily-posting.md`) and `post-log.csv`
-- `templates/` — approved Instagram image templates (1080x1350) and the Reel template (`reel.html`, 1080x1920, light style with per-brand colors; the older dark version is `reel-dark.html`)
+- `templates/` — approved Instagram image templates (1080x1350) and the Reel templates (`reel-motion.html`, the animated one used by `render_reel.py`; `reel.html`, the old still version; `reel-dark.html`, older dark style)
 
 Never delete or rename published images: scheduled posts load them by URL.
 
@@ -30,6 +30,8 @@ python3 templates/render_reel.py spec.json daily/2026-12-04/lj-missed-calls.mp4
 ```
 
 Brands: `ai-skills`, `cei`, `lj`, `ict`. Keys and length limits are in the script's docstring; a sample is `templates/samples/reel-lj.json`. Writes the MP4 and `<name>-cover.jpg`.
+
+Reels are fully animated (18 s, 30 fps): kinetic word-by-word text, step cards flying in and ticking off, a self-drawing check ring with confetti, a pulsing call-to-action button, whip transitions and a constantly moving background. The animation lives in `templates/reel-motion.html` (`REEL.seek(t)` draws any moment) and the soundtrack is an original 120 BPM track synthesised by `templates/reel_music.py` (per-brand key and sound, whooshes/blips/ding synced to the animation, normalised to −14 LUFS). Rendering takes about a minute per reel. The old still-image version is `templates/render_reel_static.py`.
 
 ### CEI Career Spotlight spec
 `hook` (opening question or problem aimed at the reader, ≤ ~60 chars), `category` (career field as the site labels it), `career`, `summary` (one sentence, ≤ ~140 chars),

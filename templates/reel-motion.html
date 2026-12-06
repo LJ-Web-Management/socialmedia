@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Problem / fix motion reel (1080x1920)</title>
+<!--
+  Fully animated version of reel.html. Every frame is drawn by REEL.seek(t), a pure function
+  of time, so render_reel.py can step through it frame by frame (no CSS transitions or
+  animations anywhere: they would run on wall-clock time and make frames non-deterministic).
+  Beat grid: 120 BPM (one beat = 0.5 s), matching the music made by reel_music.py.
+  Scenes: 0-4 s problem, 4-10 s fix + steps, 10-14 s result, 14-18 s call to action.
+-->
+<style>
+@font-face{font-family:"Sora";font-weight:100 800;src:url(fonts/sora.woff2) format("woff2")}
+@font-face{font-family:"Inter";font-weight:100 900;src:url(fonts/inter.woff2) format("woff2")}
+@font-face{font-family:"Source Serif 4";font-weight:200 900;src:url(fonts/source-serif-4.woff2) format("woff2")}
+@font-face{font-family:"JetBrains Mono";font-weight:700;src:url(fonts/jetbrains-mono-700.woff2) format("woff2")}
+
+body[data-brand="ai-skills"]{--bg:#F4F8FC;--bg2:#EAF4F9;--ink:#0B2545;--muted:#5A6A7D;--accent:#2FA7AA;--tri:#8ED6D3;--hl:rgba(127,209,199,.6);--pill:#E1F3F2;--c3:#F2B33D;--display:"Sora","Inter",sans-serif}
+body[data-brand="cei"]{--bg:#FBF9F4;--bg2:#F3EDDF;--ink:#0F2A52;--muted:#5E6676;--accent:#C98F16;--tri:#EBCB7E;--hl:rgba(243,200,103,.65);--pill:#F6ECD3;--c3:#1D8A99;--display:"Source Serif 4",Georgia,serif}
+body[data-brand="ict"]{--bg:#F6F7F9;--bg2:#ECEFF3;--ink:#0E1E33;--muted:#58657A;--accent:#E09D00;--tri:#F5CD6B;--hl:rgba(242,169,0,.5);--pill:#FBEFCF;--c3:#3B5B85;--display:"Sora","Inter",sans-serif}
+body[data-brand="lj"]{--bg:#F3F8FC;--bg2:#E5F2FA;--ink:#081426;--muted:#56657A;--accent:#1499C9;--tri:#86D3EE;--hl:rgba(30,180,230,.42);--pill:#DDF1FA;--c3:#F2B33D;--display:"Sora","Inter",sans-serif}
+
+*{box-sizing:border-box;margin:0;padding:0;transition:none!important;animation:none!important}
+html,body{width:1080px;height:1920px;overflow:hidden}
+body{position:relative;font-family:"Inter",sans-serif;-webkit-font-smoothing:antialiased;color:var(--ink);
+  background:linear-gradient(180deg,var(--bg) 0%,var(--bg) 55%,var(--bg2) 100%)}
+
+/* ---------- always-moving background ---------- */
+.blob{position:absolute;width:1100px;height:1100px;margin:-550px 0 0 -550px;border-radius:50%;will-change:transform}
+.blob.b1{background:radial-gradient(closest-side,color-mix(in srgb,var(--tri) 60%,transparent),transparent)}
+.blob.b2{background:radial-gradient(closest-side,color-mix(in srgb,var(--accent) 22%,transparent),transparent)}
+.blob.b3{background:radial-gradient(closest-side,color-mix(in srgb,var(--c3) 18%,transparent),transparent)}
+.grid{position:absolute;left:0;right:0;top:0;height:900px;
+  background-image:linear-gradient(color-mix(in srgb,var(--ink) 6%,transparent) 2px,transparent 2px),linear-gradient(90deg,color-mix(in srgb,var(--ink) 6%,transparent) 2px,transparent 2px);
+  background-size:84px 84px;-webkit-mask-image:linear-gradient(180deg,#000 0%,transparent 100%)}
+.bigring{position:absolute;left:-300px;bottom:-300px;width:960px;height:960px;border-radius:50%;
+  border:4px dashed color-mix(in srgb,var(--accent) 22%,transparent);box-shadow:0 0 0 90px color-mix(in srgb,var(--accent) 3%,transparent)}
+.bigring.r2{left:auto;bottom:auto;right:-380px;top:-380px;width:760px;height:760px;border-style:dotted;border-width:6px}
+canvas{position:absolute;left:0;top:0;width:1080px;height:1920px}
+
+/* ---------- persistent chrome ---------- */
+.progress{position:absolute;top:84px;left:80px;right:80px;display:flex;gap:14px;z-index:6}
+.progress .seg{flex:1;height:10px;border-radius:5px;background:color-mix(in srgb,var(--ink) 12%,transparent);overflow:hidden}
+.progress .fill{height:100%;width:0;background:var(--accent);border-radius:5px}
+.brand{position:absolute;top:140px;left:0;right:0;height:96px;display:flex;align-items:center;justify-content:center;gap:18px;white-space:nowrap;z-index:6}
+.brand img{height:96px;display:none}
+.brand .word{font:800 50px/1 var(--display);letter-spacing:-.02em;color:var(--ink)}
+body[data-brand="lj"] .brand img.lj{display:block}
+body[data-brand="lj"] .brand .word{font:800 42px/1 "Sora",sans-serif}
+body[data-brand="cei"] .brand img.cei{display:block;height:150px}
+body[data-brand="cei"] .brand .word{display:none}
+body[data-brand="ict"] .brand .word::before{content:"";display:inline-block;width:30px;height:30px;margin-right:16px;background:var(--accent);transform:rotate(45deg);vertical-align:3px}
+
+/* ---------- scenes ---------- */
+.scene{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:300px 80px 360px;text-align:center;opacity:0;z-index:4;transform-origin:50% 45%}
+.w{display:inline-block;will-change:transform}
+.tag{position:relative;display:inline-block;padding:18px 34px;border-radius:999px;background:var(--pill);font:700 32px/1 "JetBrains Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--ink)}
+.tag .dot{display:inline-block;width:18px;height:18px;border-radius:50%;background:var(--accent);margin-right:16px;vertical-align:1px}
+h1{position:relative;margin-top:56px;font:800 128px/1.06 var(--display);letter-spacing:-.035em;max-height:680px;overflow:hidden;padding:0 10px}
+body[data-brand="cei"] h1,body[data-brand="cei"] h2,body[data-brand="cei"] .result{font-weight:800;letter-spacing:-.02em}
+h1 em,h2 em,.result em{font-style:normal;background-image:linear-gradient(180deg,transparent 64%,var(--hl) 64%,var(--hl) 94%,transparent 94%);
+  background-repeat:no-repeat;background-size:0% 100%;background-position:0 0;padding:0 .06em}
+.sub{position:relative;margin-top:56px;font:500 48px/1.4 "Inter",sans-serif;color:var(--muted);max-height:210px;overflow:hidden}
+
+h2{position:relative;margin-top:50px;font:800 100px/1.1 var(--display);letter-spacing:-.03em;max-height:340px;overflow:hidden;padding:0 10px}
+.steps{position:relative;list-style:none;margin-top:56px;width:100%;text-align:left}
+.steps li{display:flex;align-items:center;min-height:164px;margin-top:28px;padding:28px 120px 28px 160px;position:relative;border-radius:30px;background:#fff;
+  border:3px solid color-mix(in srgb,var(--ink) 7%,transparent);box-shadow:0 14px 34px color-mix(in srgb,var(--ink) 9%,transparent);font:600 46px/1.28 "Inter",sans-serif;color:var(--ink)}
+.steps li .txt{display:block;max-height:180px;overflow:hidden}
+.steps li .num{position:absolute;left:34px;top:50%;margin-top:-45px;width:90px;height:90px;border-radius:22px;display:grid;place-items:center;
+  background:color-mix(in srgb,var(--ink) 5%,#fff);border:3px solid color-mix(in srgb,var(--ink) 8%,transparent);color:var(--muted);font:800 42px/1 "Sora",sans-serif}
+.steps li .tick{position:absolute;right:38px;top:50%;width:64px;height:64px;margin-top:-32px;border-radius:50%;transform:scale(0);
+  background:var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/40px no-repeat}
+.steps li.active{border-color:var(--accent);background:color-mix(in srgb,var(--tri) 16%,#fff)}
+.steps li.active .num,.steps li.done .num{background:var(--accent);border-color:var(--accent);color:#fff}
+.steps li.done{border-color:color-mix(in srgb,var(--accent) 45%,transparent)}
+
+.ringwrap{position:relative;width:340px;height:340px}
+.ringwrap svg{width:100%;height:100%;overflow:visible}
+.ringwrap .track{fill:none;stroke:color-mix(in srgb,var(--ink) 8%,transparent);stroke-width:26}
+.ringwrap .arc{fill:none;stroke:url(#rg);stroke-width:26;stroke-linecap:round}
+.ringwrap .tickp{fill:none;stroke:var(--ink);stroke-width:24;stroke-linecap:round;stroke-linejoin:round}
+.result{position:relative;margin-top:90px;font:800 118px/1.08 var(--display);letter-spacing:-.03em;max-height:520px;overflow:hidden;padding:0 10px}
+
+.big{position:relative;font:800 150px/1 var(--display);letter-spacing:-.04em;padding:0 10px}
+body[data-brand="cei"] .big,body[data-brand="ict"] .big{font-size:108px;line-height:1.06;letter-spacing:-.03em}
+body[data-brand="lj"] .big{font-size:124px;line-height:1.04}
+.tagline{position:relative;margin-top:34px;display:inline-block;max-width:100%;padding:16px 30px;border-radius:999px;background:var(--ink);color:#fff;font:700 34px/1.25 "Inter",sans-serif}
+.cta{position:relative;margin-top:100px;font:800 80px/1.15 var(--display);letter-spacing:-.02em;max-height:200px;overflow:hidden;padding:0 10px}
+.btnwrap{position:relative;margin-top:64px}
+.btn{position:relative;display:inline-flex;align-items:center;gap:22px;padding:38px 64px;border-radius:999px;background:var(--ink);color:#fff;font:800 56px/1 "Sora",sans-serif;white-space:nowrap;box-shadow:0 18px 40px color-mix(in srgb,var(--ink) 22%,transparent)}
+.btn .arr{display:inline-block;width:0;height:0;border-left:26px solid var(--tri);border-top:16px solid transparent;border-bottom:16px solid transparent}
+.ripple{position:absolute;inset:0;border-radius:999px;border:6px solid var(--accent);opacity:0}
+.small{position:relative;margin-top:44px;font:600 38px/1.3 "Inter",sans-serif;color:var(--muted)}
+
+/* ---------- whip transition ---------- */
+.wipe{position:absolute;top:-40px;height:2000px;width:1700px;left:2000px;z-index:9;transform:skewX(-12deg)}
+.wipe.w1{background:var(--accent)}
+.wipe.w2{background:var(--ink)}
+</style>
+</head>
+<body data-brand="ai-skills">
+
+<div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+<div class="grid"></div>
+<div class="bigring"></div><div class="bigring r2"></div>
+<canvas id="bg" width="1080" height="1920"></canvas>
+
+<div class="progress"><div class="seg"><div class="fill"></div></div><div class="seg"><div class="fill"></div></div><div class="seg"><div class="fill"></div></div><div class="seg"><div class="fill"></div></div></div>
+<div class="brand"><img class="lj" src="brand/lj-logo.png" alt=""><img class="cei" src="brand/cei-logo.png" alt=""><span class="word" data-key="brand_name"></span></div>
+
+<section class="scene" id="s1">
+  <div class="tag"><span class="dot"></span>The problem</div>
+  <h1 data-html="hook" data-fit></h1>
+  <p class="sub" data-key="detail" data-fit></p>
+</section>
+
+<section class="scene" id="s2">
+  <div class="tag"><span class="dot"></span>The fix</div>
+  <h2 data-html="fix" data-fit></h2>
+  <ol class="steps" data-list="steps"></ol>
+</section>
+
+<section class="scene" id="s3">
+  <div class="ringwrap"><svg viewBox="0 0 340 340">
+    <defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--tri)"/><stop offset="1" style="stop-color:var(--accent)"/></linearGradient></defs>
+    <circle class="track" cx="170" cy="170" r="142"/>
+    <circle class="arc" cx="170" cy="170" r="142" transform="rotate(-90 170 170)"/>
+    <path class="tickp" d="M108 176 L152 218 L236 126"/>
+  </svg></div>
+  <p class="result" data-html="result" data-fit></p>
+</section>
+
+<section class="scene" id="s4">
+  <div class="big" data-key="brand_name" data-fit></div>
+  <p class="tagline" data-key="tagline"></p>
+  <p class="cta" data-key="cta" data-fit></p>
+  <div class="btnwrap"><div class="ripple"></div><div class="ripple"></div><div class="btn"><span data-key="url"></span><span class="arr"></span></div></div>
+  <p class="small" data-key="small"></p>
+</section>
+
+<div class="wipe w1"></div><div class="wipe w2"></div>
+
+<script>
+window.REEL = (() => {
+  const DUR = 18, BEAT = 0.5, FPS = 30;
+  const B = [0, 4, 10, 14, 18];                 // scene boundaries (s)
+  const STEP = [5.0, 6.1, 7.2], STEP_DONE = [6.1, 7.2, 8.3];
+  const RING_DONE = 10.95, BTN_POP = 15.55;
+  const REST = [3.6, 9.6, 13.6, 17.6];          // a time when each scene is fully revealed
+  const COVER = 3.0;
+
+  const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+  const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+  const P = (t, s, d) => clamp((t - s) / d);
+  const outCubic = x => 1 - Math.pow(1 - x, 3);
+  const inCubic = x => x * x * x;
+  const inOut = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+  const outBack = x => { const c1 = 1.9, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
+  const pulse = t => t < 0 ? 0 : Math.exp(-((t % BEAT) / BEAT) * 7);   // 1 on each beat, decays
+  let seed = 11;
+  const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+
+  const S = {};     // element refs
+  let C = {}, ctx, tris = [], dots = [], burst = [], burst2 = [], rain = [];
+
+  function esc(s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+
+  function split(el) {
+    const out = [];
+    const walk = node => [...node.childNodes].forEach(ch => {
+      if (ch.nodeType === 3) {
+        const frag = document.createDocumentFragment();
+        ch.textContent.split(/(\s+)/).forEach(p => {
+          if (!p) return;
+          if (/^\s+$/.test(p)) frag.appendChild(document.createTextNode(' '));
+          else { const s = document.createElement('span'); s.className = 'w'; s.textContent = p; frag.appendChild(s); out.push(s); }
+        });
+        ch.replaceWith(frag);
+      } else if (ch.nodeType === 1) walk(ch);
+    });
+    walk(el);
+    return out;
+  }
+
+  function fill(spec) {
+    const errors = [];
+    const need = k => { if (!(k in spec) || String(spec[k]).trim() === '') errors.push('missing key: ' + k); };
+    $$('[data-key]').forEach(el => { need(el.dataset.key); el.textContent = spec[el.dataset.key] == null ? '' : String(spec[el.dataset.key]); });
+    $$('[data-html]').forEach(el => { need(el.dataset.html); el.innerHTML = esc(String(spec[el.dataset.html] || '')).replace(/\*([^*]+)\*/g, '<em>$1</em>'); });
+    const steps = Array.isArray(spec.steps) ? spec.steps : [];
+    if (steps.length !== 3) errors.push('steps needs exactly 3 items, got ' + steps.length);
+    const ol = $('.steps'); ol.innerHTML = '';
+    steps.forEach((s, i) => ol.insertAdjacentHTML('beforeend', `<li><span class="num">${i + 1}</span><span class="txt" data-fit data-key="steps">${esc(String(s))}</span><span class="tick"></span></li>`));
+    return errors;
+  }
+
+  function init() {
+    S.scenes = $$('.scene');
+    S.tags = $$('.tag');
+    S.h1 = split($('h1')); S.h1em = $$('h1 em');
+    S.sub = split($('.sub'));
+    S.h2 = split($('h2')); S.h2em = $$('h2 em');
+    S.cards = $$('.steps li');
+    S.ring = $('.ringwrap'); S.arc = $('.arc'); S.tick = $('.tickp');
+    S.arcLen = 2 * Math.PI * 142; S.tickLen = S.tick.getTotalLength();
+    S.arc.style.strokeDasharray = S.arcLen; S.tick.style.strokeDasharray = S.tickLen;
+    S.res = split($('.result')); S.resem = $$('.result em');
+    S.big = split($('.big')); S.tagline = $('.tagline');
+    S.cta = split($('.cta')); S.btn = $('.btn'); S.arr = $('.arr'); S.rip = $$('.ripple'); S.small = $('.small');
+    S.fills = $$('.progress .fill'); S.brand = $('.brand');
+    S.blobs = $$('.blob'); S.grid = $('.grid'); S.rings = $$('.bigring');
+    S.wipes = $$('.wipe');
+    const cs = getComputedStyle(document.body);
+    ['ink', 'accent', 'tri', 'c3', 'muted'].forEach(k => C[k] = cs.getPropertyValue('--' + k).trim());
+    ctx = $('#bg').getContext('2d');
+
+    // measure burst origins with everything at rest
+    S.scenes.forEach(s => s.style.opacity = 0);
+    const rr = S.ring.getBoundingClientRect(); S.ringC = [rr.left + rr.width / 2, rr.top + rr.height / 2];
+    const br = S.btn.getBoundingClientRect(); S.btnC = [br.left + br.width / 2, br.top + br.height / 2];
+
+    const pal = [C.ink, C.accent, C.c3, C.tri];
+    // background triangles hugging the edges
+    const TRI = [[60, 330, 150], [930, 380, 110], [850, 470, 70], [10, 1180, 120], [1010, 1050, 64], [80, 1560, 90],
+                 [930, 1680, 220], [520, 290, 46], [990, 1820, 90], [40, 820, 60], [1000, 760, 84], [300, 1800, 70]];
+    tris = TRI.map(([x, y, s], i) => ({ x, y, s, r: rnd() * 360, spin: (rnd() < .5 ? -1 : 1) * (8 + rnd() * 18),
+      ph: rnd() * 6.3, ph2: rnd() * 6.3, a: .35 + rnd() * .4, c: i % 4 === 3 ? C.accent : C.tri }));
+    dots = Array.from({ length: 34 }, (_, i) => ({ x: rnd() * 1080, y: rnd() * 2000, r: 4 + rnd() * 9, v: 40 + rnd() * 90,
+      ph: rnd() * 6.3, a: .18 + rnd() * .35, c: pal[i % 4] }));
+    const mk = (n, spMin, spMax, up) => Array.from({ length: n }, (_, i) => {
+      const ang = up ? ((i % 2 ? 0 : Math.PI) + (rnd() - .5) * 1.1 - (i % 2 ? .35 : -.35)) : rnd() * Math.PI * 2;
+      const sp = spMin + rnd() * (spMax - spMin);
+      return { vx: Math.cos(ang) * sp, vy: Math.sin(ang) * sp - (up ? 0 : 450), w: 12 + rnd() * 16, h: 0, shape: i % 3,
+        rot: rnd() * 6.3, spin: (rnd() - .5) * 16, ph: rnd() * 6.3, c: pal[i % 4] };
+    });
+    burst = mk(110, 700, 1900, false); burst.forEach(p => p.h = p.shape === 0 ? p.w * 2 : p.w);
+    burst2 = mk(46, 600, 1400, true); burst2.forEach(p => p.h = p.shape === 0 ? p.w * 2 : p.w);
+    rain = Array.from({ length: 44 }, (_, i) => ({ x: rnd() * 1080, y0: -80 - rnd() * 1900, v: 260 + rnd() * 260, w: 10 + rnd() * 14,
+      shape: i % 3, rot: rnd() * 6.3, spin: (rnd() - .5) * 6, ph: rnd() * 6.3, c: pal[i % 4] }));
+    rain.forEach(p => p.h = p.shape === 0 ? p.w * 2.1 : p.w);
+  }
+
+  // ---- helpers for element animation ----
+  function words(ws, t, start, stagger, opt = {}) {
+    const dur = opt.dur || .45, rise = opt.rise == null ? 70 : opt.rise, idle = !opt.rest;
+    ws.forEach((w, i) => {
+      const s = start + i * stagger, p = P(t, s, dur);
+      const e = opt.soft ? outCubic(p) : outBack(p);
+      const bob = idle && p >= 1 ? Math.sin(t * 2.6 + i * .8) * 4 : 0;
+      w.style.opacity = clamp(p * 2.5);
+      w.style.transform = (p >= 1 && !bob) ? '' :
+        `translateY(${((1 - e) * rise + bob).toFixed(2)}px) scale(${opt.soft ? 1 : (.55 + .45 * e).toFixed(4)}) rotate(${opt.soft ? 0 : ((1 - e) * -9).toFixed(2)}deg)`;
+    });
+    return start + (ws.length - 1) * stagger + dur;   // time when the last word lands
+  }
+  function sweep(ems, t, start, dur = .45) { ems.forEach((em, i) => em.style.backgroundSize = `${(outCubic(P(t, start + i * .15, dur)) * 100).toFixed(2)}% 100%`); }
+  function pop(el, t, start, dur = .45, extra = '') {
+    const p = P(t, start, dur), e = outBack(p);
+    el.style.opacity = clamp(p * 3);
+    el.style.transform = `translateY(${((1 - e) * -40).toFixed(2)}px) scale(${(.5 + .5 * e).toFixed(4)}) ${extra}`;
+  }
+
+  function drawPiece(p, x, y, a) {
+    ctx.save(); ctx.translate(x, y); ctx.rotate(p.rot); ctx.globalAlpha = a; ctx.fillStyle = p.c;
+    if (p.shape === 2) { ctx.beginPath(); ctx.arc(0, 0, p.w / 2, 0, 6.283); ctx.fill(); }
+    else if (p.shape === 1) { ctx.beginPath(); ctx.moveTo(-p.w / 2, -p.w / 2); ctx.lineTo(p.w / 2, 0); ctx.lineTo(-p.w / 2, p.w / 2); ctx.fill(); }
+    else { ctx.scale(1, Math.cos(p.ph) * .5 + .7); ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); }
+    ctx.restore();
+  }
+  function drawBurst(set, t, t0, [ox, oy], life) {
+    const dt = t - t0; if (dt < 0 || dt > life) return;
+    const k = 2.3, g = 1500, vt = g / k, f = (1 - Math.exp(-k * dt)) / k;
+    set.forEach(p => {
+      const x = ox + p.vx * f + Math.sin(dt * 7 + p.ph) * 14;
+      const y = oy + vt * dt + (p.vy - vt) * f;
+      const q = { ...p, rot: p.rot + p.spin * dt, ph: p.ph + dt * 9 };
+      drawPiece(q, x, y, clamp((life - dt) / .5) * .95);
+    });
+  }
+
+  function background(t) {
+    // drifting colour glows
+    const L = [[200, 1500, 260, 180, .23, .31], [900, 1750, 220, 160, .19, .27], [880, 420, 240, 200, .17, .21]];
+    S.blobs.forEach((b, i) => {
+      const [cx, cy, ax, ay, wx, wy] = L[i];
+      const s = 1 + .06 * pulse(t) * (i === 0 ? 1 : .5);
+      b.style.transform = `translate(${(cx + Math.sin(t * wx * 6.283 / 2 + i) * ax).toFixed(1)}px,${(cy + Math.cos(t * wy * 6.283 / 2 + i * 2) * ay).toFixed(1)}px) scale(${s.toFixed(3)})`;
+    });
+    S.grid.style.backgroundPosition = `0 ${(t * 34 % 84).toFixed(2)}px`;
+    S.rings[0].style.transform = `rotate(${(t * 9).toFixed(2)}deg) scale(${(1 + .02 * pulse(t)).toFixed(4)})`;
+    S.rings[1].style.transform = `rotate(${(-t * 12).toFixed(2)}deg)`;
+
+    ctx.clearRect(0, 0, 1080, 1920);
+    // triangles get an extra spin kick at each scene change
+    let kick = 0; [4, 10, 14].forEach(b => kick += outCubic(P(t, b - .1, .7)));
+    const beat = pulse(t);
+    tris.forEach(tr => {
+      const x = tr.x + Math.sin(t * .9 + tr.ph) * 26, y = tr.y + Math.cos(t * .7 + tr.ph2) * 34;
+      const s = tr.s * (1 + .08 * beat);
+      ctx.save(); ctx.translate(x, y); ctx.rotate((tr.r + tr.spin * t + kick * 70) * Math.PI / 180);
+      ctx.globalAlpha = tr.a; ctx.fillStyle = tr.c;
+      ctx.beginPath(); ctx.moveTo(-s / 2, -s * .45); ctx.lineTo(s / 2, -s * .27); ctx.lineTo(-s * .2, s * .45); ctx.closePath(); ctx.fill();
+      ctx.restore();
+    });
+    dots.forEach(d => {
+      const y = ((d.y - t * d.v) % 2000 + 2000) % 2000 - 40, x = d.x + Math.sin(t * 1.3 + d.ph) * 18;
+      ctx.globalAlpha = d.a; ctx.fillStyle = d.c; ctx.beginPath(); ctx.arc(x, y, d.r, 0, 6.283); ctx.fill();
+    });
+    ctx.globalAlpha = 1;
+  }
+
+  function sceneFrame(i, t) {
+    const s = B[i], e = B[i + 1], el = S.scenes[i];
+    if (t < s || t >= e) { el.style.opacity = 0; el.style.visibility = 'hidden'; return false; }
+    el.style.visibility = 'visible'; el.style.opacity = 1;
+    const enter = i === 0 ? 1 : outCubic(P(t, s, .55));
+    const leave = i === 3 ? 0 : inCubic(P(t, e - .28, .28));
+    const push = 1 + .03 * (t - s) / (e - s);
+    el.style.transform = `translateX(${(-leave * 180 + (1 - enter) * 160).toFixed(1)}px) scale(${(push * (1 + (1 - enter) * .08)).toFixed(4)})`;
+    return true;
+  }
+
+  function seek(t, opt = {}) {
+    const rest = !!opt.rest;
+    background(t);
+
+    // progress bar + brand bob
+    S.fills.forEach((f, i) => f.style.width = (P(t, B[i], B[i + 1] - B[i]) * 100).toFixed(2) + '%');
+    S.brand.style.transform = `translateY(${(Math.sin(t * 1.6) * 5 - (1 - outBack(P(t, 0, .5))) * 60).toFixed(2)}px)`;
+    S.brand.style.opacity = clamp(t / .25);
+
+    // ---- scene 1: problem ----
+    if (sceneFrame(0, t)) {
+      pop(S.tags[0], t, .05, .45, `scale(${(1 + .05 * pulse(t)).toFixed(4)})`);
+      const done = words(S.h1, t, .12, .09, { rest });
+      sweep(S.h1em, t, done - .1);
+      words(S.sub, t, Math.max(1.4, done + .2), .045, { soft: true, rise: 30, dur: .4, rest: true });
+    }
+    // ---- scene 2: fix + steps ----
+    if (sceneFrame(1, t)) {
+      pop(S.tags[1], t, 4.1, .45, `scale(${(1 + .05 * pulse(t)).toFixed(4)})`);
+      const done = words(S.h2, t, 4.25, .1, { rest });
+      sweep(S.h2em, t, done - .1);
+      S.cards.forEach((c, i) => {
+        const p = P(t, STEP[i], .5), e = outBack(p);
+        const active = t >= STEP[i] && t < STEP_DONE[i], done_ = t >= STEP_DONE[i];
+        c.classList.toggle('active', active); c.classList.toggle('done', done_);
+        const bump = active && !rest ? 1 + .025 * pulse(t) : 1;
+        const fl = rest || p < 1 ? 0 : Math.sin(t * 2.2 + i * 1.4) * 3;
+        c.style.opacity = clamp(p * 3);
+        c.style.transform = `translateX(${((1 - e) * 820).toFixed(1)}px) translateY(${fl.toFixed(2)}px) rotate(${((1 - e) * 7).toFixed(2)}deg) scale(${bump.toFixed(4)})`;
+        c.querySelector('.tick').style.transform = `scale(${outBack(P(t, STEP_DONE[i], .4)).toFixed(4)})`;
+      });
+    }
+    // ---- scene 3: result ----
+    if (sceneFrame(2, t)) {
+      const pin = P(t, 10.05, .45), drawn = inOut(P(t, 10.2, .65));
+      const popS = t >= RING_DONE ? .16 * Math.exp(-(t - RING_DONE) * 7) : 0;
+      S.ring.style.opacity = clamp(pin * 3);
+      S.ring.style.transform = `scale(${(( .3 + .7 * outBack(pin)) + popS + (rest ? 0 : .03 * pulse(t))).toFixed(4)}) rotate(${((1 - outCubic(pin)) * -90).toFixed(2)}deg)`;
+      S.arc.style.strokeDashoffset = (S.arcLen * (1 - drawn)).toFixed(2);
+      S.tick.style.strokeDashoffset = (S.tickLen * (1 - outCubic(P(t, 10.7, .3)))).toFixed(2);
+      if (!rest) drawBurst(burst, t, RING_DONE, S.ringC, 3.0);
+      const done = words(S.res, t, 11.1, .1, { rest });
+      sweep(S.resem, t, done - .1);
+    }
+    // ---- scene 4: call to action ----
+    if (sceneFrame(3, t)) {
+      if (!rest) {
+        rain.forEach(p => {
+          const y = p.y0 + p.v * (t - 14) + 400, x = p.x + Math.sin(t * 2 + p.ph) * 22;
+          if (y > -60 && y < 1980) drawPiece({ ...p, rot: p.rot + p.spin * t, ph: p.ph + t * 6 }, x, y, clamp((t - 14) / .4) * .8);
+        });
+        drawBurst(burst2, t, BTN_POP, S.btnC, 2.2);
+      }
+      words(S.big, t, 14.15, .09, { rest });
+      const tp = outCubic(P(t, 14.55, .45));
+      S.tagline.style.opacity = clamp(tp * 2);
+      S.tagline.style.clipPath = `inset(0 ${((1 - tp) * 50).toFixed(2)}% 0 ${((1 - tp) * 50).toFixed(2)}% round 999px)`;
+      words(S.cta, t, 14.9, .07, { rest });
+      const bp = P(t, BTN_POP - .05, .5), be = outBack(bp);
+      S.btn.style.opacity = clamp(bp * 3);
+      S.btn.style.transform = `scale(${((.2 + .8 * be) * (rest ? 1 : 1 + .05 * pulse(t - .02))).toFixed(4)})`;
+      S.arr.style.transform = `translateX(${(rest ? 0 : Math.max(0, Math.sin(t * 6.283 * 2)) * 10).toFixed(2)}px)`;
+      S.rip.forEach((r, k) => {
+        const l = t - (BTN_POP + .3) - k * .5; if (l < 0 || rest) { r.style.opacity = 0; return; }
+        const ph = (l % 1) / 1;
+        r.style.opacity = ((1 - ph) * .6).toFixed(3);
+        r.style.transform = `scale(${(1 + ph * .35).toFixed(4)},${(1 + ph * .9).toFixed(4)})`;
+      });
+      S.small.style.opacity = clamp(P(t, 16.2, .4));
+      S.small.style.transform = `translateY(${((1 - outCubic(P(t, 16.2, .4))) * 24).toFixed(2)}px)`;
+    }
+
+    // ---- whip transition bands ----
+    let shown = false;
+    [4, 10, 14].forEach(b => {
+      if (t >= b - .32 && t <= b + .32 && !rest) {
+        shown = true;
+        S.wipes.forEach((w, k) => {
+          const p = inOut(P(t, b - .32 + k * .05, .6));
+          w.style.left = (1330 + (-1950 - 1330) * p).toFixed(1) + 'px';
+        });
+      }
+    });
+    if (!shown) S.wipes.forEach(w => w.style.left = '2000px');
+  }
+
+  // show one scene fully revealed and still (used for text-fit checks)
+  function restScene(i) {
+    seek(REST[i], { rest: true });
+    S.scenes.forEach((s, n) => { s.classList.toggle('on', n === i); if (n === i) { s.style.transform = 'none'; } });
+  }
+
+  const cues = { whoosh: [4, 10, 14], blip: [...STEP, BTN_POP], tick: STEP_DONE, ding: [RING_DONE], pop: [.05, 4.1] };
+  return { DUR, FPS, BEAT, COVER, REST, cues, fill, init, seek, restScene };
+})();
+</script>
+</body>
+</html>
