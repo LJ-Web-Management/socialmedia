@@ -7,7 +7,7 @@ Public hosting for social media images and videos (raw links used by posting aut
 - `lj-web-management/instagram/` — LJ Web Management Instagram images, `YYYY-MM-DD-topic-slug.png`
 - `daily/YYYY-MM-DD/` — daily problem/fix Reels/Shorts for all 4 brands (made by the scheduled task)
 - `automation/` — daily posting playbook (`daily-posting.md`) and `post-log.csv`
-- `templates/` — approved Instagram image templates (1080x1350) and the Reel template (`reel.html`, 1080x1920)
+- `templates/` — approved Instagram image templates (1080x1350) and the Reel template (`reel.html`, 1080x1920, light style with per-brand colors; the older dark version is `reel-dark.html`)
 
 Never delete or rename published images: scheduled posts load them by URL.
 
