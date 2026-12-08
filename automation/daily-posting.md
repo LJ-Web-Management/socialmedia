@@ -86,7 +86,8 @@ CTA: book a free consultation, ROI calculator, AI Readiness Assessment, call (87
 5. Post through Windsor (`execute_action`), for each brand:
    - LinkedIn `linkedin_organic` / `create_post`
    - Instagram `instagram` / `create_video_post` with `video_url`, `caption`, `cover_url` = the cover
-     JPG raw URL, `share_to_feed` true
+     JPG raw URL, `share_to_feed` true, `is_ai_generated` true (adds Instagram's AI info label;
+     it can only be set when the post is created, so never leave it out)
    - YouTube `youtube` / `upload_video` with the same `video_url`
    If one post fails, log it and carry on with the rest. Retry a failed post once at most.
    YouTube quota errors: don't retry, log `error: quota`.
