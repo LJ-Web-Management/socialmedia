@@ -19,6 +19,14 @@ Spec keys:
   result   the outcome, <= ~45 chars, *stars* allowed
   cta      closing line, <= ~45 chars
   seed     optional integer: picks the chord progression / arpeggio (default: from the text)
+  format   problem-fix (default) | myth-fact | signs | how-to | question | before-after
+  look     light (default) | dark | bold | winter | newyear
+  tag1/2   optional: override the two scene labels (<= ~18 chars), e.g. "Year-end check"
+  bank_id  optional: the automation/format-bank.json id this spec uses (recorded, not rendered)
+
+Options:
+  --slides   also write out-slides.pdf (the 4 scenes as still pages, for a LinkedIn document carousel)
+             and out-slide1..4.jpg
 
 Exit code 2 means text overflowed or a key is missing (files are still written so
 you can look): shorten the text and render again.
@@ -77,10 +85,12 @@ def find_chrome():
 
 
 def main():
-    if len(sys.argv) != 3:
+    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    slides = "--slides" in sys.argv
+    if len(args) != 2:
         print(__doc__)
         sys.exit(1)
-    spec_path, out = sys.argv[1:]
+    spec_path, out = args
     spec = json.loads(Path(spec_path).read_text(encoding="utf-8"))
     brand = spec.get("brand")
     if brand not in BRANDS:
@@ -139,6 +149,15 @@ def main():
 
             page.evaluate("t => REEL.seek(t, {rest: true})", meta["cover"])
             page.screenshot(path=str(cover), type="jpeg", quality=90)
+            if slides:
+                from PIL import Image
+                pages = []
+                for i in range(4):
+                    page.evaluate("i => REEL.restScene(i)", i)
+                    jp = out.with_name(f"{out.stem}-slide{i + 1}.jpg")
+                    page.screenshot(path=str(jp), type="jpeg", quality=88)
+                    pages.append(Image.open(jp).convert("RGB"))
+                pages[0].save(out.with_name(out.stem + "-slides.pdf"), save_all=True, append_images=pages[1:], resolution=144)
             browser.close()
 
     for e in problems:

@@ -3,9 +3,13 @@
 The scheduled task follows this file every day. Each brand gets one topic a day:
 a real problem its audience has and how the business solves it.
 
-- **LinkedIn**: text post with a link card
-- **Instagram**: Reel (the day's video)
+- **LinkedIn**: a post in the LinkedIn format picked from the bank (text + link card, native video,
+  document carousel or image)
+- **Instagram**: Reel (the day's video, in the reel format picked from the bank)
 - **YouTube**: the same video as a Short
+
+Formats come from a **format bank** that is scored on real views and updated every week: more of
+what works, new experiments, and retirement for what doesn't. See "Format bank" below.
 
 Everything posts through the **Windsor.ai for Social Media** connector. Media is hosted in
 this public repo and passed to Windsor as `raw.githubusercontent.com` links.
@@ -63,12 +67,79 @@ CTA: book a free consultation, ROI calculator, AI Readiness Assessment, call (87
 - Never invent statistics, customers, testimonials, reviews, results, prices or certifications.
   Only use the brand facts above. Keep safety and compliance statements general and accurate;
   no legal advice.
-- LinkedIn: 80–180 words, hook in line 1, short paragraphs, one CTA, 2–3 hashtags at the end.
-  Use `create_post` with `commentary`, `link` = the brand site, `link_title` = brand name.
+- LinkedIn: hook in line 1, short paragraphs, one CTA, 2–3 hashtags at the end. Length and action
+  depend on the picked LinkedIn format (see the format table below). Text-link formats use
+  `create_post` with `commentary`, `link` = the brand site, `link_title` = brand name.
 - Instagram caption: 2–4 short lines (problem → fix → CTA "link in bio"), then 4–6 hashtags.
 - YouTube Short: `title` ≤ 90 characters ending in ` #Shorts`; `description` = 2–3 lines plus
   the brand site URL; `privacy_status` "public"; `made_for_kids` false; `category_id` "27"
   (Education) for ict, cei and ai-skills, "22" for lj.
+
+## Format bank
+
+Files:
+- `automation/format-bank.json`: every format with its status. `reel` entries are a reel story
+  structure (`format`) plus a visual skin (`look`); `linkedin` entries are a post type (`kind`) plus a
+  writing `style`. `backlog` holds untried ideas.
+- `automation/metrics.csv`: view snapshots per post (appended every run).
+- `automation/format-report.md`: the current scoreboard (rewritten every run).
+- `automation/calendar.md`: seasons, holidays and events for the next ~4 months.
+- `automation/optimize.py`: `ingest` (metrics), `review` (scores and status changes), `pick` (today's formats).
+- `templates/samples/bank/*.json`: one example spec per starting reel format;
+  `templates/samples/format-bank-preview.jpg` shows them.
+
+Statuses: `testing` (new, fewer than 4 scored posts, picked often so it gets data), `active`,
+`winner` (score ≥ 1.25: picked more), `seasonal` (only inside its `window`), `retired` (never picked;
+kept for history). R01 and L01 are the controls and are never retired.
+
+Score = views compared with the same brand's normal on that platform (1.00 = average). Instagram
+`media_views` and YouTube `views` score reel formats; LinkedIn `share_impression_count` scores
+LinkedIn formats. Posts younger than 3 days don't count yet.
+
+### Reel formats: what each spec key means
+
+| format | tag1 / tag2 (default) | hook | detail | fix | steps (3) | result |
+|---|---|---|---|---|---|---|
+| problem-fix | The problem / The fix | the pain | makes it concrete | the solution | how it works | the outcome |
+| myth-fact | Myth / Fact | the myth, stated as people say it (gets crossed out) | the short correction | the fact | why / how | the takeaway |
+| signs | Sound familiar? / Warning signs | "3 signs ..." | why it matters | a lead-in like "Watch for these" | the 3 signs (red X) | the fix, e.g. "Fix it: ..." |
+| how-to | Quick how-to / Step by step | "How to ... in 3 steps" | the promise | a lead-in like "Follow these steps" | the steps | what you end up with |
+| question | Be honest / If you said yes | a yes/no question to the viewer | "If yes, keep watching..." | the solution | how it works | the outcome |
+| before-after | Before / After | the frustrating "before" (shown greyed) | makes it concrete | the change | how it works | the "after" |
+
+Looks: `light`, `dark`, `bold` (solid brand colour), `winter` (snow), `newyear` (gold sparkles).
+`tag1`/`tag2` can be overridden (≤ ~18 chars), e.g. "Year-end check" for a seasonal post.
+
+### LinkedIn formats
+
+| kind | action | how |
+|---|---|---|
+| text-link | `create_post` | `commentary` + `link` + `link_title`. Style `problem-fix`: 80–180 words. `list`: hook, 3–5 short numbered/arrowed points, CTA. `question`: open and close with a real question, 60–130 words. |
+| video | `create_video_post` | `video_url` = the reel MP4 raw URL, `title` = the hook, `commentary` 40–100 words with the site URL. If LinkedIn is still processing, wait ~2 minutes and call again with the returned `video_urn` (that is not a retry). |
+| document | `create_document_post` | render the reel with `--slides`; `document_url` = the `-slides.pdf` raw URL, `title` = the hook, `commentary` 40–100 words with the site URL. Same `document_urn` rule as video. |
+| image | `create_image_post` | `image_url` = the cover JPG raw URL, `commentary` 60–140 words with the site URL. |
+
+### Weekly bank review (every Monday, before posting)
+
+1. Run `python3 automation/optimize.py review YYYY-MM-DD --apply` (after the day's metrics ingest).
+   It promotes, crowns winners and retires losers by the rules in the bank.
+2. Add **one exploit** entry (status `testing`): a close variant of the best-scoring live format,
+   changing one thing only (its look, its story structure, or its LinkedIn style). Say in `idea`
+   what changed and which entry it came from.
+3. Add **one explore** entry (status `testing`): something genuinely new, from `backlog` or a fresh
+   idea, also using the calendar for the coming weeks (for example a spring look in March).
+   If it needs a new `format` or `look`, add it to `templates/reel-motion.html` (CSS under the
+   LOOKS/FORMATS block and the `FORMATS`/`LOOKS` lists in the script; canvas colours must stay plain
+   hex/rgba), add it to `render_reel.py`'s docstring and to the tables above, and render a test spec
+   with exit code 0 and look at all 4 slides (`--slides`) before using it. Keep the brand rules: no
+   invented facts, readable text, everything inside the safe area.
+4. Keep the live bank within `max_live_reel` / `max_live_linkedin`: if over, retire the weakest
+   judged entry (never R01/L01). Move used backlog ideas out of `backlog`.
+5. Search the web for major events, holidays and regulation dates in the next 8 weeks that matter to
+   these audiences; add them to `automation/calendar.md` with a source link, and drop past months.
+   Add a `seasonal` bank entry with a `window` for any big upcoming season that has none.
+6. Commit as "Format bank review YYYY-MM-DD" and include the status changes and new entries in the
+   run's summary.
 
 ## Steps for each run
 
@@ -76,22 +147,39 @@ CTA: book a free consultation, ROI calculator, AI Readiness Assessment, call (87
    `pip install playwright --break-system-packages` if Playwright is missing.
 2. Today = the current date in America/Chicago. If `post-log.csv` already has rows for today
    with status `posted` for a brand/platform, don't post that one again.
-3. For each brand, write a reel spec (see `templates/render_reel.py` for keys and limits), then
-   `python3 templates/render_reel.py spec.json daily/YYYY-MM-DD/<brand>-<topic-slug>.mp4`.
-   This makes an animated 18 s Reel with music (about a minute per reel).
-   Exit code 2 = text too long: shorten and render again. Look at the cover JPG before using it.
-4. Commit the videos, covers and specs; `git push`. Then check each raw URL with
+3. **Measure.** Pull views for posts from the last 30 days (one call each, all accounts):
+   - `instagram`: fields `media_id, date, media_views`
+   - `youtube`: fields `video, views` (date_from = 30 days ago, date_to = today)
+   - `linkedin_organic`: fields `post_id, share_created_time, share_impression_count`
+   Write every row as `platform,post_id,views` (platform = instagram | youtube | linkedin; LinkedIn
+   post_id is the full `urn:li:share:...`) to a scratch file and run
+   `python3 automation/optimize.py ingest FILE --measured YYYY-MM-DD`. Then run
+   `python3 automation/optimize.py review YYYY-MM-DD` (add `--apply` and do the weekly review on Mondays).
+   If metrics can't be read, say so in the summary and carry on posting.
+4. **Plan.** Run `python3 automation/optimize.py pick YYYY-MM-DD`: it gives each brand a reel format
+   and a LinkedIn format. Use them. Read `automation/calendar.md` for the next 7–14 days and choose
+   each brand's topic (seasonal angle where it fits, at most 2 brands per day).
+5. For each brand, write a reel spec in the picked format (keys per the table above, plus `format`,
+   `look`, `bank_id`), then
+   `python3 templates/render_reel.py spec.json daily/YYYY-MM-DD/<brand>-<topic-slug>.mp4`
+   (add `--slides` when the LinkedIn format is `document`). About a minute per reel.
+   Exit code 2 = text too long: shorten and render again. Look at the cover JPG (and slides) before
+   using them; re-render if a word or "?" sits alone on a line or anything is cut off.
+6. Commit the videos, covers, slides and specs; `git push`. Then check each raw URL with
    `curl -sI` until it returns 200:
    `https://raw.githubusercontent.com/LJ-Web-Management/socialmedia/main/daily/YYYY-MM-DD/<file>`
-5. Post through Windsor (`execute_action`), for each brand:
-   - LinkedIn `linkedin_organic` / `create_post`
+7. Post through Windsor (`execute_action`), for each brand:
+   - LinkedIn `linkedin_organic`: the action for the picked LinkedIn format (table above)
    - Instagram `instagram` / `create_video_post` with `video_url`, `caption`, `cover_url` = the cover
      JPG raw URL, `share_to_feed` true, `is_ai_generated` true (adds Instagram's AI info label;
      it can only be set when the post is created, so never leave it out)
    - YouTube `youtube` / `upload_video` with the same `video_url`
    If one post fails, log it and carry on with the rest. Retry a failed post once at most.
    YouTube quota errors: don't retry, log `error: quota`.
-6. Append one row per post to `automation/post-log.csv`, commit and push.
-7. Finish with a short summary: what posted where (with links/ids) and anything that failed.
+8. Append one row per post to `automation/post-log.csv`, with the bank id in the `format` column
+   (reel id for instagram and youtube rows, LinkedIn id for linkedin rows). Commit
+   `post-log.csv`, `metrics.csv`, `format-report.md` (and the bank and calendar if changed) and push.
+9. Finish with a short summary: what posted where (with links/ids and format ids), anything that
+   failed, and the top 3 formats from `format-report.md` with their scores.
 
 Never delete or rename files under `daily/`: posts load them by URL.
