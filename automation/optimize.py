@@ -141,7 +141,7 @@ def pick(today):
     plan = {b: {} for b in BRANDS}
     for group, plat in (("reel", "instagram"), ("linkedin", "linkedin")):
         pool = [e for e in bank[group] if e["status"] in LIVE and in_window(e, today)]
-        taken = set()
+        taken, styles_today = set(), defaultdict(int)
         for b in BRANDS:
             def weight(e):
                 s = sc.get(e["id"], {})
@@ -152,12 +152,14 @@ def pick(today):
                     w *= 1.5
                 if e["id"] in ("R01", "L01"):      # the control stays in rotation as the yardstick
                     w = max(w, 1.0)
-                return w
+                fam = e.get("style") or e.get("kind")  # variety: a style already used today gets picked less
+                return w * (.35 ** styles_today[fam])
             cands = [e for e in pool if e["id"] != yday.get((b, plat)) and e["id"] not in taken] or \
                     [e for e in pool if e["id"] != yday.get((b, plat))] or pool
             ws = [weight(e) for e in cands]
             e = rng.choices(cands, ws)[0]
             taken.add(e["id"])
+            styles_today[e.get("style") or e.get("kind")] += 1
             plan[b][group] = {k: e.get(k) for k in ("id", "format", "look", "kind", "style", "idea") if e.get(k)}
     print(json.dumps(plan, indent=1))
 
