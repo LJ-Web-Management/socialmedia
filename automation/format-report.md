@@ -16,6 +16,10 @@ Score = views against the brand's own normal on that platform (1.00 = average). 
 | R08 | testing | myth-fact / bold | 0 | 0 | - | - | - |
 | S01 | seasonal | problem-fix / winter | 2 | 0 | - | - | - |
 | S02 | seasonal | how-to / newyear | 0 | 0 | - | - | - |
+| V01 | testing | None / chat | 0 | 0 | - | - | - |
+| V02 | testing | None / notes | 0 | 0 | - | - | - |
+| V03 | testing | None / calm | 0 | 0 | - | - | - |
+| V04 | testing | None / typewriter | 0 | 0 | - | - | - |
 
 ## Linkedin formats
 

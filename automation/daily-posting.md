@@ -78,15 +78,21 @@ CTA: book a free consultation, ROI calculator, AI Readiness Assessment, call (87
 ## Format bank
 
 Files:
-- `automation/format-bank.json`: every format with its status. `reel` entries are a reel story
-  structure (`format`) plus a visual skin (`look`); `linkedin` entries are a post type (`kind`) plus a
+- `automation/format-bank.json`: every format with its status. `reel` entries have a `style`
+  (the whole visual approach: `kinetic` fast animated text, or the slower `chat`, `notes`, `calm`,
+  `typewriter`); kinetic entries also have a story structure (`format`) and a visual skin (`look`); `linkedin` entries are a post type (`kind`) plus a
   writing `style`. `backlog` holds untried ideas.
 - `automation/metrics.csv`: view snapshots per post (appended every run).
 - `automation/format-report.md`: the current scoreboard (rewritten every run).
 - `automation/calendar.md`: seasons, holidays and events for the next ~4 months.
 - `automation/optimize.py`: `ingest` (metrics), `review` (scores and status changes), `pick` (today's formats).
 - `templates/samples/bank/*.json`: one example spec per starting reel format;
-  `templates/samples/format-bank-preview.jpg` shows them.
+  `templates/samples/format-bank-preview.jpg` (kinetic) and `format-bank-preview-styles.jpg`
+  (chat, notes, calm, typewriter) show them.
+
+Hasan wants the posts to keep changing and improving: the bank is not tied to the fast kinetic text
+style. Any part of a design can be tested: the style, story structure, look, pacing, length, music
+mood, captions and LinkedIn post type.
 
 Statuses: `testing` (new, fewer than 4 scored posts, picked often so it gets data), `active`,
 `winner` (score ≥ 1.25: picked more), `seasonal` (only inside its `window`), `retired` (never picked;
@@ -96,7 +102,19 @@ Score = views compared with the same brand's normal on that platform (1.00 = ave
 `media_views` and YouTube `views` score reel formats; LinkedIn `share_impression_count` scores
 LinkedIn formats. Posts younger than 3 days don't count yet.
 
-### Reel formats: what each spec key means
+### Reel styles
+
+| style | template | feel | notes |
+|---|---|---|---|
+| kinetic | `reel-motion.html` | fast animated text, cards, confetti, 18 s, driving music | uses `format` and `look` below |
+| chat | `reel-styles.html` | text-message thread, 20 s, soft music | hook/detail = the viewer's messages (write them in first person, like a real text); fix/steps/result = the brand's replies; optional `thanks` = the viewer's reply before the result |
+| notes | `reel-styles.html` | notes-app checklist, 20 s, soft music | hook = note title in first person ("Figure out what career fits me"); fix = list heading ("My plan"); steps tick off; result = highlighted outcome |
+| calm | `reel-styles.html` | cinematic serif, word-by-word fades, 20 s, calm music | `tag1`/`tag2` = small kicker labels; hook works best as a thoughtful question |
+| typewriter | `reel-styles.html` | dark screen, typed monospace, 20 s, soft music | short punchy lines; `tag1`/`tag2` = the "> label" lines |
+
+Set `"style"` in the spec (default `kinetic`). `"mood"` (drive | soft | calm) overrides the music.
+
+### Kinetic formats: what each spec key means
 
 | format | tag1 / tag2 (default) | hook | detail | fix | steps (3) | result |
 |---|---|---|---|---|---|---|
@@ -124,13 +142,16 @@ Looks: `light`, `dark`, `bold` (solid brand colour), `winter` (snow), `newyear` 
 1. Run `python3 automation/optimize.py review YYYY-MM-DD --apply` (after the day's metrics ingest).
    It promotes, crowns winners and retires losers by the rules in the bank.
 2. Add **one exploit** entry (status `testing`): a close variant of the best-scoring live format,
-   changing one thing only (its look, its story structure, or its LinkedIn style). Say in `idea`
+   changing one thing only (its style, look, story structure, pacing, music mood, or LinkedIn style). Say in `idea`
    what changed and which entry it came from.
 3. Add **one explore** entry (status `testing`): something genuinely new, from `backlog` or a fresh
    idea, also using the calendar for the coming weeks (for example a spring look in March).
-   If it needs a new `format` or `look`, add it to `templates/reel-motion.html` (CSS under the
-   LOOKS/FORMATS block and the `FORMATS`/`LOOKS` lists in the script; canvas colours must stay plain
-   hex/rgba), add it to `render_reel.py`'s docstring and to the tables above, and render a test spec
+   Prefer trying something different from what is already live (if most live entries are one style,
+   try another). A new kinetic `format` or `look` goes in `templates/reel-motion.html` (CSS under
+   the LOOKS/FORMATS block and the `FORMATS`/`LOOKS` lists; canvas colours must stay plain hex/rgba).
+   A new style goes in `templates/reel-styles.html` (add a `BUILD` function and CSS block, and the
+   name to `STYLES`); it must keep the REEL API and the 250-1600 px safe area. Add it to
+   `render_reel.py`'s docstring and to the tables above, and render a test spec
    with exit code 0 and look at all 4 slides (`--slides`) before using it. Keep the brand rules: no
    invented facts, readable text, everything inside the safe area.
 4. Keep the live bank within `max_live_reel` / `max_live_linkedin`: if over, retire the weakest
@@ -159,8 +180,8 @@ Looks: `light`, `dark`, `bold` (solid brand colour), `winter` (snow), `newyear` 
 4. **Plan.** Run `python3 automation/optimize.py pick YYYY-MM-DD`: it gives each brand a reel format
    and a LinkedIn format. Use them. Read `automation/calendar.md` for the next 7–14 days and choose
    each brand's topic (seasonal angle where it fits, at most 2 brands per day).
-5. For each brand, write a reel spec in the picked format (keys per the table above, plus `format`,
-   `look`, `bank_id`), then
+5. For each brand, write a reel spec in the picked format (keys per the tables above, plus `style`,
+   `format`/`look` for kinetic, and `bank_id`), then
    `python3 templates/render_reel.py spec.json daily/YYYY-MM-DD/<brand>-<topic-slug>.mp4`
    (add `--slides` when the LinkedIn format is `document`). About a minute per reel.
    Exit code 2 = text too long: shorten and render again. Look at the cover JPG (and slides) before

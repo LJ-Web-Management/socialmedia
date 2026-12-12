@@ -2,7 +2,10 @@
 """Original background music + sound effects for the motion reels, synthesised from scratch
 (no samples, no licensing). 120 BPM so the beat lines up with reel-motion.html.
 
-  make_track(path, brand, seed, duration=18.0, cues=None)
+  make_track(path, brand, seed, duration=18.0, cues=None, mood="drive")
+
+mood: "drive" (default, the full groove below), "soft" (light kick and hats, long bass notes,
+8th-note arpeggio, no riser) or "calm" (no drums: pad, long bass and a slow quarter-note arpeggio).
 
 Arrangement for an 18 s reel (bar = 2 s):
   0-4 s   hook: kick, claps, plucky arpeggio, filtered pad, riser into the drop
@@ -201,7 +204,7 @@ def reverb(x, rng, secs=1.3):
     return out
 
 
-def make_track(path, brand, seed=0, duration=18.0, cues=None):
+def make_track(path, brand, seed=0, duration=18.0, cues=None, mood="drive"):
     cfg = BRANDS.get(brand, BRANDS["ai-skills"])
     cues = cues or {}
     rng = np.random.default_rng(seed)
@@ -223,9 +226,15 @@ def make_track(path, brand, seed=0, duration=18.0, cues=None):
         third = 3 if q == "m" else 4
         chord = [key + root + iv for iv in (0, third, 7)]
         chord = [m - 12 if m > key + 7 else m for m in chord]          # keep voicing compact
-        full = t0 >= drop
+        full = t0 >= drop and mood == "drive"
         # drums
-        for b in range(4):
+        for b in range(4 if mood != "calm" else 0):
+            if mood == "soft":
+                tb = t0 + b * BEAT
+                if b in (0, 2):
+                    mix.add("drums", k, tb, .32)
+                mix.add("drums", hats_c[b], tb + BEAT / 2, .22 * cfg["hats"], pan=.25)
+                continue
             tb = t0 + b * BEAT
             mix.add("drums", k, tb, .7)
             if b in (1, 3):
@@ -251,13 +260,16 @@ def make_track(path, brand, seed=0, duration=18.0, cues=None):
         for s in range(16):
             if not full and s % 2:
                 continue
+            if mood == "calm" and s % 4:
+                continue
             idx = arp[s % 8]
             m = tones[idx] + 12 + (12 if (s % 8 == 7 and full) else 0)
             mix.add("lead", pluck(m, cfg["wave"], cfg["arp_cut"] if full else cfg["arp_cut"] * .6),
                     t0 + s * BEAT / 4, .48 if full else .42, pan=(-.35 if s % 2 else .35), rev=.35)
 
     # build into the drop
-    mix.add("fx", riser(rng, 2.0), drop - 2.0, .45, rev=.2)
+    if mood == "drive":
+        mix.add("fx", riser(rng, 2.0), drop - 2.0, .45, rev=.2)
     # cues from the animation
     for c in cues.get("whoosh", []):
         mix.add("fx", whoosh(rng), c - .62, .7, rev=.3)
@@ -276,6 +288,8 @@ def make_track(path, brand, seed=0, duration=18.0, cues=None):
     tt = np.arange(mix.n) / SR
     ph = (tt % BEAT) / BEAT
     duck = (.35 + .65 * np.clip(ph / .45, 0, 1) ** .7)[:, None]
+    if mood != "drive":
+        duck = duck * 0 + 1
     out = mix.bus["drums"] + mix.bus["fx"] + (mix.bus["bass"] + mix.bus["pad"] * .8 + mix.bus["lead"]) * duck
     out += reverb(mix.send * duck, rng) * .5
     out = hp(out.T, 25).T

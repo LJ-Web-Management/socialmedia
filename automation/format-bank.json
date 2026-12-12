@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-10",
+  "updated": "2026-12-11",
   "rules": {
     "min_uses_to_judge": 4,
     "retire_below": 0.75,
@@ -7,44 +7,204 @@
     "winner_at": 1.25,
     "min_post_age_days": 3,
     "baseline_window_days": 30,
-    "max_live_reel": 12,
+    "max_live_reel": 14,
     "max_live_linkedin": 8
   },
   "reel": [
-    {"id": "R01", "format": "problem-fix", "look": "light", "status": "active", "added": "2026-12-04", "window": null,
-     "idea": "Control. The original problem -> 3-step fix -> result -> CTA reel. All posts before 2026-12-11 used it."},
-    {"id": "R02", "format": "problem-fix", "look": "dark", "status": "testing", "added": "2026-12-10", "window": null,
-     "idea": "Same story as R01 on a dark background: tests whether contrast stops the scroll."},
-    {"id": "R03", "format": "myth-fact", "look": "dark", "status": "testing", "added": "2026-12-10", "window": null,
-     "idea": "Opens on a common belief that gets crossed out, then the fact. Curiosity hook."},
-    {"id": "R04", "format": "signs", "look": "light", "status": "testing", "added": "2026-12-10", "window": null,
-     "idea": "'3 signs you have this problem' with red X cards, then the fix as the result line."},
-    {"id": "R05", "format": "how-to", "look": "light", "status": "testing", "added": "2026-12-10", "window": null,
-     "idea": "Pure value: 'How to X in 3 steps'. Save-worthy."},
-    {"id": "R06", "format": "question", "look": "bold", "status": "testing", "added": "2026-12-10", "window": null,
-     "idea": "Direct yes/no question on a solid brand-colour background. Pattern interrupt."},
-    {"id": "R07", "format": "before-after", "look": "light", "status": "testing", "added": "2026-12-10", "window": null,
-     "idea": "Greyed-out 'before' scene, then the 'after' fix. Transformation story."},
-    {"id": "R08", "format": "myth-fact", "look": "bold", "status": "testing", "added": "2026-12-10", "window": null,
-     "idea": "Myth/fact on the bold look: separates the effect of the story from the effect of the look."},
-    {"id": "S01", "format": "problem-fix", "look": "winter", "status": "seasonal", "added": "2026-12-10", "window": ["12-01", "01-04"],
-     "idea": "Year-end angle (tag1 like 'Year-end check'): closing out the year, planning the next one. Snow look."},
-    {"id": "S02", "format": "how-to", "look": "newyear", "status": "seasonal", "added": "2026-12-10", "window": ["12-26", "01-31"],
-     "idea": "New-year angle (tag1 like 'New year, new skill'): one small goal for January. Gold sparkle look."}
+    {
+      "id": "R01",
+      "format": "problem-fix",
+      "look": "light",
+      "status": "active",
+      "added": "2026-12-04",
+      "window": null,
+      "idea": "Control. The original problem -> 3-step fix -> result -> CTA reel. All posts before 2026-12-11 used it.",
+      "style": "kinetic"
+    },
+    {
+      "id": "R02",
+      "format": "problem-fix",
+      "look": "dark",
+      "status": "testing",
+      "added": "2026-12-10",
+      "window": null,
+      "idea": "Same story as R01 on a dark background: tests whether contrast stops the scroll.",
+      "style": "kinetic"
+    },
+    {
+      "id": "R03",
+      "format": "myth-fact",
+      "look": "dark",
+      "status": "testing",
+      "added": "2026-12-10",
+      "window": null,
+      "idea": "Opens on a common belief that gets crossed out, then the fact. Curiosity hook.",
+      "style": "kinetic"
+    },
+    {
+      "id": "R04",
+      "format": "signs",
+      "look": "light",
+      "status": "testing",
+      "added": "2026-12-10",
+      "window": null,
+      "idea": "'3 signs you have this problem' with red X cards, then the fix as the result line.",
+      "style": "kinetic"
+    },
+    {
+      "id": "R05",
+      "format": "how-to",
+      "look": "light",
+      "status": "testing",
+      "added": "2026-12-10",
+      "window": null,
+      "idea": "Pure value: 'How to X in 3 steps'. Save-worthy.",
+      "style": "kinetic"
+    },
+    {
+      "id": "R06",
+      "format": "question",
+      "look": "bold",
+      "status": "testing",
+      "added": "2026-12-10",
+      "window": null,
+      "idea": "Direct yes/no question on a solid brand-colour background. Pattern interrupt.",
+      "style": "kinetic"
+    },
+    {
+      "id": "R07",
+      "format": "before-after",
+      "look": "light",
+      "status": "testing",
+      "added": "2026-12-10",
+      "window": null,
+      "idea": "Greyed-out 'before' scene, then the 'after' fix. Transformation story.",
+      "style": "kinetic"
+    },
+    {
+      "id": "R08",
+      "format": "myth-fact",
+      "look": "bold",
+      "status": "testing",
+      "added": "2026-12-10",
+      "window": null,
+      "idea": "Myth/fact on the bold look: separates the effect of the story from the effect of the look.",
+      "style": "kinetic"
+    },
+    {
+      "id": "S01",
+      "format": "problem-fix",
+      "look": "winter",
+      "status": "seasonal",
+      "added": "2026-12-10",
+      "window": [
+        "12-01",
+        "01-04"
+      ],
+      "idea": "Year-end angle (tag1 like 'Year-end check'): closing out the year, planning the next one. Snow look.",
+      "style": "kinetic"
+    },
+    {
+      "id": "S02",
+      "format": "how-to",
+      "look": "newyear",
+      "status": "seasonal",
+      "added": "2026-12-10",
+      "window": [
+        "12-26",
+        "01-31"
+      ],
+      "idea": "New-year angle (tag1 like 'New year, new skill'): one small goal for January. Gold sparkle look.",
+      "style": "kinetic"
+    },
+    {
+      "id": "V01",
+      "style": "chat",
+      "status": "testing",
+      "added": "2026-12-11",
+      "window": null,
+      "idea": "Text-message thread: the viewer texts the problem, the brand replies with the fix and steps. Slower, conversational, soft music."
+    },
+    {
+      "id": "V02",
+      "style": "notes",
+      "status": "testing",
+      "added": "2026-12-11",
+      "window": null,
+      "idea": "Notes-app checklist: a 'note to self' problem, a plan whose items tick off, a highlighted result. Calm, relatable."
+    },
+    {
+      "id": "V03",
+      "style": "calm",
+      "status": "testing",
+      "added": "2026-12-11",
+      "window": null,
+      "idea": "Cinematic: big serif statements fade in word by word on a slow-drifting dark gradient, calm music, no confetti."
+    },
+    {
+      "id": "V04",
+      "style": "typewriter",
+      "status": "testing",
+      "added": "2026-12-11",
+      "window": null,
+      "idea": "Dark screen, monospace text typed out with a caret; steps print like a log. Builds suspense, reads as 'insider'."
+    }
   ],
   "linkedin": [
-    {"id": "L01", "kind": "text-link", "style": "problem-fix", "status": "active", "added": "2026-12-04", "window": null,
-     "idea": "Control. Hook line, the problem, why it hurts, how the brand solves it, one CTA, link card (create_post)."},
-    {"id": "L02", "kind": "text-link", "style": "list", "status": "testing", "added": "2026-12-10", "window": null,
-     "idea": "Skimmable list post: hook, then 3-5 numbered or arrowed points (checklist, signs, steps), CTA, link card (create_post)."},
-    {"id": "L03", "kind": "text-link", "style": "question", "status": "testing", "added": "2026-12-10", "window": null,
-     "idea": "Opens and closes with a real question to the reader to invite comments; short; link card (create_post)."},
-    {"id": "L04", "kind": "video", "style": "reel", "status": "testing", "added": "2026-12-10", "window": null,
-     "idea": "Native video: upload the day's reel MP4 (create_video_post) with a short caption and the site URL in the text."},
-    {"id": "L05", "kind": "document", "style": "carousel", "status": "testing", "added": "2026-12-10", "window": null,
-     "idea": "Swipeable carousel: the reel's 4 scenes as a PDF (render with --slides, create_document_post), site URL in the text."},
-    {"id": "L06", "kind": "image", "style": "cover", "status": "testing", "added": "2026-12-10", "window": null,
-     "idea": "Single image: the reel cover JPG (create_image_post), site URL in the text."}
+    {
+      "id": "L01",
+      "kind": "text-link",
+      "style": "problem-fix",
+      "status": "active",
+      "added": "2026-12-04",
+      "window": null,
+      "idea": "Control. Hook line, the problem, why it hurts, how the brand solves it, one CTA, link card (create_post)."
+    },
+    {
+      "id": "L02",
+      "kind": "text-link",
+      "style": "list",
+      "status": "testing",
+      "added": "2026-12-10",
+      "window": null,
+      "idea": "Skimmable list post: hook, then 3-5 numbered or arrowed points (checklist, signs, steps), CTA, link card (create_post)."
+    },
+    {
+      "id": "L03",
+      "kind": "text-link",
+      "style": "question",
+      "status": "testing",
+      "added": "2026-12-10",
+      "window": null,
+      "idea": "Opens and closes with a real question to the reader to invite comments; short; link card (create_post)."
+    },
+    {
+      "id": "L04",
+      "kind": "video",
+      "style": "reel",
+      "status": "testing",
+      "added": "2026-12-10",
+      "window": null,
+      "idea": "Native video: upload the day's reel MP4 (create_video_post) with a short caption and the site URL in the text."
+    },
+    {
+      "id": "L05",
+      "kind": "document",
+      "style": "carousel",
+      "status": "testing",
+      "added": "2026-12-10",
+      "window": null,
+      "idea": "Swipeable carousel: the reel's 4 scenes as a PDF (render with --slides, create_document_post), site URL in the text."
+    },
+    {
+      "id": "L06",
+      "kind": "image",
+      "style": "cover",
+      "status": "testing",
+      "added": "2026-12-10",
+      "window": null,
+      "idea": "Single image: the reel cover JPG (create_image_post), site URL in the text."
+    }
   ],
   "backlog": [
     "checklist reel: one scene listing 5 short items that tick off fast (needs a new scene layout)",
@@ -52,10 +212,14 @@
     "countdown reel: '3 ... 2 ... 1' numbered scenes, one tip per scene",
     "quote-card reel: one strong line from the brand facts, slow and calm, minimal motion",
     "split-screen before/after: both halves visible at once",
-    "kinetic-type only reel: no cards, just big words on the beat",
     "LinkedIn poll-style text post ending with 'A or B?' options in the text",
     "LinkedIn short 'one-liner + link' post (under 40 words)",
     "spring look (pastel, petals) for March-May; summer look (sun, heat) for June-August",
-    "different pacing: 12 s cut of the same reel (shorter = higher completion?)"
+    "different pacing: 12 s cut of the same reel (shorter = higher completion?)",
+    "photo/illustration style: a simple drawn scene behind the text (CSS/SVG illustration, no stock photos of real people)",
+    "talking-points style: a single slow-scrolling list, like a teleprompter",
+    "split chat: two people texting (manager and employee) instead of viewer and brand",
+    "longer 30 s explainer cut with 5 steps; shorter 10 s single-tip cut",
+    "music test: same design with soft vs drive music"
   ]
 }

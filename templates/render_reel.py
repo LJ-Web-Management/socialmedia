@@ -19,7 +19,16 @@ Spec keys:
   result   the outcome, <= ~45 chars, *stars* allowed
   cta      closing line, <= ~45 chars
   seed     optional integer: picks the chord progression / arpeggio (default: from the text)
-  format   problem-fix (default) | myth-fact | signs | how-to | question | before-after
+  style    kinetic (default: templates/reel-motion.html, fast animated text, 18 s, driving music)
+           or one of the slower styles in templates/reel-styles.html (20 s):
+             chat        text-message thread (viewer's problem on the right, brand replies on the left)
+             notes       notes-app checklist that gets ticked off, highlighted result
+             calm        cinematic serif statements fading in word by word, calm music
+             typewriter  dark screen, monospace text typed out with a caret
+           format and look apply to kinetic only; tag1/tag2 label the calm and typewriter scenes;
+           chat also takes an optional "thanks" line (the viewer's reply before the result).
+  mood     optional music override: drive | soft | calm (default: kinetic=drive, calm=calm, others=soft)
+  format   (kinetic) problem-fix (default) | myth-fact | signs | how-to | question | before-after
   look     light (default) | dark | bold | winter | newyear
   tag1/2   optional: override the two scene labels (<= ~18 chars), e.g. "Year-end check"
   bank_id  optional: the automation/format-bank.json id this spec uses (recorded, not rendered)
@@ -111,7 +120,8 @@ def main():
             chrome = find_chrome()
             browser = p.chromium.launch(executable_path=chrome) if chrome else p.chromium.launch()
             page = browser.new_page(viewport={"width": 1080, "height": 1920}, device_scale_factor=1)
-            page.goto((HERE / "reel-motion.html").resolve().as_uri())
+            style = spec.get("style", "kinetic")
+            page.goto((HERE / ("reel-motion.html" if style == "kinetic" else "reel-styles.html")).resolve().as_uri())
             page.evaluate("b => document.body.dataset.brand = b", brand)
             problems += page.evaluate("s => REEL.fill(s)", spec)
             page.evaluate("document.fonts.ready")
@@ -124,7 +134,8 @@ def main():
                 problems += page.evaluate(CHECK_JS)
             page.evaluate("document.querySelectorAll('.scene').forEach(s => s.classList.remove('on'))")
 
-            reel_music.make_track(audio, brand, seed, meta["dur"], meta["cues"])
+            mood = spec.get("mood") or {"kinetic": "drive", "calm": "calm"}.get(style, "soft")
+            reel_music.make_track(audio, brand, seed, meta["dur"], meta["cues"], mood=mood)
 
             frames = int(round(meta["dur"] * meta["fps"]))
             ff = subprocess.Popen(
