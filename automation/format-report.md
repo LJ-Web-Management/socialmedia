@@ -1,4 +1,4 @@
-# Format report (2026-12-11)
+# Format report (2026-12-12)
 
 Score = views against the brand's own normal on that platform (1.00 = average). n = scored posts (at least 3 days old). Uses = all posts with this format.
 
@@ -6,7 +6,7 @@ Score = views against the brand's own normal on that platform (1.00 = average). 
 
 | id | status | design | uses | n | score | instagram | youtube |
 |---|---|---|---|---|---|---|---|
-| R01 | active | problem-fix / light | 48 | 27 | 0.91 | 0.91 | 0.91 |
+| R01 | active | problem-fix / light | 48 | 34 | 0.99 | 0.94 | 1.12 |
 | R02 | testing | problem-fix / dark | 2 | 0 | - | - | - |
 | R03 | testing | myth-fact / dark | 0 | 0 | - | - | - |
 | R04 | testing | signs / light | 2 | 0 | - | - | - |
@@ -25,7 +25,7 @@ Score = views against the brand's own normal on that platform (1.00 = average). 
 
 | id | status | design | uses | n | score | linkedin |
 |---|---|---|---|---|---|---|
-| L01 | active | text-link / problem-fix | 28 | 17 | 1.02 | 1.02 |
+| L01 | active | text-link / problem-fix | 28 | 20 | 1.12 | 1.12 |
 | L02 | testing | text-link / list | 1 | 0 | - | - |
 | L03 | testing | text-link / question | 0 | 0 | - | - |
 | L04 | testing | video / reel | 1 | 0 | - | - |
