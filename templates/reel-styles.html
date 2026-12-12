@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Alternative reel styles (1080x1920)</title>
+<!--
+  Slower, non-kinetic reel styles, driven frame by frame by render_reel.py (same REEL API as
+  reel-motion.html: fill, init, seek, restScene, DUR, FPS, COVER, REST, cues).
+  body[data-style] = chat | notes | calm | typewriter
+    chat        a text-message thread: the viewer's problem on the right, the brand's reply on the left
+    notes       a notes-app checklist: title, items that get ticked, a highlighted result
+    calm        cinematic: big serif statements fading in word by word, slow drift, no confetti
+    typewriter  dark screen, monospace text typed out with a caret
+  Every element animates from data-t (start, s), data-a (kind) and data-d (duration): see seek().
+  Scenes: 0-5 s problem, 5-12 s fix + steps, 12-16 s result, 16-20 s call to action.
+-->
+<style>
+@font-face{font-family:"Sora";font-weight:100 800;src:url(fonts/sora.woff2) format("woff2")}
+@font-face{font-family:"Inter";font-weight:100 900;src:url(fonts/inter.woff2) format("woff2")}
+@font-face{font-family:"Source Serif 4";font-weight:200 900;src:url(fonts/source-serif-4.woff2) format("woff2")}
+@font-face{font-family:"Source Serif 4";font-style:italic;font-weight:200 900;src:url(fonts/source-serif-4-italic.woff2) format("woff2")}
+@font-face{font-family:"JetBrains Mono";font-weight:700;src:url(fonts/jetbrains-mono-700.woff2) format("woff2")}
+
+body[data-brand="ai-skills"]{--ink:#0B2545;--accent:#2FA7AA;--soft:#E1F3F2;--deep:#0B2545;--glow:#2FA7AA}
+body[data-brand="cei"]{--ink:#0F2A52;--accent:#C98F16;--soft:#F6ECD3;--deep:#0F2A52;--glow:#E0A93A}
+body[data-brand="ict"]{--ink:#0E1E33;--accent:#E09D00;--soft:#FBEFCF;--deep:#0E1E33;--glow:#F2A900}
+body[data-brand="lj"]{--ink:#081426;--accent:#1499C9;--soft:#DDF1FA;--deep:#081426;--glow:#1EB4E6}
+
+*{box-sizing:border-box;margin:0;padding:0;transition:none!important;animation:none!important}
+html,body{width:1080px;height:1920px;overflow:hidden}
+body{position:relative;font-family:"Inter",sans-serif;-webkit-font-smoothing:antialiased;color:var(--ink);background:#F3F5F8}
+.bg{position:absolute;inset:-80px;will-change:transform}
+.scene{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:300px 80px 360px;opacity:0;visibility:hidden}
+[data-a]{will-change:transform,opacity}
+.brand{position:absolute;top:140px;left:0;right:0;height:96px;display:flex;align-items:center;justify-content:center;gap:18px;white-space:nowrap;z-index:6}
+.brand img{height:96px;display:none}
+.brand .word{font:800 46px/1 "Sora",sans-serif;letter-spacing:-.02em}
+body[data-brand="lj"] .brand img.lj{display:block}
+body[data-brand="lj"] .brand .word{font-size:40px}
+body[data-brand="cei"] .brand img.cei{display:block;height:140px}
+body[data-brand="cei"] .brand .word{display:none}
+body[data-brand="ict"] .brand .word::before{content:"";display:inline-block;width:28px;height:28px;margin-right:16px;background:var(--accent);transform:rotate(45deg);vertical-align:3px}
+.progress{position:absolute;top:84px;left:80px;right:80px;display:flex;gap:14px;z-index:6}
+.progress .seg{flex:1;height:8px;border-radius:4px;background:rgba(0,0,0,.1);overflow:hidden}
+.progress .fill{height:100%;width:0;background:var(--accent)}
+
+/* ---------- shared CTA scene ---------- */
+.cta-big{font:800 104px/1.06 "Sora",sans-serif;letter-spacing:-.03em;text-align:center;max-height:340px;overflow:hidden}
+.cta-tag{margin-top:34px;padding:16px 30px;border-radius:999px;background:var(--ink);color:#fff;font:700 34px/1.25 "Inter",sans-serif;text-align:center}
+.cta-line{margin-top:90px;font:700 72px/1.18 "Sora",sans-serif;text-align:center;max-height:190px;overflow:hidden}
+.cta-btn{margin-top:60px;padding:36px 62px;border-radius:999px;background:var(--accent);color:#fff;font:800 54px/1 "Sora",sans-serif;white-space:nowrap}
+.cta-small{margin-top:44px;font:600 36px/1.3 "Inter",sans-serif;color:rgba(0,0,0,.55);text-align:center}
+
+/* =================== CHAT =================== */
+body[data-style="chat"]{background:linear-gradient(180deg,#EEF1F6,#E2E7EF)}
+body[data-style="chat"] .brand{display:none}
+.phone{position:absolute;left:70px;right:70px;top:270px;bottom:330px;border-radius:56px;background:#fff;box-shadow:0 30px 80px rgba(10,20,40,.14);display:none}
+body[data-style="chat"] .phone{display:block}
+.phone .head{height:190px;border-bottom:2px solid #EDF0F4;display:flex;align-items:center;gap:28px;padding:0 50px}
+.avatar{width:110px;height:110px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font:800 44px/1 "Sora",sans-serif;flex:none}
+.who b{display:block;font:800 44px/1.1 "Sora",sans-serif;white-space:nowrap}
+.who span{display:block;margin-top:8px;font:500 32px/1 "Inter",sans-serif;color:#8A94A6}
+.chat .scene{padding:500px 120px 400px;justify-content:flex-start;align-items:stretch}
+.chat .scene.ctas{padding:300px 80px 360px;justify-content:center;align-items:center}
+.msg{max-width:780px;margin-top:30px;padding:34px 44px;border-radius:48px;font:500 54px/1.28 "Inter",sans-serif;max-height:420px;overflow:hidden;transform-origin:0 100%}
+.msg em{font-style:normal;font-weight:800}
+.msg.me{align-self:flex-end;background:var(--accent);color:#fff;border-bottom-right-radius:12px;transform-origin:100% 100%}
+.msg.them{align-self:flex-start;background:#EEF1F5;color:#16202E;border-bottom-left-radius:12px}
+.msg.step{font-size:48px;padding:28px 40px}
+.msg.step b{color:var(--accent);margin-right:10px}
+.typing{align-self:flex-start;margin-top:26px;width:150px;height:84px;border-radius:42px;background:#EEF1F5;display:flex;align-items:center;justify-content:center;gap:12px}
+.typing i{width:18px;height:18px;border-radius:50%;background:#9AA4B4;display:block}
+.react{align-self:flex-start;margin:-26px 0 0 40px;width:84px;height:84px;border-radius:50%;background:#fff;box-shadow:0 6px 18px rgba(0,0,0,.14);display:grid;place-items:center}
+.react svg{width:46px;height:46px}
+.daylabel{align-self:center;font:600 30px/1 "Inter",sans-serif;color:#9AA4B4;margin-bottom:10px}
+
+/* =================== NOTES =================== */
+body[data-style="notes"]{background:#F2EEE3}
+.paper{position:absolute;left:60px;right:60px;top:290px;bottom:300px;border-radius:40px;background:#FFFDF7;box-shadow:0 26px 70px rgba(60,45,10,.13);display:none;
+  background-image:repeating-linear-gradient(180deg,transparent 0 94px,rgba(60,90,140,.09) 94px 97px);background-position:0 70px}
+body[data-style="notes"] .paper{display:block}
+.paper::before{content:"";position:absolute;left:0;right:0;top:0;height:22px;border-radius:40px 40px 0 0;background:var(--accent)}
+.notes .scene{padding:380px 130px 400px;align-items:stretch;justify-content:flex-start}
+.notes .scene.ctas{padding:300px 80px 360px;justify-content:center;align-items:center}
+.n-date{font:600 32px/1 "Inter",sans-serif;color:#A39C8A;letter-spacing:.04em}
+.n-title{margin-top:40px;font:800 112px/1.06 "Inter",sans-serif;letter-spacing:-.03em;max-height:530px;overflow:hidden}
+.n-sub{margin-top:44px;font:500 52px/1.4 "Inter",sans-serif;color:#6E6A60;max-height:200px;overflow:hidden}
+.n-h{font:800 88px/1.1 "Inter",sans-serif;letter-spacing:-.02em;max-height:250px;overflow:hidden}
+.n-item{display:flex;align-items:center;gap:36px;margin-top:64px;font:600 58px/1.25 "Inter",sans-serif;max-height:200px}
+.n-item .box{flex:none;width:76px;height:76px;border-radius:50%;border:5px solid #C9C2B0;position:relative}
+.n-item .box svg{position:absolute;inset:-5px;width:76px;height:76px}
+.n-item .box path{fill:none;stroke:#fff;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
+.n-item.on .box{background:var(--accent);border-color:var(--accent)}
+.n-item.on .txt{color:#9A9483;text-decoration:line-through;text-decoration-thickness:4px;text-decoration-color:rgba(0,0,0,.25)}
+.n-res{font:800 130px/1.08 "Inter",sans-serif;letter-spacing:-.03em;max-height:600px;overflow:hidden;margin-top:30px}
+.notes em{font-style:normal;background-image:linear-gradient(180deg,transparent 60%,color-mix(in srgb,var(--glow) 55%,transparent) 60%,color-mix(in srgb,var(--glow) 55%,transparent) 92%,transparent 92%);
+  background-repeat:no-repeat;background-size:0% 100%;padding:0 .05em}
+
+/* =================== CALM =================== */
+body[data-style="calm"]{background:var(--deep);color:#F5F2EA}
+body[data-style="calm"] .bg{background:radial-gradient(900px 900px at 25% 30%,color-mix(in srgb,var(--glow) 34%,transparent),transparent 65%),
+  radial-gradient(800px 800px at 80% 80%,color-mix(in srgb,var(--glow) 18%,transparent),transparent 65%),var(--deep)}
+body[data-style="calm"] .brand .word{color:#F5F2EA}
+body[data-style="calm"] .brand img,body[data-style="typewriter"] .brand img{background:#fff;border-radius:20px;padding:10px 18px;box-sizing:content-box}
+body[data-style="calm"] .progress .seg,body[data-style="typewriter"] .progress .seg{background:rgba(255,255,255,.14)}
+.c-kicker{font:600 32px/1 "Inter",sans-serif;letter-spacing:.3em;text-transform:uppercase;color:color-mix(in srgb,var(--glow) 80%,#fff)}
+.c-rule{width:120px;height:3px;background:color-mix(in srgb,var(--glow) 80%,#fff);margin:46px auto}
+.c-big{font:600 112px/1.12 "Source Serif 4",serif;letter-spacing:-.02em;text-align:center;max-height:650px;overflow:hidden}
+.c-big em,.c-res em{font-style:italic;color:color-mix(in srgb,var(--glow) 75%,#fff)}
+.c-sub{font:400 46px/1.45 "Inter",sans-serif;color:rgba(245,242,234,.72);text-align:center;max-height:210px;overflow:hidden}
+.c-h{font:600 86px/1.15 "Source Serif 4",serif;text-align:center;max-height:300px;overflow:hidden}
+.c-steps{margin-top:30px;list-style:none;text-align:center}
+.c-steps li{margin-top:34px;font:500 46px/1.3 "Inter",sans-serif;color:rgba(245,242,234,.86)}
+.c-steps li b{display:block;font:italic 600 40px/1 "Source Serif 4",serif;color:color-mix(in srgb,var(--glow) 75%,#fff);margin-bottom:10px}
+.c-res{font:italic 600 120px/1.1 "Source Serif 4",serif;text-align:center;max-height:560px;overflow:hidden}
+body[data-style="calm"] .cta-big{font-family:"Source Serif 4",serif;font-weight:600}
+body[data-style="calm"] .cta-tag{background:rgba(255,255,255,.12)}
+body[data-style="calm"] .cta-line{font-family:"Source Serif 4",serif;font-style:italic;font-weight:500}
+body[data-style="calm"] .cta-btn{background:#F5F2EA;color:var(--deep)}
+body[data-style="calm"] .cta-small{color:rgba(245,242,234,.6)}
+
+/* =================== TYPEWRITER =================== */
+body[data-style="typewriter"]{background:#0D1117;color:#E6EDF3}
+body[data-style="typewriter"] .bg{background:radial-gradient(1000px 700px at 50% 0%,color-mix(in srgb,var(--glow) 16%,transparent),transparent 70%),
+  repeating-linear-gradient(180deg,rgba(255,255,255,.025) 0 2px,transparent 2px 6px)}
+body[data-style="typewriter"] .brand .word{color:#E6EDF3;font-family:"JetBrains Mono",monospace;font-size:40px}
+.typewriter .scene{align-items:flex-start;justify-content:flex-start;padding:430px 90px 380px}
+.typewriter .scene.ctas{align-items:center;justify-content:center;padding:300px 80px 360px}
+.t-label{font:700 34px/1 "JetBrains Mono",monospace;color:var(--glow);letter-spacing:.06em}
+.t-big{margin-top:50px;font:700 100px/1.2 "JetBrains Mono",monospace;letter-spacing:-.03em;max-height:640px;overflow:hidden;min-height:106px}
+.t-sub{margin-top:50px;font:700 50px/1.45 "JetBrains Mono",monospace;color:#8B98A8;max-height:250px;overflow:hidden;min-height:61px}
+.t-line{margin-top:50px;font:700 52px/1.3 "JetBrains Mono",monospace;display:flex;gap:26px;width:100%;min-height:60px}
+.t-line .n{color:#5B6676;flex:none}
+.t-line .ok{margin-left:auto;color:var(--glow);flex:none}
+.typewriter em{font-style:normal;color:var(--glow)}
+.caret{display:inline-block;width:.55em;height:1em;background:var(--glow);vertical-align:-.12em;margin-left:.08em}
+body[data-style="typewriter"] .cta-big,body[data-style="typewriter"] .cta-line,body[data-style="typewriter"] .cta-btn{font-family:"JetBrains Mono",monospace;letter-spacing:-.03em}
+body[data-style="typewriter"] .cta-big{font-size:84px}
+body[data-style="typewriter"] .cta-line{font-size:60px}
+body[data-style="typewriter"] .cta-tag{background:rgba(255,255,255,.1)}
+body[data-style="typewriter"] .cta-btn{color:#0D1117;background:var(--glow);border-radius:14px;font-size:48px}
+body[data-style="typewriter"] .cta-small{color:#8B98A8}
+</style>
+</head>
+<body data-brand="ai-skills" data-style="chat">
+<div class="bg"></div>
+<div class="phone"><div class="head"><div class="avatar" data-key="initials"></div><div class="who"><b data-key="brand_name"></b><span data-key="url"></span></div></div></div>
+<div class="paper"></div>
+<div class="progress"><div class="seg"><div class="fill"></div></div><div class="seg"><div class="fill"></div></div><div class="seg"><div class="fill"></div></div><div class="seg"><div class="fill"></div></div></div>
+<div class="brand"><img class="lj" src="brand/lj-logo.png" alt=""><img class="cei" src="brand/cei-logo.png" alt=""><span class="word" data-key="brand_name"></span></div>
+<main id="stage"></main>
+
+<script>
+window.REEL = (() => {
+  const DUR = 20, FPS = 30, B = [0, 5, 12, 16, 20], REST = [4.7, 11.7, 15.7, 19.7], COVER = 4.7;
+  const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+  const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+  const P = (t, s, d) => clamp((t - s) / d);
+  const outCubic = x => 1 - Math.pow(1 - x, 3);
+  const outBack = x => { const c1 = 1.5, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
+  const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const nb = h => h.replace(/([^\s<>]*[-.][^\s<>]*[A-Za-z0-9])/g, m => /^[^<>]+$/.test(m) ? `<span style="white-space:nowrap">${m}</span>` : m);   // keep follow-up / site.com on one line
+  const rich = s => nb(esc(s).replace(/\*([^*]+)\*([?!.,:]*)/g, '<em>$1$2</em>'));
+  const plain = s => String(s).replace(/\*/g, '');
+  const STYLES = ['chat', 'notes', 'calm', 'typewriter'];
+  let style = 'chat', XF = .35, els = [], cues = {};
+
+  // a = kind, t = start, d = duration.  kinds: rise pop fade words type typing tick mark
+  const A = (a, t, d = '') => `data-a="${a}" data-t="${t}"${d !== '' ? ` data-d="${d}"` : ''}`;
+  const HEART = '<svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.3C1 8.4 3.2 5 6.6 5c2 0 3.4 1.1 4.4 2.6C12 6.1 13.4 5 15.4 5c3.4 0 5.6 3.4 4.2 6.7C19.5 16.4 12 21 12 21z" fill="#E5484D"/></svg>';
+  const TICK = '<svg viewBox="0 0 24 24"><path d="M7 12.5l3.3 3.3L17 9"/></svg>';
+
+  function cta(s, t0 = 16) {
+    return `<section class="scene ctas">
+      <div class="cta-big" data-fit ${A('rise', t0 + .15, .6)}>${esc(s.brand_name)}</div>
+      <p class="cta-tag" ${A('fade', t0 + .55, .5)}>${esc(s.tagline)}</p>
+      <p class="cta-line" data-fit ${A('rise', t0 + .9, .6)}>${nb(esc(s.cta))}</p>
+      <div class="cta-btn" ${A('pop', t0 + 1.5, .5)}>${esc(s.url)}</div>
+      <p class="cta-small" ${A('fade', t0 + 2.2, .5)}>${esc(s.small)}</p></section>`;
+  }
+
+  const BUILD = {
+    chat(s) {
+      cues = { pop: [1.0, 2.3], blip: [6.0, 7.4, 8.6, 9.8, 12.9], ding: [14.1] };
+      return `<div class="chat">
+      <section class="scene"><p class="daylabel" ${A('fade', .1, .4)}>Today</p>
+        <div class="msg me" data-fit ${A('pop', 1.0, .45)}>${rich(s.hook)}</div>
+        <div class="msg me" data-fit ${A('pop', 2.3, .45)}>${esc(s.detail)}</div></section>
+      <section class="scene">
+        <div class="msg me" style="opacity:.45" data-fit>${rich(s.hook)}</div>
+        <div class="typing" ${A('typing', 6.0, .9)}><i></i><i></i><i></i></div>
+        <div class="msg them" data-fit ${A('pop', 6.0, .45)}>${rich(s.fix)}</div>
+        ${s.steps.map((x, i) => `<div class="msg them step" data-fit ${A('pop', 7.4 + i * 1.2, .45)}><b>${i + 1}.</b>${esc(x)}</div>`).join('')}</section>
+      <section class="scene">
+        <div class="msg me" data-fit ${A('pop', 12.2, .4)}>${esc(s.thanks || 'That would help a lot.')}</div>
+        <div class="typing" ${A('typing', 12.9, .6)}><i></i><i></i><i></i></div>
+        <div class="msg them" data-fit ${A('pop', 12.9, .45)}>${rich(s.result)}</div>
+        <div class="react" ${A('pop', 14.1, .45)}>${HEART}</div></section>
+      ${cta(s)}</div>`;
+    },
+    notes(s) {
+      cues = { pop: [.4, 5.3], tick: [7.1, 8.3, 9.5], ding: [13.6] };
+      return `<div class="notes">
+      <section class="scene"><p class="n-date" ${A('fade', .2, .4)}>NOTE TO SELF</p>
+        <h1 class="n-title" data-fit ${A('rise', .4, .7)}>${rich(s.hook)}</h1>
+        <p class="n-sub" data-fit ${A('rise', 1.8, .6)}>${esc(s.detail)}</p><i ${A('mark', 1.2, .6)} data-for=".n-title"></i></section>
+      <section class="scene"><h2 class="n-h" data-fit ${A('rise', 5.3, .6)}>${rich(s.fix)}</h2>
+        ${s.steps.map((x, i) => `<div class="n-item" ${A('rise', 6.3 + i * 1.2, .5)}><span class="box">${TICK}</span><span class="txt" data-fit>${esc(x)}</span><i ${A('tick', 7.1 + i * 1.2)}></i></div>`).join('')}</section>
+      <section class="scene"><p class="n-date" ${A('fade', 12.2, .4)}>RESULT</p>
+        <p class="n-res" data-fit ${A('rise', 12.4, .7)}>${rich(s.result)}</p><i ${A('mark', 13.4, .7)} data-for=".n-res"></i></section>
+      ${cta(s)}</div>`;
+    },
+    calm(s) {
+      XF = .9;
+      cues = { ding: [12.6] };
+      return `<div class="calm">
+      <section class="scene"><p class="c-kicker" ${A('fade', .3, 1)}>${esc(s.tag1 || 'A question')}</p><div class="c-rule" ${A('fade', .5, 1)}></div>
+        <h1 class="c-big" data-fit ${A('words', .7, .9)}>${rich(s.hook)}</h1><div class="c-rule" ${A('fade', 2.6, 1)}></div>
+        <p class="c-sub" data-fit ${A('fade', 2.9, 1.1)}>${esc(s.detail)}</p></section>
+      <section class="scene"><p class="c-kicker" ${A('fade', 5.3, 1)}>${esc(s.tag2 || 'A better way')}</p><div class="c-rule" ${A('fade', 5.4, 1)}></div>
+        <h2 class="c-h" data-fit ${A('words', 5.7, .9)}>${rich(s.fix)}</h2>
+        <ol class="c-steps">${s.steps.map((x, i) => `<li data-fit ${A('rise', 7.6 + i * 1.1, 1.1)}><b>${['One', 'Two', 'Three'][i]}</b>${esc(x)}</li>`).join('')}</ol></section>
+      <section class="scene"><p class="c-res" data-fit ${A('words', 12.5, 1)}>${rich(s.result)}</p></section>
+      ${cta(s)}</div>`;
+    },
+    typewriter(s) {
+      cues = { tick: [.4, 2.8, 5.3, 7.2, 8.2, 9.2, 12.4], ding: [14.0] };
+      return `<div class="typewriter">
+      <section class="scene"><p class="t-label" ${A('fade', .1, .3)}>&gt; ${esc(s.tag1 || 'problem')}</p>
+        <h1 class="t-big" data-fit ${A('type', .4, 2)}>${rich(s.hook)}</h1>
+        <p class="t-sub" data-fit ${A('type', 2.8, 1.6)}>${esc(s.detail)}</p></section>
+      <section class="scene"><p class="t-label" ${A('fade', 5.1, .3)}>&gt; ${esc(s.tag2 || 'fix')}</p>
+        <h2 class="t-big" style="font-size:86px" data-fit ${A('type', 5.3, 1.4)}>${rich(s.fix)}</h2>
+        ${s.steps.map((x, i) => `<div class="t-line"><span class="n" ${A('fade', 7.2 + i, .1)}>0${i + 1}</span><span data-fit ${A('type', 7.2 + i, .7)}>${esc(x)}</span><span class="ok" ${A('fade', 7.95 + i, .15)}>done</span></div>`).join('')}</section>
+      <section class="scene"><p class="t-label" ${A('fade', 12.1, .3)}>&gt; result</p>
+        <p class="t-big" style="font-size:116px" data-fit ${A('type', 12.4, 1.5)}>${rich(s.result)}</p></section>
+      ${cta(s)}</div>`;
+    }
+  };
+
+  function fill(spec) {
+    const errors = [];
+    style = spec.style || 'chat';
+    if (!STYLES.includes(style)) { errors.push('unknown style: ' + style); style = 'chat'; }
+    document.body.dataset.style = style;
+    ['hook', 'detail', 'fix', 'result', 'cta'].forEach(k => { if (!spec[k] || !String(spec[k]).trim()) errors.push('missing key: ' + k); });
+    if (!Array.isArray(spec.steps) || spec.steps.length !== 3) errors.push('steps needs exactly 3 items');
+    const s = { ...spec, steps: (spec.steps || []).concat(['', '', '']).slice(0, 3) };
+    s.initials = s.initials || plain(s.brand_name).split(/[\s-]+/).filter(w => /^[A-Za-z]/.test(w)).map(w => w[0]).join('').slice(0, 2).toUpperCase();
+    $$('[data-key]').forEach(el => el.textContent = s[el.dataset.key] || '');
+    $('#stage').innerHTML = BUILD[style](s);
+    return errors;
+  }
+
+  function init() {
+    S.scenes = $$('.scene');
+    S.fills = $$('.progress .fill');
+    S.bg = $('.bg');
+    els = $$('[data-a]').map(el => {
+      const o = { el, a: el.dataset.a, t: +el.dataset.t, d: +(el.dataset.d || .5) };
+      if (o.a === 'words') {
+        const ws = [];
+        const walk = n => [...n.childNodes].forEach(ch => {
+          if (ch.nodeType === 3) {
+            const f = document.createDocumentFragment();
+            ch.textContent.split(/(\s+)/).forEach(p => { if (!p) return; if (/^\s+$/.test(p)) f.appendChild(document.createTextNode(' '));
+              else { const sp = document.createElement('span'); sp.style.display = 'inline-block'; sp.textContent = p; f.appendChild(sp); ws.push(sp); } });
+            ch.replaceWith(f);
+          } else if (ch.nodeType === 1) walk(ch);
+        });
+        walk(el); o.words = ws;
+      }
+      if (o.a === 'type') { o.html = el.innerHTML; o.plain = el.textContent; }
+      if (o.a === 'mark') o.ems = [...o.el.parentNode.querySelectorAll(el.dataset.for + ' em')];
+      if (o.a === 'tick') o.item = el.parentNode;
+      return o;
+    });
+  }
+  const S = {};
+
+  function apply(o, t, rest) {
+    const p = P(t, o.t, o.d), el = o.el;
+    switch (o.a) {
+      case 'rise': { const e = outCubic(p); el.style.opacity = p; el.style.transform = `translateY(${((1 - e) * 50).toFixed(1)}px)`; break; }
+      case 'fade': el.style.opacity = p; break;
+      case 'pop': { const e = outBack(p); el.style.opacity = clamp(p * 3); el.style.transform = `scale(${(.6 + .4 * e).toFixed(4)})`; break; }
+      case 'words': o.words.forEach((w, i) => { const q = P(t, o.t + i * .16, o.d); w.style.opacity = q; w.style.transform = `translateY(${((1 - outCubic(q)) * 26).toFixed(1)}px)`; w.style.filter = q < 1 ? `blur(${((1 - q) * 8).toFixed(1)}px)` : ''; }); break;
+      case 'type': {
+        if (p >= 1 || rest) { el.innerHTML = o.html + (rest || t > o.t + o.d + .9 ? '' : '<span class="caret"></span>'); }
+        else if (p <= 0) el.innerHTML = '';
+        else el.innerHTML = esc(o.plain.slice(0, Math.round(o.plain.length * p))) + '<span class="caret"></span>';
+        break;
+      }
+      case 'typing': {
+        const on = !rest && t >= o.t - o.d && t < o.t;
+        el.style.display = on ? 'flex' : 'none';
+        if (on) [...el.children].forEach((d, i) => d.style.transform = `translateY(${(Math.sin(t * 9 - i * .9) * -7).toFixed(1)}px)`);
+        break;
+      }
+      case 'tick': { const on = t >= o.t; o.item.classList.toggle('on', on); o.item.querySelector('.box').style.transform = on ? `scale(${(1 + .25 * Math.exp(-(t - o.t) * 8)).toFixed(3)})` : ''; break; }
+      case 'mark': o.ems.forEach((em, i) => em.style.backgroundSize = `${(outCubic(P(t, o.t + i * .2, o.d)) * 100).toFixed(1)}% 100%`); break;
+    }
+  }
+
+  function seek(t, opt = {}) {
+    const rest = !!opt.rest;
+    S.fills.forEach((f, i) => f.style.width = (P(t, B[i], B[i + 1] - B[i]) * 100).toFixed(2) + '%');
+    S.bg.style.transform = `translate(${(Math.sin(t * .21) * 40).toFixed(1)}px,${(Math.cos(t * .17) * 40).toFixed(1)}px) scale(${(1.04 + .03 * Math.sin(t * .13)).toFixed(4)})`;
+    const cardOn = t < B[3];   // phone / paper only behind scenes 1-3
+    ['.phone', '.paper'].forEach(q => { const el = $(q); el.style.opacity = cardOn ? 1 : clamp(1 - (t - B[3]) / .4); });
+    S.scenes.forEach((sc, i) => {
+      const s = B[i], e = B[i + 1];
+      const vis = t >= s && t < e;
+      sc.style.visibility = vis ? 'visible' : 'hidden';
+      if (!vis) { sc.style.opacity = 0; return; }
+      const enter = i === 0 || rest ? 1 : P(t, s, XF), leave = i === 3 || rest ? 0 : P(t, e - XF, XF);
+      sc.style.opacity = Math.min(enter, 1 - leave).toFixed(3);
+    });
+    els.forEach(o => apply(o, t, rest && o.t <= t));
+  }
+
+  function restScene(i) {
+    seek(REST[i], { rest: true });
+    S.scenes.forEach((s, n) => s.classList.toggle('on', n === i));
+  }
+
+  return { DUR, FPS, COVER, REST, get cues() { return cues; }, fill, init, seek, restScene };
+})();
+</script>
+</body>
+</html>
