@@ -132,8 +132,8 @@ Looks: `light`, `dark`, `bold` (solid brand colour), `winter` (snow), `newyear` 
 
 | kind | action | how |
 |---|---|---|
-| text-link | `create_post` | `commentary` + `link` + `link_title`. Style `problem-fix`: 80–180 words. `list`: hook, 3–5 short numbered/arrowed points, CTA. `question`: open and close with a real question, 60–130 words. |
-| video | `create_video_post` | `video_url` = the reel MP4 raw URL, `title` = the hook, `commentary` 40–100 words with the site URL. If LinkedIn is still processing, wait ~2 minutes and call again with the returned `video_urn` (that is not a retry). |
+| text-link | `create_post` | `commentary` + `link` + `link_title`. Style `problem-fix`: 80–180 words. `list`: hook, 3–5 short numbered/arrowed points, CTA. `question`: open and close with a real question, 60–130 words. `poll`: hook, "Which one is you?" with two short options (A / B), one line on how the brand fixes either, CTA, 50–110 words. |
+| video | `create_video_post` | `video_url` = the reel MP4 raw URL, `title` = the hook, `commentary` 40–100 words with the site URL (style `question`: the commentary opens and closes with a question). If LinkedIn is still processing, wait ~2 minutes and call again with the returned `video_urn` (that is not a retry). |
 | document | `create_document_post` | render the reel with `--slides`; `document_url` = the `-slides.pdf` raw URL, `title` = the hook, `commentary` 40–100 words with the site URL. Same `document_urn` rule as video. |
 | image | `create_image_post` | `image_url` = the cover JPG raw URL, `commentary` 60–140 words with the site URL. |
 

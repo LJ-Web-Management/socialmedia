@@ -23,6 +23,7 @@ How to use it:
 |---|---|---|---|
 | Dec 1-31 | Year-end close, next-year planning and budgets | all | plan next year now; close out gaps |
 | Dec (winter) | Cold, ice, short daylight, winter driving | ict | cold-weather and winter-driving safety training (general) |
+| Dec (all month) to Jan 1 | National Impaired Driving Prevention Month; NHTSA holiday "Drive Sober" campaign ([NHTSA](https://www.nhtsa.gov/drive-sober-december-and-every-month)) | ict | general safe-driving reminder for drivers and fleets (ELDT); no enforcement claims |
 | Dec 21 | Winter solstice (shortest day) | ict, lj | darker commutes; "get time back" automation angle |
 | Dec 24-25 | Christmas Eve / Day | all | light, warm, short; holiday look; no hard sell |
 | Dec 26-Jan 1 | Kwanzaa; quiet week between holidays | all | low engagement: keep posts short, reflective, planning-focused |
@@ -34,21 +35,22 @@ How to use it:
 | Jan 1 | New Year's Day | all | new year, new skill / new system |
 | Jan (all month) | Resolutions; job-search and career-change season | cei, ai-skills | Career Match Quiz; learn one AI skill for your role |
 | Jan (all month) | New budgets, new hires starting | ict, lj | onboarding new hires with the right training; automate onboarding |
+| Jan (all month) | National Mentoring Month ([MENTOR](https://www.mentoring.org/campaigns/national-mentoring-month/)) | cei, ict | learning from experienced people; onboarding new hires well |
 | Jan 18 | Martin Luther King Jr. Day | all | respectful; a day of service. No product promotion on this day |
 
 ## February 2027
 | Date | Event | Brands | Angle |
 |---|---|---|---|
-| Feb (all month) | Career and Technical Education (CTE) Month (verify) | cei | schools program; job-title training |
-| Feb 1-Apr 30 | OSHA Form 300A posting period (verify) | ict | records and completion tracking for compliance (general) |
-| Feb 6 | Lunar New Year (verify) | all | light greeting only |
+| Feb (all month) | Career and Technical Education (CTE) Month (verified: held every February, [ACTE](https://www.acteonline.org/cte-month/)) | cei | schools program; job-title training |
+| Feb 1-Apr 30 | OSHA Form 300A posting period (verified, [OSHA ITA](https://www.osha.gov/injuryreporting); [AHCA/NCAL](https://www.ahcancal.org/News-and-Communications/Blog/Pages/Important-Reminder-OSHA-300A-Posting-Deadline-(Feb-1)-and-ITA-Submission-Deadline-(March-2)-%E2%80%93-Resources-Available-.aspx)) | ict | records and completion tracking for compliance (general) |
+| Feb 6 | Lunar New Year (verified, [Punchbowl](https://www.punchbowl.com/holidays/2027/2/6/lunar-new-year)) | all | light greeting only |
 | Feb 14 | Valentine's Day; "the big game" weekend (verify) | lj, ai-skills | playful "love your workflow" angles; never the trademark |
 | Feb 15 | Presidents' Day | all | quiet |
 
 ## March 2027
 | Date | Event | Brands | Angle |
 |---|---|---|---|
-| early Mar | OSHA injury and illness electronic submission deadline (verify) | ict | records ready for submission (general) |
+| Mar 2 | OSHA injury and illness electronic submission (ITA) deadline for covered establishments (verified, [OSHA ITA](https://www.osha.gov/injuryreporting)) | ict | records ready for submission (general) |
 | Mar 14 | Daylight saving time starts | lj, ai-skills | "lost an hour? get it back" automation / AI angle |
 | Mar 17 | St. Patrick's Day | lj, ai-skills | light "lucky" humor only |
 | Mar 28 | Easter (verify) | all | light greeting only |

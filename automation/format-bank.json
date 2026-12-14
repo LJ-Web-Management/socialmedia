@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-11",
+  "updated": "2026-12-14",
   "rules": {
     "min_uses_to_judge": 4,
     "retire_below": 0.75,
@@ -204,6 +204,24 @@
       "added": "2026-12-10",
       "window": null,
       "idea": "Single image: the reel cover JPG (create_image_post), site URL in the text."
+    },
+    {
+      "id": "L07",
+      "kind": "video",
+      "style": "question",
+      "status": "testing",
+      "added": "2026-12-14",
+      "window": null,
+      "idea": "Exploit of L04 (best-scoring live format, 1.17): same native video upload, but the caption opens and closes with a real question to the reader (L03 writing style). Only the caption style changed."
+    },
+    {
+      "id": "L08",
+      "kind": "text-link",
+      "style": "poll",
+      "status": "testing",
+      "added": "2026-12-14",
+      "window": null,
+      "idea": "Explore (from backlog): poll-style text post. Hook, then 'Which one is you? A) ... or B) ...' with two short options, one line on how the brand fixes either, CTA, link card (create_post). 50-110 words. Invites comments."
     }
   ],
   "backlog": [
@@ -212,7 +230,6 @@
     "countdown reel: '3 ... 2 ... 1' numbered scenes, one tip per scene",
     "quote-card reel: one strong line from the brand facts, slow and calm, minimal motion",
     "split-screen before/after: both halves visible at once",
-    "LinkedIn poll-style text post ending with 'A or B?' options in the text",
     "LinkedIn short 'one-liner + link' post (under 40 words)",
     "spring look (pastel, petals) for March-May; summer look (sun, heat) for June-August",
     "different pacing: 12 s cut of the same reel (shorter = higher completion?)",
