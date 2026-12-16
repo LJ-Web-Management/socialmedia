@@ -25,6 +25,8 @@ Spec keys:
              notes       notes-app checklist that gets ticked off, highlighted result
              calm        cinematic serif statements fading in word by word, calm music
              typewriter  dark screen, monospace text typed out with a caret
+             showcase    dark studio look: typed hook in a design-tool selection box, glowing step path,
+                         toggle from the optional "before" line to the result, flare into the wordmark
            format and look apply to kinetic only; tag1/tag2 label the calm and typewriter scenes;
            chat also takes an optional "thanks" line (the viewer's reply before the result).
   mood     optional music override: drive | soft | calm (default: kinetic=drive, calm=calm, others=soft)
