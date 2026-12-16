@@ -236,7 +236,14 @@ window.REEL = (() => {
   const rich = s => nb(esc(s).replace(/\*([^*]+)\*([?!.,:]*)/g, '<em>$1$2</em>'));
   const plain = s => String(s).replace(/\*/g, '');
   const STYLES = ['chat', 'notes', 'calm', 'typewriter', 'showcase'];
-  let style = 'chat', XF = .35, els = [], cues = {};
+  let style = 'chat', XF = .35, els = [], cues = {}, mood = null;
+  // Style modules: templates/styles/<name>.js call REEL.register(name, {css, build(s, H), init(H)?, seek(t, rest, H)?, xf?, mood?}).
+  // render_reel.py loads the module file for the spec's style before REEL.fill().
+  const MODS = {};
+  function register(name, mod) {
+    MODS[name] = mod;
+    if (mod.css) { const st = document.createElement('style'); st.textContent = mod.css; document.head.appendChild(st); }
+  }
 
   // a = kind, t = start, d = duration.  kinds: rise pop fade words type typing tick mark
   const A = (a, t, d = '') => `data-a="${a}" data-t="${t}"${d !== '' ? ` data-d="${d}"` : ''}`;
@@ -432,14 +439,20 @@ window.REEL = (() => {
   function fill(spec) {
     const errors = [];
     style = spec.style || 'chat';
-    if (!STYLES.includes(style)) { errors.push('unknown style: ' + style); style = 'chat'; }
+    if (!STYLES.includes(style) && !MODS[style]) { errors.push('unknown style: ' + style + ' (no BUILD and no templates/styles/' + style + '.js)'); style = 'chat'; }
     document.body.dataset.style = style;
     ['hook', 'detail', 'fix', 'result', 'cta'].forEach(k => { if (!spec[k] || !String(spec[k]).trim()) errors.push('missing key: ' + k); });
     if (!Array.isArray(spec.steps) || spec.steps.length !== 3) errors.push('steps needs exactly 3 items');
     const s = { ...spec, steps: (spec.steps || []).concat(['', '', '']).slice(0, 3) };
     s.initials = s.initials || plain(s.brand_name).split(/[\s-]+/).filter(w => /^[A-Za-z]/.test(w)).map(w => w[0]).join('').slice(0, 2).toUpperCase();
     $$('[data-key]').forEach(el => el.textContent = s[el.dataset.key] || '');
-    $('#stage').innerHTML = BUILD[style](s);
+    if (MODS[style]) {
+      const m = MODS[style]; XF = m.xf ?? .35; mood = m.mood || null; cues = JSON.parse(JSON.stringify(m.cues || {}));
+      const r = m.build(s, H);
+      $('#stage').innerHTML = typeof r === 'string' ? r : r.html;
+      if (r && r.cues) cues = r.cues;
+      if (r && r.errors) errors.push(...r.errors);
+    } else $('#stage').innerHTML = BUILD[style](s);
     return errors;
   }
 
@@ -464,8 +477,12 @@ window.REEL = (() => {
       if (o.a === 'type') { o.html = el.innerHTML; o.plain = el.textContent; }
       if (o.a === 'mark') o.ems = [...o.el.parentNode.querySelectorAll(el.dataset.for + ' em')];
       if (o.a === 'tick') o.item = el.parentNode;
+      if (o.a === 'draw') { o.len = el.getTotalLength ? el.getTotalLength() : 0; el.style.strokeDasharray = o.len; }
+      if (o.a === 'scramble') { o.html = el.innerHTML; o.plain = el.textContent; }
+      if (el.dataset.o) o.out = +el.dataset.o;
       return o;
     });
+    if (MODS[style] && MODS[style].init) MODS[style].init(H);
     if (style === 'showcase') scInit();
   }
   const S = {};
@@ -491,7 +508,29 @@ window.REEL = (() => {
       }
       case 'tick': { const on = t >= o.t; o.item.classList.toggle('on', on); o.item.querySelector('.box').style.transform = on ? `scale(${(1 + .25 * Math.exp(-(t - o.t) * 8)).toFixed(3)})` : ''; break; }
       case 'mark': o.ems.forEach((em, i) => em.style.backgroundSize = `${(outCubic(P(t, o.t + i * .2, o.d)) * 100).toFixed(1)}% 100%`); break;
+      // ---- generic kinds for style modules ----
+      case 'left': case 'right': { const e = outCubic(p); el.style.opacity = p; el.style.transform = `translateX(${((1 - e) * (o.a === 'left' ? -140 : 140)).toFixed(1)}px)`; break; }
+      case 'drop': { const e = outBack(p); el.style.opacity = clamp(p * 3); el.style.transform = `translateY(${((1 - e) * -180).toFixed(1)}px)`; break; }
+      case 'zoom': { const e = outCubic(p); el.style.opacity = p; el.style.transform = `scale(${(1.5 - .5 * e).toFixed(4)})`; break; }
+      case 'stamp': { const e = outBack(p); el.style.opacity = clamp(p * 4); el.style.transform = `scale(${(2.2 - 1.2 * e).toFixed(4)}) rotate(${el.dataset.r || 0}deg)`; break; }
+      case 'flip': { const e = outCubic(p); el.style.opacity = p > 0 ? 1 : 0; el.style.transform = `perspective(1600px) rotateY(${((1 - e) * 90).toFixed(2)}deg)`; break; }
+      case 'flipx': { const e = outCubic(p); el.style.opacity = p > 0 ? 1 : 0; el.style.transform = `perspective(1600px) rotateX(${((1 - e) * -90).toFixed(2)}deg)`; break; }
+      case 'grow': el.style.transform = `scaleX(${outCubic(p).toFixed(4)})`; el.style.opacity = p > 0 ? 1 : 0; break;
+      case 'growy': el.style.transform = `scaleY(${outCubic(p).toFixed(4)})`; el.style.opacity = p > 0 ? 1 : 0; break;
+      case 'draw': el.style.strokeDashoffset = (o.len * (1 - outCubic(p))).toFixed(1); el.style.opacity = p > 0 ? 1 : 0; break;
+      case 'cut': el.style.opacity = t >= o.t ? 1 : 0; break;
+      case 'blur': el.style.opacity = p; el.style.filter = p < 1 ? `blur(${((1 - p) * 18).toFixed(1)}px)` : ''; break;
+      case 'flicker': { const seq = [0, 1, 0, 1, .2, 1, 0, 1, 1, .4, 1]; el.style.opacity = p >= 1 || rest ? 1 : p <= 0 ? 0 : seq[Math.floor(p * seq.length)]; break; }
+      case 'scramble': {
+        if (p >= 1 || rest) { el.innerHTML = o.html; break; }
+        if (p <= 0) { el.innerHTML = '&nbsp;'; break; }
+        const CH = 'ABCDEFGHJKLMNPQRSTUVWXYZ0123456789#%&*+=?';
+        const n = Math.round(o.plain.length * p), fr = Math.floor(t * 30);
+        el.textContent = o.plain.slice(0, n) + o.plain.slice(n).replace(/\S/g, (c, i) => CH[(i * 7 + fr * 13 + c.charCodeAt(0)) % CH.length]);
+        break;
+      }
     }
+    if (o.out !== undefined && !(rest && false)) { const q = P(t, o.out, .3); if (q > 0) el.style.opacity = ((+el.style.opacity || (el.style.opacity === '' ? 1 : 0)) * (1 - q)).toFixed(3); }
   }
 
   function seek(t, opt = {}) {
@@ -510,6 +549,7 @@ window.REEL = (() => {
     });
     els.forEach(o => apply(o, t, rest && o.t <= t));
     if (style === 'showcase') scSeek(t, rest);
+    if (MODS[style] && MODS[style].seek) MODS[style].seek(t, rest, H);
   }
 
   function restScene(i) {
@@ -517,7 +557,9 @@ window.REEL = (() => {
     S.scenes.forEach((s, n) => s.classList.toggle('on', n === i));
   }
 
-  return { DUR, FPS, COVER, REST, get cues() { return cues; }, fill, init, seek, restScene };
+  const H = { A, rich, esc, nb, plain, P, clamp, outCubic, outBack, inOut, $, $$, cta, B, DUR, FPS, REST,
+              get cues() { return cues; }, set cues(v) { cues = v; } };
+  return { DUR, FPS, COVER, REST, get cues() { return cues; }, get mood() { return mood; }, fill, init, seek, restScene, register, H };
 })();
 </script>
 </body>

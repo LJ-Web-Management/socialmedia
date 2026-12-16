@@ -124,19 +124,22 @@ def main():
             page = browser.new_page(viewport={"width": 1080, "height": 1920}, device_scale_factor=1)
             style = spec.get("style", "kinetic")
             page.goto((HERE / ("reel-motion.html" if style == "kinetic" else "reel-styles.html")).resolve().as_uri())
+            mod = HERE / "styles" / f"{style}.js"
+            if style != "kinetic" and mod.exists():
+                page.add_script_tag(path=str(mod))
             page.evaluate("b => document.body.dataset.brand = b", brand)
             problems += page.evaluate("s => REEL.fill(s)", spec)
             page.evaluate("document.fonts.ready")
             page.wait_for_timeout(150)
             page.evaluate("REEL.init()")
-            meta = page.evaluate("({dur: REEL.DUR, fps: REEL.FPS, cover: REEL.COVER, cues: REEL.cues})")
+            meta = page.evaluate("({dur: REEL.DUR, fps: REEL.FPS, cover: REEL.COVER, cues: REEL.cues, mood: REEL.mood || null})")
 
             for i in range(4):
                 page.evaluate("i => REEL.restScene(i)", i)
                 problems += page.evaluate(CHECK_JS)
             page.evaluate("document.querySelectorAll('.scene').forEach(s => s.classList.remove('on'))")
 
-            mood = spec.get("mood") or {"kinetic": "drive", "calm": "calm"}.get(style, "soft")
+            mood = spec.get("mood") or meta.get("mood") or {"kinetic": "drive", "calm": "calm"}.get(style, "soft")
             reel_music.make_track(audio, brand, seed, meta["dur"], meta["cues"], mood=mood)
 
             frames = int(round(meta["dur"] * meta["fps"]))
