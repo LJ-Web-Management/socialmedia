@@ -140,6 +140,75 @@ body[data-style="typewriter"] .cta-line{font-size:60px}
 body[data-style="typewriter"] .cta-tag{background:rgba(255,255,255,.1)}
 body[data-style="typewriter"] .cta-btn{color:#0D1117;background:var(--glow);border-radius:14px;font-size:48px}
 body[data-style="typewriter"] .cta-small{color:#8B98A8}
+
+/* =================== SHOWCASE =================== */
+/* dark studio look: starfield, brand-colour glow, design-tool selection box, glowing step path,
+   toggle switch, flare into the wordmark. Inspired by agency motion-design reels. */
+body[data-style="showcase"]{background:#07080B;color:#F4F4F2}
+body[data-style="showcase"] .bg{background:radial-gradient(1100px 1000px at 50% 42%,color-mix(in srgb,var(--glow) 14%,transparent),transparent 70%),#07080B}
+body[data-style="showcase"] .brand .word{color:#F4F4F2;font-size:40px}
+body[data-style="showcase"] .brand img{background:#fff;border-radius:20px;padding:10px 18px;box-sizing:content-box}
+body[data-style="showcase"] .progress .seg{background:rgba(255,255,255,.12)}
+.stars,.hud,.sc-flare,.cursor{display:none}
+body[data-style="showcase"] .stars,body[data-style="showcase"] .hud,body[data-style="showcase"] .sc-flare,body[data-style="showcase"] .cursor{display:block}
+.stars{position:absolute;inset:0;pointer-events:none}
+.stars i{position:absolute;border-radius:50%;background:#fff}
+.hud{position:absolute;top:262px;font:700 24px/1 "JetBrains Mono",monospace;letter-spacing:.14em;color:rgba(255,255,255,.32);text-transform:uppercase;z-index:5;white-space:nowrap}
+.hud.l{left:80px}.hud.r{right:80px}
+.hud.l::before{content:"";display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--glow);margin-right:14px;vertical-align:1px}
+.sc-flare{position:absolute;left:50%;top:50%;width:60px;height:60px;margin:-30px;border-radius:50%;z-index:4;opacity:0;pointer-events:none;
+  background:radial-gradient(circle,#fff 0 16%,var(--glow) 42%,transparent 72%);
+  box-shadow:0 0 80px 30px color-mix(in srgb,var(--glow) 55%,transparent),0 0 260px 120px color-mix(in srgb,var(--glow) 22%,transparent)}
+.cursor{position:absolute;left:0;top:0;width:58px;height:58px;z-index:8;opacity:0;pointer-events:none}
+.cursor svg{width:58px;height:58px;filter:drop-shadow(0 4px 8px rgba(0,0,0,.5))}
+.cursor .tagc{position:absolute;left:44px;top:50px;padding:6px 12px;border-radius:8px;background:var(--glow);color:#07080B;font:700 20px/1 "JetBrains Mono",monospace;white-space:nowrap}
+.showcase .scene{padding:330px 80px 360px}
+.sc-sel{position:relative}
+.sc-hook{font:800 128px/1.05 "Sora",sans-serif;letter-spacing:-.04em;text-align:center;max-height:560px;overflow:hidden}
+.sc-hook em{font-style:normal;color:var(--glow)}
+.sc-hook .caret{width:.07em;margin-left:.04em;margin-right:-.11em}
+.sc-box{position:absolute;inset:-26px -30px;border:3px solid var(--glow);transform-origin:0 0;opacity:0}
+.sc-box b{position:absolute;width:24px;height:24px;background:#07080B;border:3px solid var(--glow)}
+.sc-box b:nth-child(1){left:-14px;top:-14px}.sc-box b:nth-child(2){right:-14px;top:-14px}
+.sc-box b:nth-child(3){left:-14px;bottom:-14px}.sc-box b:nth-child(4){right:-14px;bottom:-14px}
+.sc-chip{position:absolute;left:-3px;top:-60px;padding:9px 16px;background:var(--glow);color:#07080B;font:700 24px/1 "JetBrains Mono",monospace;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+.sc-dim{position:absolute;left:50%;bottom:-62px;transform:translateX(-50%);padding:8px 14px;border-radius:6px;background:rgba(255,255,255,.1);color:rgba(255,255,255,.6);font:700 22px/1 "JetBrains Mono",monospace;white-space:nowrap}
+.sc-detail{margin-top:130px;font:500 48px/1.4 "Inter",sans-serif;color:rgba(244,244,242,.62);text-align:center;max-height:210px;overflow:hidden}
+.sc-kick{position:relative;font:italic 500 66px/1.1 "Source Serif 4",serif;color:rgba(244,244,242,.88);text-align:center;white-space:nowrap}
+.sc-kick .ul{position:absolute;left:0;right:0;bottom:-10px;height:4px;border-radius:2px;background:var(--glow);transform-origin:0 50%;transform:scaleX(0)}
+.sc-fix{margin-top:40px;font:800 84px/1.08 "Sora",sans-serif;letter-spacing:-.03em;text-align:center;max-height:280px;overflow:hidden}
+.sc-fix em{font-style:normal;color:var(--glow)}
+.sc-path{position:relative;width:100%;margin-top:80px}
+.sc-path svg{position:absolute;left:0;top:0;overflow:visible}
+.sc-path path{fill:none;stroke-linecap:round}
+.sc-path .base{stroke:rgba(255,255,255,.13);stroke-width:4;stroke-dasharray:2 12}
+.sc-path .lit{stroke:var(--glow);stroke-width:5;filter:drop-shadow(0 0 10px var(--glow))}
+.sc-spark{position:absolute;left:0;top:0;width:44px;height:44px;margin:-22px;border-radius:50%;opacity:0;z-index:3;
+  background:radial-gradient(circle,#fff 0 22%,var(--glow) 50%,transparent 74%);box-shadow:0 0 40px 14px color-mix(in srgb,var(--glow) 60%,transparent)}
+.sc-step{position:relative;display:flex;align-items:center;gap:40px;margin-top:54px}
+.sc-step:first-of-type{margin-top:0}
+.sc-dot{flex:none;width:60px;height:60px;margin-left:50px;border-radius:50%;border:4px solid rgba(255,255,255,.25);background:#0C0E12;position:relative;z-index:2}
+.sc-card{flex:1;padding:26px 36px;border-radius:34px;border:2px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);font:600 44px/1.25 "Inter",sans-serif;color:rgba(244,244,242,.42);max-height:190px;overflow:hidden}
+.sc-card small{display:block;font:700 22px/1 "JetBrains Mono",monospace;letter-spacing:.16em;color:rgba(255,255,255,.32);margin-bottom:14px}
+.sc-step.on .sc-dot{background:var(--glow);border-color:var(--glow);box-shadow:0 0 34px 8px color-mix(in srgb,var(--glow) 55%,transparent)}
+.sc-step.on .sc-card{color:#F4F4F2;border-color:color-mix(in srgb,var(--glow) 70%,transparent);background:color-mix(in srgb,var(--glow) 14%,transparent)}
+.sc-step.on small{color:var(--glow)}
+.sc-tlabel{font:700 26px/1 "JetBrains Mono",monospace;letter-spacing:.16em;color:rgba(255,255,255,.42);text-transform:uppercase}
+.sc-toggle{position:relative;margin-top:44px;width:300px;height:150px;border-radius:75px;background:#1A1D24;border:3px solid rgba(255,255,255,.12);overflow:visible}
+.sc-toggle .on{position:absolute;inset:-3px;border-radius:75px;background:var(--glow);opacity:0;box-shadow:0 0 60px color-mix(in srgb,var(--glow) 55%,transparent)}
+.sc-knob{position:absolute;left:14px;top:14px;width:116px;height:116px;border-radius:50%;background:#EDEDEA;box-shadow:0 6px 16px rgba(0,0,0,.35)}
+.sc-ring{position:absolute;left:50%;top:50%;width:150px;height:150px;margin:-75px;border:4px solid var(--glow);border-radius:50%;opacity:0}
+.sc-swap{position:relative;margin-top:90px;width:100%;height:360px}
+.sc-before,.sc-after{position:absolute;left:0;right:0;top:0;text-align:center;overflow:hidden}
+.sc-before{font:600 70px/1.2 "Inter",sans-serif;color:rgba(244,244,242,.4);max-height:260px}
+.sc-after{font:800 100px/1.1 "Sora",sans-serif;letter-spacing:-.03em;max-height:340px;opacity:0}
+.sc-after em{font-style:normal;color:var(--glow)}
+.sc-word{font:800 140px/1.02 "Sora",sans-serif;letter-spacing:-.045em;text-align:center;max-height:440px;overflow:hidden}
+.sc-word .dot{color:var(--glow)}
+.sc-tags{margin-top:36px;font:700 26px/1.6 "JetBrains Mono",monospace;letter-spacing:.16em;color:rgba(255,255,255,.45);text-transform:uppercase;text-align:center;max-height:130px;overflow:hidden}
+.sc-cta{margin-top:70px;font:600 56px/1.25 "Inter",sans-serif;text-align:center;min-height:70px;max-height:150px;overflow:hidden}
+.sc-pill{margin-top:50px;padding:28px 50px;border-radius:999px;background:var(--glow);color:#07080B;font:800 46px/1 "Sora",sans-serif;white-space:nowrap;box-shadow:0 0 70px color-mix(in srgb,var(--glow) 45%,transparent)}
+.sc-small{margin-top:36px;font:600 32px/1.3 "Inter",sans-serif;color:rgba(244,244,242,.55);text-align:center}
 </style>
 </head>
 <body data-brand="ai-skills" data-style="chat">
@@ -148,7 +217,11 @@ body[data-style="typewriter"] .cta-small{color:#8B98A8}
 <div class="paper"></div>
 <div class="progress"><div class="seg"><div class="fill"></div></div><div class="seg"><div class="fill"></div></div><div class="seg"><div class="fill"></div></div><div class="seg"><div class="fill"></div></div></div>
 <div class="brand"><img class="lj" src="brand/lj-logo.png" alt=""><img class="cei" src="brand/cei-logo.png" alt=""><span class="word" data-key="brand_name"></span></div>
+<div class="stars"></div>
+<div class="hud l"></div><div class="hud r"></div>
 <main id="stage"></main>
+<div class="sc-flare"></div>
+<div class="cursor"><svg viewBox="0 0 24 24"><path d="M4 2.5l15 9.2-6.6 1.4L9.6 20z" fill="#fff" stroke="#07080B" stroke-width="1.4" stroke-linejoin="round"/></svg><span class="tagc" data-key="initials"></span></div>
 
 <script>
 window.REEL = (() => {
@@ -162,7 +235,7 @@ window.REEL = (() => {
   const nb = h => h.replace(/([^\s<>]*[-.][^\s<>]*[A-Za-z0-9])/g, m => /^[^<>]+$/.test(m) ? `<span style="white-space:nowrap">${m}</span>` : m);   // keep follow-up / site.com on one line
   const rich = s => nb(esc(s).replace(/\*([^*]+)\*([?!.,:]*)/g, '<em>$1$2</em>'));
   const plain = s => String(s).replace(/\*/g, '');
-  const STYLES = ['chat', 'notes', 'calm', 'typewriter'];
+  const STYLES = ['chat', 'notes', 'calm', 'typewriter', 'showcase'];
   let style = 'chat', XF = .35, els = [], cues = {};
 
   // a = kind, t = start, d = duration.  kinds: rise pop fade words type typing tick mark
@@ -235,8 +308,126 @@ window.REEL = (() => {
       <section class="scene"><p class="t-label" ${A('fade', 12.1, .3)}>&gt; result</p>
         <p class="t-big" style="font-size:116px" data-fit ${A('type', 12.4, 1.5)}>${rich(s.result)}</p></section>
       ${cta(s)}</div>`;
+    },
+    showcase(s) {
+      XF = .3;
+      cues = { tick: [.3, 2.2], whoosh: [4.85, 11.85, 15.85], blip: [], pop: [13.3], ding: [16.75] };
+      const tags = plain(s.tagline);
+      return `<div class="showcase">
+      <section class="scene"><div class="sc-sel">
+          <h1 class="sc-hook" data-fit ${A('type', .3, 1.6)}>${rich(s.hook)}</h1>
+          <div class="sc-box"><b></b><b></b><b></b><b></b><span class="sc-chip">${esc(s.tag1 || 'The problem')}</span><span class="sc-dim">Sora 800 · 128 px</span></div></div>
+        <p class="sc-detail" data-fit ${A('rise', 3.0, .6)}>${esc(s.detail)}</p></section>
+      <section class="scene"><p class="sc-kick" ${A('rise', 5.2, .6)}>${esc(s.tag2 || "Here's the fix")}<span class="ul"></span></p>
+        <h2 class="sc-fix" data-fit ${A('rise', 5.6, .6)}>${rich(s.fix)}</h2>
+        <div class="sc-path"><svg><path class="base"/><path class="lit"/></svg><i class="sc-spark"></i>
+          ${s.steps.map((x, i) => `<div class="sc-step" ${A('rise', 6.1 + i * .15, .5)}><span class="sc-dot"></span><div class="sc-card" data-fit><small>Step 0${i + 1}</small>${esc(x)}</div></div>`).join('')}</div></section>
+      <section class="scene"><p class="sc-tlabel" ${A('fade', 12.1, .4)}>toggle / ${esc(plain(s.brand_name)).toLowerCase()}</p>
+        <div class="sc-toggle" ${A('pop', 12.2, .5)}><i class="on"></i><i class="sc-knob"></i><i class="sc-ring"></i></div>
+        <div class="sc-swap"><p class="sc-before" data-fit ${A('rise', 12.4, .5)}>${rich(s.before || s.tag1 || 'The old way.')}</p>
+          <p class="sc-after" data-fit>${rich(s.result)}</p></div></section>
+      <section class="scene"><h2 class="sc-word" data-fit ${A('words', 16.45, .55)}>${esc(s.brand_name)}</h2>
+        <p class="sc-tags" data-fit ${A('fade', 17.0, .5)}>${esc(tags)}</p>
+        <p class="sc-cta" data-fit ${A('type', 17.4, 1.1)}>${nb(esc(s.cta))}</p>
+        <div class="sc-pill" ${A('pop', 18.3, .5)}>${esc(s.url)}</div>
+        <p class="sc-small" ${A('fade', 18.8, .5)}>${esc(s.small)}</p></section></div>`;
     }
   };
+
+  // ---------- showcase runtime: stars, HUD, cursor, selection box, step path, toggle, flare ----------
+  const SC = {};
+  const inOut = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+  function scInit() {
+    const st = $('.stars'); let r = 7;
+    const rnd = () => (r = (r * 16807) % 2147483647) / 2147483647;
+    st.innerHTML = Array.from({ length: 90 }, () => { const z = rnd(); return `<i style="left:${(rnd() * 1080).toFixed(0)}px;top:${(rnd() * 1920).toFixed(0)}px;width:${(1.5 + z * 3.5).toFixed(1)}px;height:${(1.5 + z * 3.5).toFixed(1)}px" data-z="${z.toFixed(3)}" data-p="${(rnd() * 6.28).toFixed(2)}"></i>`; }).join('');
+    SC.stars = [...st.children].map(el => ({ el, z: +el.dataset.z, p: +el.dataset.p }));
+    const wm = $$('.sc-word span'); if (wm.length) wm[wm.length - 1].insertAdjacentHTML('beforeend', '<span class="dot">.</span>');
+    SC.hl = $('.hud.l'); SC.hr = $('.hud.r'); SC.cur = $('.cursor'); SC.flare = $('.sc-flare');
+    SC.names = ['problem', 'the fix', 'result', 'get started'];
+    // selection box: fix the hook height so typing doesn't shift the layout, remember corners for the cursor
+    const sel = $('.sc-sel'), box = $('.sc-box');
+    sel.style.height = sel.offsetHeight + 'px';
+    SC.box = box;
+    const br = box.getBoundingClientRect();
+    SC.tl = [br.left, br.top]; SC.br = [br.right, br.bottom];
+    // step path through the dots
+    const wrap = $('.sc-path'), wr = wrap.getBoundingClientRect(), svg = wrap.querySelector('svg');
+    svg.setAttribute('width', wr.width); svg.setAttribute('height', wr.height);
+    const pts = $$('.sc-dot').map(d => { const b = d.getBoundingClientRect(); return [b.left + b.width / 2 - wr.left, b.top + b.height / 2 - wr.top]; });
+    let dd = `M${pts[0][0]} ${pts[0][1] - 70}L${pts[0][0]} ${pts[0][1]}`; const prefixes = [dd];
+    for (let i = 1; i < pts.length; i++) {
+      const [x0, y0] = pts[i - 1], [x1, y1] = pts[i], w = i % 2 ? 110 : -110;
+      dd += `C${x0 + w} ${y0 + (y1 - y0) * .35},${x1 + w} ${y0 + (y1 - y0) * .65},${x1} ${y1}`; prefixes.push(dd);
+    }
+    const [base, lit] = svg.querySelectorAll('path');
+    base.setAttribute('d', dd); lit.setAttribute('d', dd);
+    SC.lens = prefixes.map(p => { lit.setAttribute('d', p); return lit.getTotalLength(); });
+    lit.setAttribute('d', dd);
+    SC.L = lit.getTotalLength(); SC.lit = lit; SC.spark = wrap.querySelector('.sc-spark');
+    lit.style.strokeDasharray = SC.L;
+    SC.steps = $$('.sc-step'); SC.T0 = 6.9; SC.SEG = 1.3;
+    SC.hits = SC.lens.map((_, i) => SC.T0 + .5 + i * SC.SEG);
+    cues.blip = SC.hits.slice();
+    SC.kul = $('.sc-kick .ul');
+    // toggle
+    SC.tg = $('.sc-toggle'); SC.knob = $('.sc-knob'); SC.ton = $('.sc-toggle .on'); SC.ring = $('.sc-ring');
+    SC.before = $('.sc-before'); SC.after = $('.sc-after'); SC.FLIP = 13.3;
+    const tb = SC.tg.getBoundingClientRect();
+    SC.tgc = [tb.left + tb.width * .3, tb.top + tb.height * .5];
+  }
+  function scSeek(t, rest) {
+    const sc = t < B[1] ? 0 : t < B[2] ? 1 : t < B[3] ? 2 : 3;
+    SC.hl.textContent = SC.names[sc]; SC.hr.textContent = `0${sc + 1} / 04`;
+    SC.stars.forEach(o => { o.el.style.opacity = (.15 + .55 * o.z) * (.65 + .35 * Math.sin(t * (1 + o.z * 2) + o.p)); o.el.style.transform = `translateY(${(-t * (6 + o.z * 22)).toFixed(1)}px)`; });
+    // scene 1: drag a selection box around the hook
+    const g = rest ? 1 : inOut(P(t, 2.2, .45));
+    SC.box.style.opacity = t >= 2.2 || rest ? 1 : 0;
+    SC.box.style.transform = `scale(${Math.max(g, .001).toFixed(4)})`;
+    // scene 2: underline, spark along the path, steps light up
+    SC.kul.style.transform = `scaleX(${outCubic(P(t, 5.6, .6)).toFixed(3)})`;
+    let len;
+    if (rest && t >= SC.T0) len = SC.L;
+    else if (t < SC.T0) len = 0;
+    else {
+      const k = Math.min(SC.lens.length - 1, Math.floor((t - SC.T0) / SC.SEG));
+      const a = k === 0 ? 0 : SC.lens[k - 1], b = SC.lens[k];
+      len = a + (b - a) * inOut(P(t, SC.T0 + k * SC.SEG, Math.min(.9, SC.SEG)));
+    }
+    SC.lit.style.strokeDashoffset = (SC.L - len).toFixed(1);
+    const pt = SC.lit.getPointAtLength(Math.max(len, .01));
+    SC.spark.style.left = pt.x.toFixed(1) + 'px'; SC.spark.style.top = pt.y.toFixed(1) + 'px';
+    SC.spark.style.opacity = rest ? 0 : (t >= SC.T0 && t < B[2] ? 1 : 0);
+    SC.steps.forEach((el, i) => el.classList.toggle('on', len >= SC.lens[i] - 2 && t >= SC.T0));
+    // scene 3: toggle flip, before -> after
+    const f = rest && t >= 12 ? 1 : inOut(P(t, SC.FLIP, .35));
+    SC.knob.style.transform = `translateX(${(f * 150).toFixed(1)}px)`;
+    SC.ton.style.opacity = f.toFixed(3);
+    const rp = P(t, SC.FLIP, .8);
+    SC.ring.style.opacity = rest || rp <= 0 || rp >= 1 ? 0 : (1 - rp).toFixed(3);
+    SC.ring.style.transform = `translateX(${(f * 150 - 75).toFixed(1)}px) scale(${(1 + rp * 1.4).toFixed(3)})`;
+    const sw = rest && t >= 12 ? 1 : P(t, SC.FLIP + .1, .5);
+    SC.before.style.opacity = (Math.min(+SC.before.style.opacity || 0, 1) * (1 - sw)).toFixed(3);
+    SC.before.style.transform = `translateY(${(-sw * 40).toFixed(1)}px)`;
+    SC.after.style.opacity = sw.toFixed(3);
+    SC.after.style.transform = `translateY(${((1 - outCubic(sw)) * 50).toFixed(1)}px)`;
+    // flares between scenes and into the wordmark
+    const fl = [[4.75, .5, 4], [11.75, .5, 4], [15.85, .75, 9]].map(([s0, d, k]) => { const q = P(t, s0, d); return q > 0 && q < 1 ? [Math.sin(q * Math.PI), 1 + k * Math.sin(q * Math.PI)] : null; }).find(Boolean);
+    SC.flare.style.opacity = rest || !fl ? 0 : fl[0].toFixed(3);
+    if (fl) SC.flare.style.transform = `scale(${fl[1].toFixed(3)})`;
+    // cursor
+    const keys = [[1.6, 1200, 1500], [2.2, SC.tl[0], SC.tl[1]], [2.65, SC.br[0], SC.br[1]], [4.4, SC.br[0] + 20, SC.br[1] + 10],
+                  [12.5, 900, 1650], [13.2, SC.tgc[0], SC.tgc[1]], [15.3, SC.tgc[0] + 30, SC.tgc[1] + 40]];
+    const vis = !rest && ((t > 1.6 && t < 4.6) || (t > 12.5 && t < 15.5));
+    SC.cur.style.opacity = vis ? 1 : 0;
+    if (vis) {
+      let i = keys.findIndex(k => k[0] > t); if (i <= 0) i = keys.length - 1;
+      const [ta, xa, ya] = keys[i - 1], [tb, xb, yb] = keys[i];
+      const q = (t > 12.5) !== (ta >= 12.5) ? 1 : inOut(P(t, ta, Math.min(tb - ta, .6)));
+      const press = (Math.abs(t - 2.2) < .08 || (t >= 2.2 && t <= 2.65) || Math.abs(t - SC.FLIP) < .1) ? .86 : 1;
+      SC.cur.style.transform = `translate(${(xa + (xb - xa) * q).toFixed(1)}px,${(ya + (yb - ya) * q).toFixed(1)}px) scale(${press})`;
+    }
+  }
 
   function fill(spec) {
     const errors = [];
@@ -275,6 +466,7 @@ window.REEL = (() => {
       if (o.a === 'tick') o.item = el.parentNode;
       return o;
     });
+    if (style === 'showcase') scInit();
   }
   const S = {};
 
@@ -317,6 +509,7 @@ window.REEL = (() => {
       sc.style.opacity = Math.min(enter, 1 - leave).toFixed(3);
     });
     els.forEach(o => apply(o, t, rest && o.t <= t));
+    if (style === 'showcase') scSeek(t, rest);
   }
 
   function restScene(i) {
