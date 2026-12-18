@@ -95,8 +95,40 @@ style. Any part of a design can be tested: the style, story structure, look, pac
 mood, captions and LinkedIn post type.
 
 Statuses: `testing` (new, fewer than 4 scored posts, picked often so it gets data), `active`,
-`winner` (score ≥ 1.25: picked more), `seasonal` (only inside its `window`), `retired` (never picked;
-kept for history). R01 and L01 are the controls and are never retired.
+`winner` (score ≥ 1.25: picked more), `seasonal` (only inside its `window`), `experiment` (a one-day
+trial from the daily experiment slot, never picked), `retired` (never picked; kept for history).
+R01 and L01 are the controls and are never retired.
+
+### Daily experiments: one account per platform tries something new every day
+
+Hasan wants something new tried every day. `optimize.py pick` prints `"experiments"`, e.g.
+`{"linkedin": "ict", "instagram": "cei", "youtube": "ai-skills"}`: on each of those three accounts
+(three different brands, rotating daily) the run posts a design that has **never been used before**
+instead of the bank pick. Everything else that day uses the bank pick as usual.
+
+- **New means new**: compare against every entry in `format-bank.json` (any status, retired and past
+  experiments included) and `backlog`. The experiment must differ in a real way, not just a different
+  topic or wording. Ideas: a style × format × look × music mood combination never used, new `tag1`/`tag2`
+  framing, a backlog idea, a new kinetic format/look or a new style (follow the weekly review rules for
+  adding them to the templates, with a test render and a look at all slides), a calendar-driven look.
+  Instagram may also try a native post type (carousel via `instagram_create_carousel_post` from the
+  `--slides` JPGs, or a Trial Reel via `trial_params`). YouTube may also try a new title/description
+  style (e.g. question title, how-to title) on top of a new video design. LinkedIn may try a new post
+  type or writing style (multi-image from the slides, one-liner under 40 words, a new document layout).
+- Same topic as the brand's other posts that day; all brand facts and content rules still apply.
+- **Instagram and YouTube use the same reel otherwise**, so the experiment brand renders a second video:
+  `daily/YYYY-MM-DD/<brand>-<topic-slug>-x.mp4` for the experiment platform only, and its other
+  platform gets the normal bank-pick reel. (A YouTube title/description experiment alone needs no
+  second render, but pair it with a new video design whenever possible.)
+- Before posting, add the entry to the bank under `reel` (Instagram/YouTube) or `linkedin` with
+  `"id": "XYYMMDD-ig"` / `-yt` / `-li`, `"status": "experiment"`, `"platform"`, `"added"`, the design keys
+  (`style`, `format`, `look`, `mood`, `kind`, ... whatever applies) and an `idea` saying exactly what is
+  new. Log the post with that id in the `format` column and `experiment` in `notes`.
+- The Monday review judges experiments that have a scored post (≥ 3 days old): score ≥ `winner_at`
+  (1.25) → `testing` (joins the rotation; keep the live caps, retiring the weakest judged entry if
+  needed), otherwise → `retired`. `review --apply` does this automatically.
+- If an experiment can't be made safely (render fails twice, a new style won't fit the safe area),
+  post the bank pick on that account instead and say so in the summary.
 
 Score = views compared with the same brand's normal on that platform (1.00 = average). Instagram
 `media_views` and YouTube `views` score reel formats; LinkedIn `share_impression_count` scores
@@ -140,7 +172,8 @@ Looks: `light`, `dark`, `bold` (solid brand colour), `winter` (snow), `newyear` 
 ### Weekly bank review (every Monday, before posting)
 
 1. Run `python3 automation/optimize.py review YYYY-MM-DD --apply` (after the day's metrics ingest).
-   It promotes, crowns winners and retires losers by the rules in the bank.
+   It promotes, crowns winners and retires losers by the rules in the bank, and judges the week's
+   daily experiments (≥ 1.25 → `testing`, else `retired`). List them in the summary.
 2. Add **one exploit** entry (status `testing`): a close variant of the best-scoring live format,
    changing one thing only (its style, look, story structure, pacing, music mood, or LinkedIn style). Say in `idea`
    what changed and which entry it came from.
@@ -178,12 +211,14 @@ Looks: `light`, `dark`, `bold` (solid brand colour), `winter` (snow), `newyear` 
    `python3 automation/optimize.py review YYYY-MM-DD` (add `--apply` and do the weekly review on Mondays).
    If metrics can't be read, say so in the summary and carry on posting.
 4. **Plan.** Run `python3 automation/optimize.py pick YYYY-MM-DD`: it gives each brand a reel format
-   and a LinkedIn format. Use them. Read `automation/calendar.md` for the next 7–14 days and choose
+   and a LinkedIn format, plus today's three experiment accounts. Use them, and design the three
+   experiments (see "Daily experiments"); add them to the bank with status `experiment`. Read `automation/calendar.md` for the next 7–14 days and choose
    each brand's topic (seasonal angle where it fits, at most 2 brands per day).
 5. For each brand, write a reel spec in the picked format (keys per the tables above, plus `style`,
    `format`/`look` for kinetic, and `bank_id`), then
    `python3 templates/render_reel.py spec.json daily/YYYY-MM-DD/<brand>-<topic-slug>.mp4`
-   (add `--slides` when the LinkedIn format is `document`). About a minute per reel.
+   (add `--slides` when the LinkedIn format is `document` or an experiment needs slides). About a
+   minute per reel. Experiment brands for Instagram or YouTube also render the `-x.mp4` experiment video.
    Exit code 2 = text too long: shorten and render again. Look at the cover JPG (and slides) before
    using them; re-render if a word or "?" sits alone on a line or anything is cut off.
 6. Commit the videos, covers, slides and specs; `git push`. Then check each raw URL with
@@ -201,6 +236,7 @@ Looks: `light`, `dark`, `bold` (solid brand colour), `winter` (snow), `newyear` 
    (reel id for instagram and youtube rows, LinkedIn id for linkedin rows). Commit
    `post-log.csv`, `metrics.csv`, `format-report.md` (and the bank and calendar if changed) and push.
 9. Finish with a short summary: what posted where (with links/ids and format ids), anything that
-   failed, and the top 3 formats from `format-report.md` with their scores.
+   failed, today's three experiments (account and what was new), and the top 3 formats from
+   `format-report.md` with their scores.
 
 Never delete or rename files under `daily/`: posts load them by URL.

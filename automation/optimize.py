@@ -8,7 +8,12 @@
       Scores every bank entry, writes automation/format-report.md. With --apply, also changes
       statuses in format-bank.json (testing->active, ->winner, ->retired) by the rules in the bank.
   python3 automation/optimize.py pick YYYY-MM-DD
-      Prints today's reel + LinkedIn format for each brand as JSON.
+      Prints today's reel + LinkedIn format for each brand as JSON, plus "experiments": the one
+      account per platform (linkedin, instagram, youtube) that tries something new today. The three
+      slots go to three different brands and rotate daily so every brand gets them.
+
+Status "experiment" = a one-day trial invented by the daily run (never picked by pick). The review
+judges it once it has a scored post: score >= winner_at -> "testing" (joins the rotation), else "retired".
 
 Score = how a post did against that brand's own normal on that platform:
 (views + 1) / (median views of the brand's posts on that platform over the previous 30 days + 1).
@@ -97,7 +102,9 @@ def review(today, apply):
             if e["status"] in ("retired",) or score is None:
                 continue
             new = e["status"]
-            if n >= R["retire_min_uses"] and score < R["retire_below"] and e["id"] not in ("R01", "L01"):
+            if e["status"] == "experiment":
+                new = "testing" if score >= R["winner_at"] else "retired"
+            elif n >= R["retire_min_uses"] and score < R["retire_below"] and e["id"] not in ("R01", "L01"):
                 new = "retired"
             elif n >= R["min_uses_to_judge"] and score >= R["winner_at"] and e["status"] != "seasonal":
                 new = "winner"
@@ -161,7 +168,14 @@ def pick(today):
             taken.add(e["id"])
             styles_today[e.get("style") or e.get("kind")] += 1
             plan[b][group] = {k: e.get(k) for k in ("id", "format", "look", "kind", "style", "idea") if e.get(k)}
+    plan["experiments"] = experiment_slots(today)
     print(json.dumps(plan, indent=1))
+
+
+def experiment_slots(day):
+    """One brand per platform tries something new today; three different brands, rotating daily."""
+    i = day.toordinal() % len(BRANDS)
+    return {plat: BRANDS[(i + k) % len(BRANDS)] for k, plat in enumerate(("linkedin", "instagram", "youtube"))}
 
 
 def ingest(path, measured):
