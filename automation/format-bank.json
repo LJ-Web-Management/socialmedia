@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14",
+ "updated": "2026-12-20",
  "rules": {
   "min_uses_to_judge": 4,
   "retire_below": 0.75,
@@ -166,6 +166,30 @@
    "style": "stop",
    "mood": "drive",
    "idea": "First use of the 'stop' style (backlog 'stop doing this' reel): red STOP sign stamps over the mistake, which gets struck through, then 'Do this instead' steps. Also a question-style YouTube title instead of the hook statement."
+  },
+  {
+   "id": "X261220-ig",
+   "status": "experiment",
+   "platform": "instagram",
+   "added": "2026-12-20",
+   "style": "kinetic",
+   "format": "before-after",
+   "look": "winter",
+   "mood": "soft",
+   "window": null,
+   "idea": "First kinetic reel with soft music (kinetic has only used drive) and first before-after story on the winter snow look: tests a calmer soundtrack under the fast kinetic visuals."
+  },
+  {
+   "id": "X261220-yt",
+   "status": "experiment",
+   "platform": "youtube",
+   "added": "2026-12-20",
+   "style": "kinetic",
+   "format": "how-to",
+   "look": "dark",
+   "window": null,
+   "title_style": "how-to",
+   "idea": "First how-to story on the dark look (R05 is how-to/light) plus a first 'How to ...' Short title (past titles were statements or one question title)."
   }
  ],
  "linkedin": [
@@ -249,6 +273,16 @@
    "kind": "multi-image",
    "style": "slides",
    "idea": "First LinkedIn multi-image post (create_multi_image_post): the reel's 4 --slides JPGs as a swipeable image grid instead of a PDF document or single cover; problem-fix caption."
+  },
+  {
+   "id": "X261220-li",
+   "status": "experiment",
+   "platform": "linkedin",
+   "added": "2026-12-20",
+   "kind": "text-link",
+   "style": "one-liner",
+   "window": null,
+   "idea": "First one-liner post (from backlog): a single line under 40 words plus the link card (create_post), no paragraphs or list. Tests whether very short text gets more impressions."
   }
  ],
  "backlog": [
@@ -256,7 +290,6 @@
   "countdown reel: '3 ... 2 ... 1' numbered scenes, one tip per scene",
   "quote-card reel: one strong line from the brand facts, slow and calm, minimal motion",
   "split-screen before/after: both halves visible at once",
-  "LinkedIn short 'one-liner + link' post (under 40 words)",
   "spring look (pastel, petals) for March-May; summer look (sun, heat) for June-August",
   "different pacing: 12 s cut of the same reel (shorter = higher completion?)",
   "photo/illustration style: a simple drawn scene behind the text (CSS/SVG illustration, no stock photos of real people)",
