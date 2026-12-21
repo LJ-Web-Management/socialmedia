@@ -23,11 +23,13 @@ Spec keys:
            or one of the slower styles in templates/reel-styles.html (20 s):
              chat        text-message thread (viewer's problem on the right, brand replies on the left)
              notes       notes-app checklist that gets ticked off, highlighted result
+             stop        red STOP sign over the mistake, then what to do instead
+             countdown   huge 3-2-1 numerals slam in, one tip per number
              calm        cinematic serif statements fading in word by word, calm music
              typewriter  dark screen, monospace text typed out with a caret
              showcase    dark studio look: typed hook in a design-tool selection box, glowing step path,
                          toggle from the optional "before" line to the result, flare into the wordmark
-           format and look apply to kinetic only; tag1/tag2 label the calm and typewriter scenes;
+           format and look apply to kinetic only, except notes, which takes look light | dark; tag1/tag2 label the calm and typewriter scenes;
            chat also takes an optional "thanks" line (the viewer's reply before the result).
   mood     optional music override: drive | soft | calm (default: kinetic=drive, calm=calm, others=soft)
   format   (kinetic) problem-fix (default) | myth-fact | signs | how-to | question | before-after

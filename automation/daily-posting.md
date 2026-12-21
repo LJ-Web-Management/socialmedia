@@ -140,9 +140,10 @@ LinkedIn formats. Posts younger than 3 days don't count yet.
 |---|---|---|---|
 | kinetic | `reel-motion.html` | fast animated text, cards, confetti, 18 s, driving music | uses `format` and `look` below |
 | chat | `reel-styles.html` | text-message thread, 20 s, soft music | hook/detail = the viewer's messages (write them in first person, like a real text); fix/steps/result = the brand's replies; optional `thanks` = the viewer's reply before the result |
-| notes | `reel-styles.html` | notes-app checklist, 20 s, soft music | hook = note title in first person ("Figure out what career fits me"); fix = list heading ("My plan"); steps tick off; result = highlighted outcome |
+| notes | `reel-styles.html` | notes-app checklist, 20 s, soft music | hook = note title in first person ("Figure out what career fits me"); fix = list heading ("My plan"); steps tick off; result = highlighted outcome; optional `look`: `dark` = dark-mode notes app |
 | calm | `reel-styles.html` | cinematic serif, word-by-word fades, 20 s, calm music | `tag1`/`tag2` = small kicker labels; hook works best as a thoughtful question |
 | typewriter | `reel-styles.html` | dark screen, typed monospace, 20 s, soft music | short punchy lines; `tag1`/`tag2` = the "> label" lines |
+| countdown | `styles/countdown.js` | navy screen, huge 3-2-1 numerals slam in, 20 s, driving music | steps = the three tips in 3, 2, 1 order (the last is highlighted, so make it the strongest); fix = the lead-in; `tag1` = small label |
 
 Set `"style"` in the spec (default `kinetic`). `"mood"` (drive | soft | calm) overrides the music.
 
@@ -164,7 +165,7 @@ Looks: `light`, `dark`, `bold` (solid brand colour), `winter` (snow), `newyear` 
 
 | kind | action | how |
 |---|---|---|
-| text-link | `create_post` | `commentary` + `link` + `link_title`. Style `problem-fix`: 80–180 words. `list`: hook, 3–5 short numbered/arrowed points, CTA. `question`: open and close with a real question, 60–130 words. `poll`: hook, "Which one is you?" with two short options (A / B), one line on how the brand fixes either, CTA, 50–110 words. |
+| text-link | `create_post` | `commentary` + `link` + `link_title`. Style `problem-fix`: 80–180 words. `list`: hook, 3–5 short numbered/arrowed points, CTA. `question`: open and close with a real question, 60–130 words. `myth-fact`: "Myth:" line, "Fact:" line, 2–3 short lines why, how the brand solves it, CTA, 60–120 words. `poll`: hook, "Which one is you?" with two short options (A / B), one line on how the brand fixes either, CTA, 50–110 words. |
 | video | `create_video_post` | `video_url` = the reel MP4 raw URL, `title` = the hook, `commentary` 40–100 words with the site URL (style `question`: the commentary opens and closes with a question). If LinkedIn is still processing, wait ~2 minutes and call again with the returned `video_urn` (that is not a retry). |
 | document | `create_document_post` | render the reel with `--slides`; `document_url` = the `-slides.pdf` raw URL, `title` = the hook, `commentary` 40–100 words with the site URL. Same `document_urn` rule as video. |
 | image | `create_image_post` | `image_url` = the cover JPG raw URL, `commentary` 60–140 words with the site URL. |

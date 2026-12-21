@@ -37,6 +37,7 @@ How to use it:
 | Jan (all month) | New budgets, new hires starting | ict, lj | onboarding new hires with the right training; automate onboarding |
 | Jan (all month) | National Mentoring Month ([MENTOR](https://www.mentoring.org/campaigns/national-mentoring-month/)) | cei, ict | learning from experienced people; onboarding new hires well |
 | Jan 18 | Martin Luther King Jr. Day | all | respectful; a day of service. No product promotion on this day |
+| Jan 24-28 | Data Privacy Week ([National Today](https://nationaltoday.com/data-privacy-week/)) (verify) | ai-skills, lj | think before you paste: using AI tools with care for sensitive information (general) |
 
 ## February 2027
 | Date | Event | Brands | Angle |
@@ -44,14 +45,16 @@ How to use it:
 | Feb (all month) | Career and Technical Education (CTE) Month (verified: held every February, [ACTE](https://www.acteonline.org/cte-month/)) | cei | schools program; job-title training |
 | Feb 1-Apr 30 | OSHA Form 300A posting period (verified, [OSHA ITA](https://www.osha.gov/injuryreporting); [AHCA/NCAL](https://www.ahcancal.org/News-and-Communications/Blog/Pages/Important-Reminder-OSHA-300A-Posting-Deadline-(Feb-1)-and-ITA-Submission-Deadline-(March-2)-%E2%80%93-Resources-Available-.aspx)) | ict | records and completion tracking for compliance (general) |
 | Feb 6 | Lunar New Year (verified, [Punchbowl](https://www.punchbowl.com/holidays/2027/2/6/lunar-new-year)) | all | light greeting only |
+| Feb 13-20 | National Entrepreneurship Week ([National Today](https://nationaltoday.com/national-entrepreneurship-week/)) (verify) | lj | owners getting time back from admin |
 | Feb 14 | Valentine's Day; "the big game" weekend (verify) | lj, ai-skills | playful "love your workflow" angles; never the trademark |
 | Feb 15 | Presidents' Day | all | quiet |
 
 ## March 2027
 | Date | Event | Brands | Angle |
 |---|---|---|---|
+| Mar 1-7 | Women in Construction Week (verified, [ForConstructionPros](https://www.forconstructionpros.com/business/labor-workforce-development/article/22970264/national-association-of-women-in-construction-nawic-nawic-announces-2027-women-in-construction-week-events)) | ict, cei | training and career paths in construction |
 | Mar 2 | OSHA injury and illness electronic submission (ITA) deadline for covered establishments (verified, [OSHA ITA](https://www.osha.gov/injuryreporting)) | ict | records ready for submission (general) |
 | Mar 14 | Daylight saving time starts | lj, ai-skills | "lost an hour? get it back" automation / AI angle |
 | Mar 17 | St. Patrick's Day | lj, ai-skills | light "lucky" humor only |
-| Mar 28 | Easter (verify) | all | light greeting only |
+| Mar 28 | Easter (verified, [ADL calendar](https://www.adl.org/sites/default/files/documents/2026-04/2027-calendar-of-observances.pdf)) | all | light greeting only |
 | Mar-May | Spring construction ramp-up; graduation planning | ict, cei | crews back on site; seniors choosing a path |
