@@ -238,6 +238,29 @@
       "window": null,
       "title_style": "listicle",
       "idea": "First use of the new 'countdown' style (backlog countdown reel): huge 3-2-1 numerals slam in, one tip per number, plus a first listicle Short title ('3 ways to ...')."
+    },
+    {
+      "id": "X261222-ig",
+      "status": "experiment",
+      "platform": "instagram",
+      "added": "2026-12-22",
+      "style": "kinetic",
+      "format": "question",
+      "look": "winter",
+      "mood": "calm",
+      "window": null,
+      "idea": "First kinetic reel with calm music (kinetic has used drive and once soft) and first question story on the winter snow look, with a seasonal 'Winter break' tag1."
+    },
+    {
+      "id": "X261222-yt",
+      "status": "experiment",
+      "platform": "youtube",
+      "added": "2026-12-22",
+      "style": "split",
+      "mood": "soft",
+      "window": null,
+      "title_style": "curiosity-gap",
+      "idea": "First use of the new 'split' style (backlog split-screen before/after): grey 'before' panel and brand-colour 'after' panel on screen at once, steps as the bridge, then the before gets struck out. Plus a first curiosity-gap Short title ('You use AI for 1 thing. Here are 4 more')."
     }
   ],
   "linkedin": [
@@ -360,12 +383,21 @@
       "style": "timeline",
       "window": null,
       "idea": "First timeline post: an evening told in clock-time lines (6:00, 7:15, ...) that builds the problem, then the fix; link card (create_post)."
+    },
+    {
+      "id": "X261222-li",
+      "status": "experiment",
+      "platform": "linkedin",
+      "added": "2026-12-22",
+      "kind": "text-link",
+      "style": "faq",
+      "window": null,
+      "idea": "First FAQ post: a hook, then three short Q: / A: pairs answering the questions a buyer actually asks, CTA, link card (create_post)."
     }
   ],
   "backlog": [
     "checklist reel: one scene listing 5 short items that tick off fast (needs a new scene layout)",
     "quote-card reel: one strong line from the brand facts, slow and calm, minimal motion",
-    "split-screen before/after: both halves visible at once",
     "spring look (pastel, petals) for March-May; summer look (sun, heat) for June-August",
     "different pacing: 12 s cut of the same reel (shorter = higher completion?)",
     "photo/illustration style: a simple drawn scene behind the text (CSS/SVG illustration, no stock photos of real people)",

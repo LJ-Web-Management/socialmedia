@@ -144,6 +144,7 @@ LinkedIn formats. Posts younger than 3 days don't count yet.
 | calm | `reel-styles.html` | cinematic serif, word-by-word fades, 20 s, calm music | `tag1`/`tag2` = small kicker labels; hook works best as a thoughtful question |
 | typewriter | `reel-styles.html` | dark screen, typed monospace, 20 s, soft music | short punchy lines; `tag1`/`tag2` = the "> label" lines |
 | countdown | `styles/countdown.js` | navy screen, huge 3-2-1 numerals slam in, 20 s, driving music | steps = the three tips in 3, 2, 1 order (the last is highlighted, so make it the strongest); fix = the lead-in; `tag1` = small label |
+| split | `styles/split.js` | split screen: grey "before" panel over a brand-colour "after" panel, 20 s, soft music | hook = the before (top), result = the after (bottom, keep it short), detail = one line under the hook; fix + steps bridge the two; `tag1`/`tag2` = panel labels (default Before / After) |
 
 Set `"style"` in the spec (default `kinetic`). `"mood"` (drive | soft | calm) overrides the music.
 
