@@ -3,7 +3,7 @@
 
   day.py start [DAY]       what still has to be posted, the plan, topics and designs already used, unused facts, calendar
   day.py render [DAY]      renders every new or changed spec in daily/DAY/ and writes one contact sheet to look at
-  day.py publish [DAY]     commits, pushes, waits until every media URL answers 200, prints the URLs
+  day.py publish [DAY]     commits, pushes, deletes videos that left the example pool, waits until every media URL answers 200, prints the URLs
   day.py log RESULTS.json  adds rows to post-log.csv, new formats to the bank, marks facts used, refreshes the report, pushes
 
 RESULTS.json: a list of
@@ -11,7 +11,7 @@ RESULTS.json: a list of
    "fact": "<facts.json id, if used>", "new": {"idea": "...", "design" or "kind"/"style": ...}}   # new = an experiment
 Topic of a series post: day-<N>-<slug>. DAY defaults to today in Chicago.
 """
-import csv, json, subprocess, sys, tempfile, time, urllib.request
+import csv, json, os, subprocess, sys, tempfile, time, urllib.request
 from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta
@@ -22,7 +22,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import optimize as o
 
 ROOT = Path(__file__).resolve().parent.parent
-RAW = "https://raw.githubusercontent.com/LJ-Web-Management/socialmedia/main/"
+RAW = "https://raw.githubusercontent.com/LJ-Web-Management/socialmedia/"
+KEEP = 2   # videos kept per format still in use
 FACTS, CAL = ROOT / "automation/facts.json", ROOT / "automation/calendar.md"
 PLATS = ("linkedin", "instagram", "youtube")
 NOW = datetime.now(ZoneInfo("America/Chicago"))
@@ -43,6 +44,42 @@ def push(msg, *paths):
             return
         time.sleep(3 * (i + 1))
     sys.exit("PUSH FAILED: do not post media that is not public yet")
+
+
+def videos(day):
+    """Videos live on the "media" branch: one commit, replaced on every push, so a deleted video really frees its space.
+    Kept: the last 2 days, plus the newest KEEP videos of every format still in use (the example pool). The platforms host
+    their own copy of a post's video, so posts are not affected. Specs and covers stay on main."""
+    git("fetch", "-q", "--depth", "1", "origin", "+refs/heads/media:refs/remotes/origin/media", check=False)
+    old = [x for x in git("ls-tree", "-r", "--name-only", "origin/media", check=False).split("\n") if x.endswith(".mp4")]
+    new = [str(f.relative_to(ROOT)) for f in (ROOT / "daily" / str(day)).glob("*.mp4")]
+    bank = json.loads(o.BANK.read_text())
+    live = {e["id"] for g in ("reel", "linkedin") for e in bank[g] if e["status"] != "retired"}
+    keep, per = [], defaultdict(int)
+    for v in sorted(set(old) | set(new), reverse=True):   # newest day first
+        spec = (ROOT / v).with_suffix(".json")
+        fid = json.loads(spec.read_text()).get("bank_id") if spec.exists() else None
+        if v.split("/")[1] >= str(day - timedelta(days=1)):
+            keep.append(v)
+        elif fid in live and per[fid] < KEEP:
+            keep.append(v)
+        else:
+            continue
+        per[fid] += 1
+    if set(keep) == set(old) and not new:
+        return
+    env = {**os.environ, "GIT_INDEX_FILE": tempfile.mktemp()}
+    run = lambda *a, i=None: subprocess.run(["git", *a], cwd=ROOT, env=env, input=i, check=True, capture_output=True, text=True).stdout.strip()
+    have = {x.split("\t")[1]: x.split()[2] for x in git("ls-tree", "-r", "origin/media", check=False).split("\n") if x}
+    run("update-index", "--add", "--index-info", i="".join(
+        f"100644 {run('hash-object', '-w', v) if v in new else have[v]}\t{v}\n" for v in keep))
+    commit = run("commit-tree", run("write-tree"), "-m", f"Videos in use {day}")
+    if subprocess.run(["git", "push", "-q", "--force", "origin", f"{commit}:refs/heads/media"], cwd=ROOT).returncode:
+        sys.exit("PUSH FAILED (videos): do not post")
+    print(f"videos kept: {len(keep)}, deleted: {len(set(old) - set(keep))}")
+
+
+url = lambda f: RAW + ("media/" if f.suffix == ".mp4" else "main/") + str(f.relative_to(ROOT))
 
 
 def start(day):
@@ -143,19 +180,20 @@ def render(day):
 
 def publish(day):
     push(f"Daily media {day}", f"daily/{day}", "automation", "templates")
+    videos(day)
     files = [f for f in sorted((ROOT / "daily" / str(day)).iterdir()) if f.suffix in (".mp4", ".jpg", ".png", ".pdf")]
     waiting, end = list(files), time.time() + 100
     while waiting and time.time() < end:
         still = []
         for f in waiting:
             try:
-                urllib.request.urlopen(urllib.request.Request(RAW + str(f.relative_to(ROOT)), method="HEAD"), timeout=15)
+                urllib.request.urlopen(urllib.request.Request(url(f), method="HEAD"), timeout=15)
             except Exception:
                 still.append(f)
         waiting = still
         time.sleep(4 if waiting else 0)
     for f in files:
-        print("NOT PUBLIC" if f in waiting else "200", RAW + str(f.relative_to(ROOT)))
+        print("NOT PUBLIC" if f in waiting else "200", url(f))
     sys.exit(1 if waiting else 0)
 
 

@@ -37,7 +37,8 @@ from the advice; often leave it out. No "book a call", phone numbers or discount
 - CEI courses are career preparation, not accredited programs or licenses. If a job needs a degree or license, say so. CEI points to
   the free Career Match Quiz and never says "buy now".
 - Never tie a post to a tragedy, disaster, death, election or politics. No trademarked event names. Keep greetings inclusive.
-- Never delete or rename files under `daily/`: posts load them by URL.
+- Do not delete files by hand. `publish` removes a video once its format is retired or two newer videos use the same format; posts
+  are unaffected, because each platform keeps its own copy. Specs and covers stay.
 
 ## Brands
 
@@ -92,6 +93,7 @@ still gets the planned Reel. Series posts are always new designs; they may revis
 
 **4. Make.** Write one spec per file in `daily/<today>/`, named `<brand>-<slug>.json`, `-li.json` for the LinkedIn image,
 `-x.json` for a YouTube experiment, `<brand>-day-<N>.json` for the series.
+- Every Reel spec also carries `"bank_id"`, the format id it will be logged under. It decides how long the video file is kept.
 - Reel, existing design: `{"brand", "design", "cta", ...}`; the text keys are at the top of `templates/designs/<design>.js`. V-formats use
   `"style"` with the keys hook, detail, fix, steps (3), result, cta. Vary `bg`, `fg` and `ac`.
 - Reel, new design: write a `.js` file next to the spec and name it in `"design"`. The contract is at the top of `templates/focus.html`;
