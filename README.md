@@ -2,10 +2,10 @@
 
 Public hosting for social media images and videos (raw links used by posting automations).
 
-- `ai-skills/reels-2026-11/` — 10 AI-Skills.work Reels/Shorts (1080x1920, 18s) + captions
+- `ai-skills/reels-2026-11/` — captions of 10 AI-Skills.work Reels/Shorts (videos deleted 2026-12-23, already posted)
 - `cei/instagram/` — Career Education Institute Instagram images, `YYYY-MM-DD-career-slug.png`
 - `lj-web-management/instagram/` — LJ Web Management Instagram images, `YYYY-MM-DD-topic-slug.png`
-- `daily/YYYY-MM-DD/` — daily problem/fix Reels/Shorts for all 4 brands (made by the scheduled task)
+- `daily/YYYY-MM-DD/` — specs, covers and images of the daily posts. The videos live on the `media` branch, only while they are in the example pool
 - `automation/` — daily posting playbook (`daily-posting.md`), the script that runs it (`day.py`), sourced figures (`facts.json`), `weekly-review.md`, `lessons.md` and `post-log.csv`
 - `templates/` — approved Instagram image templates (1080x1350) and the Reel templates (`focus.html` + `designs/*.js`, one idea per screen, used now; `post-image.html`, LinkedIn images; `reel-motion.html`, the retired animated one; `reel.html`, the old still version; `reel-dark.html`, older dark style)
 
