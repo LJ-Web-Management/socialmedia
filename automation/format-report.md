@@ -6,7 +6,7 @@ Score = views against the brand's own normal on that platform (1.00 = average), 
 
 | id | status | design | uses | n | score | instagram | youtube |
 |---|---|---|---|---|---|---|---|
-| V02 | winner | notes | 12 | 11 | 1.43 | 1.12 | 1.58 |
+| V02 | winner | notes | 13 | 11 | 1.43 | 1.12 | 1.58 |
 | R03 | retired | kinetic / myth-fact / dark | 6 | 4 | 1.37 | 1.17 | 1.33 |
 | R07 | retired | kinetic / before-after / light | 4 | 4 | 1.27 | 0.91 | 1.54 |
 | V03 | active | calm | 17 | 14 | 1.21 | 1.1 | 1.27 |
@@ -29,11 +29,12 @@ Score = views against the brand's own normal on that platform (1.00 = average), 
 | X261221-yt | experiment | countdown | 1 | 0 | - | - | - |
 | X261222-ig | experiment | kinetic / question / winter | 1 | 0 | - | - | - |
 | X261222-yt | experiment | split | 1 | 0 | - | - | - |
-| F01 | testing | flash | 1 | 0 | - | - | - |
+| F01 | testing | flash | 2 | 0 | - | - | - |
 | F02 | testing | pile | 1 | 0 | - | - | - |
 | F03 | testing | search | 0 | 0 | - | - | - |
 | F04 | testing | switch | 0 | 0 | - | - | - |
-| F05 | testing | swap | 1 | 0 | - | - | - |
+| F05 | testing | swap | 2 | 0 | - | - | - |
+| X261223-yt | experiment | receipt | 1 | 0 | - | - | - |
 
 ## Linkedin formats
 

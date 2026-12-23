@@ -326,6 +326,15 @@
       "added": "2026-12-23",
       "window": null,
       "idea": "A sentence with one wrong word: struck out, drops away, the right word lands."
+    },
+    {
+      "id": "X261223-yt",
+      "status": "experiment",
+      "platform": "youtube",
+      "added": "2026-12-23",
+      "window": null,
+      "idea": "First receipt: the same small line keeps printing, the total is the surprise (your evening), then it is torn off and the fix stands alone.",
+      "design": "receipt"
     }
   ],
   "linkedin": [
