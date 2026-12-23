@@ -23,6 +23,7 @@ import optimize as o
 
 ROOT = Path(__file__).resolve().parent.parent
 RAW = "https://raw.githubusercontent.com/LJ-Web-Management/socialmedia/"
+MEDIA = os.environ.get("MEDIA_BRANCH", "media")
 KEEP = 2   # videos kept per format still in use
 FACTS, CAL = ROOT / "automation/facts.json", ROOT / "automation/calendar.md"
 PLATS = ("linkedin", "instagram", "youtube")
@@ -50,8 +51,13 @@ def videos(day):
     """Videos live on the "media" branch: one commit, replaced on every push, so a deleted video really frees its space.
     Kept: the last 2 days, plus the newest KEEP videos of every format still in use (the example pool). The platforms host
     their own copy of a post's video, so posts are not affected. Specs and covers stay on main."""
-    git("fetch", "-q", "--depth", "1", "origin", "+refs/heads/media:refs/remotes/origin/media", check=False)
-    old = [x for x in git("ls-tree", "-r", "--name-only", "origin/media", check=False).split("\n") if x.endswith(".mp4")]
+    for i in range(3):
+        if subprocess.run(["git", "fetch", "-q", "--depth", "1", "origin", f"+refs/heads/{MEDIA}:refs/remotes/origin/{MEDIA}"], cwd=ROOT).returncode == 0:
+            break
+        time.sleep(3 * (i + 1))
+    else:   # never rebuild the branch from a list we could not read: that would delete every video
+        sys.exit("could not read the media branch: nothing was changed, do not post videos")
+    old = [x for x in git("ls-tree", "-r", "--name-only", f"origin/{MEDIA}", check=False).split("\n") if x.endswith(".mp4")]
     new = [str(f.relative_to(ROOT)) for f in (ROOT / "daily" / str(day)).glob("*.mp4")]
     bank = json.loads(o.BANK.read_text())
     live = {e["id"] for g in ("reel", "linkedin") for e in bank[g] if e["status"] != "retired"}
@@ -70,16 +76,16 @@ def videos(day):
         return
     env = {**os.environ, "GIT_INDEX_FILE": tempfile.mktemp()}
     run = lambda *a, i=None: subprocess.run(["git", *a], cwd=ROOT, env=env, input=i, check=True, capture_output=True, text=True).stdout.strip()
-    have = {x.split("\t")[1]: x.split()[2] for x in git("ls-tree", "-r", "origin/media", check=False).split("\n") if x}
+    have = {x.split("\t")[1]: x.split()[2] for x in git("ls-tree", "-r", f"origin/{MEDIA}", check=False).split("\n") if x}
     run("update-index", "--add", "--index-info", i="".join(
         f"100644 {run('hash-object', '-w', v) if v in new else have[v]}\t{v}\n" for v in keep))
     commit = run("commit-tree", run("write-tree"), "-m", f"Videos in use {day}")
-    if subprocess.run(["git", "push", "-q", "--force", "origin", f"{commit}:refs/heads/media"], cwd=ROOT).returncode:
+    if subprocess.run(["git", "push", "-q", "--force", "origin", f"{commit}:refs/heads/{MEDIA}"], cwd=ROOT).returncode:
         sys.exit("PUSH FAILED (videos): do not post")
     print(f"videos kept: {len(keep)}, deleted: {len(set(old) - set(keep))}")
 
 
-url = lambda f: RAW + ("media/" if f.suffix == ".mp4" else "main/") + str(f.relative_to(ROOT))
+url = lambda f: RAW + (MEDIA + "/" if f.suffix == ".mp4" else "main/") + str(f.relative_to(ROOT))
 
 
 def start(day):
