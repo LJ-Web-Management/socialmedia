@@ -1,0 +1,11 @@
+{
+ "bank_id": "F05",
+ "brand": "ai-skills",
+ "design": "swap",
+ "lead": "AI's first answer is",
+ "wrong": "final.",
+ "right": "a draft.",
+ "bg": "#DDF3F1",
+ "ac": "#0E7376",
+ "cta": "Learn AI *for your job*"
+}

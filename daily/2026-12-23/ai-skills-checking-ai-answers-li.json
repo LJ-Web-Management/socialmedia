@@ -1,0 +1,29 @@
+{
+ "brand": "ai-skills",
+ "kind": "compare",
+ "title": "Check an AI draft the way you'd check a new hire's work",
+ "left": "Easy to do",
+ "right": "Safer to do",
+ "pairs": [
+  [
+   "Copy, paste, send",
+   "Read it once as the person receiving it"
+  ],
+  [
+   "Trust the numbers",
+   "Trace each number to your own source"
+  ],
+  [
+   "Trust names and dates",
+   "Match them to the original file"
+  ],
+  [
+   "Ask \"Is this right?\"",
+   "Ask \"What did you assume?\""
+  ],
+  [
+   "Keep its opening line",
+   "Write the first line yourself"
+  ]
+ ]
+}

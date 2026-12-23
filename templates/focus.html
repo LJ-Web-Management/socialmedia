@@ -84,7 +84,7 @@ window.REEL = (() => {
   function seek(t) {
     const end = t >= D().dur;
     $('#end').style.visibility = end ? 'visible' : 'hidden';
-    $('#stage').style.visibility = end ? 'hidden' : 'visible'; $('#day').style.visibility = end ? 'hidden' : 'visible';
+    $('#stage').style.visibility = end ? 'hidden' : 'visible'; $('#stage').style.opacity = end ? 0 : 1; $('#day').style.visibility = end ? 'hidden' : 'visible';
     if (end) H.set($('#end .cta'), {s: .94 + .06 * H.out(P(t, D().dur, .3))}); else D().seek(t, H);
   }
   // What a viewer sees at one moment: too many words, tiny text, or text under the app's own buttons is a problem.

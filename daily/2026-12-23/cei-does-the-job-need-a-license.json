@@ -1,0 +1,16 @@
+{
+ "bank_id": "V02",
+ "brand": "cei",
+ "speed": 2,
+ "style": "notes",
+ "hook": "Does this job *need a license?*",
+ "detail": "Check before I pay.",
+ "fix": "Before I pay",
+ "steps": [
+  "Check my state's rules",
+  "Read ten local job ads",
+  "Ask someone who does it"
+ ],
+ "result": "Now I know *where to start*",
+ "cta": "Take the free Career Match Quiz"
+}

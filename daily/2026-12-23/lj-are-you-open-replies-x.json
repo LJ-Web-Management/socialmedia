@@ -1,0 +1,15 @@
+{
+ "brand": "lj",
+ "design": "receipt.js",
+ "bank_id": "X261223-yt",
+ "hook": "What do *quick replies* cost?",
+ "item": "1 quick reply",
+ "total": [
+  "TOTAL",
+  "your evening"
+ ],
+ "after": "Set up *one* automatic reply.",
+ "bg": "#081426",
+ "fg": "#FFFFFF",
+ "cta": "Book a *free consultation*"
+}

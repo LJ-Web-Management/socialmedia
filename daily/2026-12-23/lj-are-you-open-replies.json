@@ -1,0 +1,16 @@
+{
+ "bank_id": "F02",
+ "brand": "lj",
+ "design": "pile",
+ "hook": "Answering \"are you open?\" *again*",
+ "items": [
+  "Open Friday?",
+  "Open today?",
+  "Holiday hours?",
+  "Open Monday?"
+ ],
+ "after": "Answer it *once*. Automatically.",
+ "bg": "#FFD95A",
+ "ac": "#1F6FEB",
+ "cta": "Book a *free consultation*"
+}

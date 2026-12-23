@@ -1,0 +1,50 @@
+{
+ "brand": "ict",
+ "kind": "bars",
+ "title": "Fall protection is cited twice as often as any other OSHA standard",
+ "subtitle": "OSHA's most cited standards, fiscal year 2026, total violations (preliminary)",
+ "rows": [
+  {
+   "label": "Fall protection",
+   "value": 4548
+  },
+  {
+   "label": "Hazard communication",
+   "value": 2222
+  },
+  {
+   "label": "Lockout/tagout",
+   "value": 2172
+  },
+  {
+   "label": "Scaffolding",
+   "value": 1871
+  },
+  {
+   "label": "Ladders",
+   "value": 1855
+  },
+  {
+   "label": "Respiratory protection",
+   "value": 1846
+  },
+  {
+   "label": "Powered industrial trucks",
+   "value": 1569
+  },
+  {
+   "label": "Fall protection training",
+   "value": 1446
+  },
+  {
+   "label": "Eye and face protection",
+   "value": 1237
+  },
+  {
+   "label": "Machine guarding",
+   "value": 1208
+  }
+ ],
+ "highlight": "Fall protection",
+ "source": "OSHA data via Safety+Health magazine, Nov 2026 (preliminary)"
+}
