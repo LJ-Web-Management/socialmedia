@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>LinkedIn post image (1080x1350)</title>
+<!-- One useful idea per image, drawn by render_image.py. One highlighted mark, everything else grey, no logo. -->
+<style>
+@font-face{font-family:"Inter";font-weight:100 900;src:url(fonts/inter.woff2) format("woff2")}
+@font-face{font-family:"Sora";font-weight:100 800;src:url(fonts/sora.woff2) format("woff2")}
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1080px;height:1350px;overflow:hidden;background:#fff;color:#14181F;font:500 34px/1.3 Inter,sans-serif;padding:80px 76px 64px;display:flex;flex-direction:column;-webkit-font-smoothing:antialiased}
+body[data-brand="ai-skills"]{--ac:#17898C}body[data-brand="cei"]{--ac:#B87A00}body[data-brand="ict"]{--ac:#D07F00}body[data-brand="lj"]{--ac:#0F86B3}
+h1{font:750 62px/1.12 Sora,sans-serif;letter-spacing:-.03em;text-wrap:balance}
+.sub{margin-top:20px;font-size:32px;color:#59616E}
+#main{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;padding:36px 0}
+.src{font-size:25px;color:#59616E}
+.row{display:grid;grid-template-columns:var(--lab,360px) 1fr;gap:28px;align-items:center}
+.row .l{text-align:right;font-size:32px;line-height:1.15;color:#3B434F}.row .b{display:flex;align-items:center;gap:16px}
+.row i{height:30px;background:#C3C9D2;border-radius:0 6px 6px 0;flex:none}.row b{font-weight:600;font-size:32px;color:#3B434F;white-space:nowrap}
+.row.hi i{background:var(--ac)}.row.hi .l,.row.hi b{color:#14181F;font-weight:750}
+ol{list-style:none;display:grid}ol li{display:grid;grid-template-columns:76px 1fr;align-items:start;font-size:42px;font-weight:600;line-height:1.22}
+ol li span{font:750 42px/1.22 Sora;color:var(--ac)}ol small{display:block;margin-top:6px;font-size:31px;font-weight:450;color:#59616E}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:0 48px}.cmp h2{font:750 40px/1.2 Sora;padding-bottom:22px;border-bottom:4px solid #C3C9D2;color:#59616E}
+.cmp h2.on{border-color:var(--ac);color:#14181F}.cmp p{font-size:36px;line-height:1.25;padding:24px 0;border-bottom:1px solid #E3E6EB;color:#59616E}.cmp p.on{color:#14181F;font-weight:600}
+</style></head><body><h1></h1><p class="sub"></p><div id="main"></div><p class="src"></p>
+<script>
+window.draw = s => {
+  const $ = q => document.querySelector(q), esc = x => String(x ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;'), bad = [];
+  document.body.dataset.brand = s.brand; $('h1').innerHTML = esc(s.title).replace(/\S+-\S+/g, m => `<span style="white-space:nowrap">${m}</span>`); $('.sub').textContent = s.subtitle || ''; if (!s.subtitle) $('.sub').remove();
+  $('.src').textContent = s.source ? 'Source: ' + s.source : ''; const M = $('#main'), rows = s.rows || [];
+  const val = v => (s.prefix || '') + Number(v).toLocaleString('en-US') + (s.suffix || '');
+  if (['bars', 'line'].includes(s.kind) && (!s.source || !s.subtitle)) bad.push('a chart needs source, and a subtitle saying what is measured');
+  if (s.kind === 'bars') {
+    const max = Math.max(...rows.map(r => r.value)), gap = rows.length > 7 ? 26 : 44;
+    M.innerHTML = rows.map(r => `<div class="row${r.label === s.highlight ? ' hi' : ''}" style="margin:${gap / 2}px 0"><span class="l">${esc(r.label)}</span><span class="b"><i style="width:${(r.value / max * 390).toFixed(1)}px"></i><b>${val(r.value)}</b></span></div>`).join('');
+    if (!rows.some(r => r.label === s.highlight)) bad.push('highlight must be one of the row labels');
+    if (rows.length > 10) bad.push('10 bars max');
+  } else if (s.kind === 'line') {          // rows: {date:'2026-08-01', label:'Aug 2026', value}; true time spacing, axis from 0
+    const W = 928, Ht = 720, T = rows.map(r => +new Date(r.date)), x = t => 70 + (t - T[0]) / (T.at(-1) - T[0]) * (W - 190), top = s.max || Math.ceil(Math.max(...rows.map(r => r.value)) / 20) * 20, y = v => Ht - 60 - v / top * (Ht - 130);
+    const p = rows.map((r, i) => [x(T[i]), y(r.value)]), e = p.at(-1), t = (a, b, z, c = '#59616E', n = 28, an = 'middle', w = 500) => `<text x="${a}" y="${b}" text-anchor="${an}" font-size="${n}" font-weight="${w}" fill="${c}">${esc(z)}</text>`;
+    M.innerHTML = `<svg viewBox="0 0 ${W} ${Ht}" width="${W}" font-family="Inter" style="overflow:visible">` + [0, .5, 1].map(k => `<line x1="70" x2="${W}" y1="${y(top * k)}" y2="${y(top * k)}" stroke="#E3E6EB"/>` + t(60, y(top * k) + 10, val(top * k), '#59616E', 28, 'end')).join('') +
+      `<path d="M${p.map(q => q.join(' ')).join('L')}" fill="none" stroke="var(--ac)" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/><circle cx="${e[0]}" cy="${e[1]}" r="15" fill="var(--ac)" stroke="#fff" stroke-width="4"/><circle cx="${p[0][0]}" cy="${p[0][1]}" r="11" fill="var(--ac)" stroke="#fff" stroke-width="4"/>` +
+      t(e[0], e[1] - 36, val(rows.at(-1).value), '#14181F', 60, 'middle', 750) + t(p[0][0] + 4, p[0][1] - 32, val(rows[0].value), '#14181F', 40, 'start', 700) + t(p[0][0], Ht - 12, rows[0].label, '#59616E', 28, 'start') + t(e[0], Ht - 12, rows.at(-1).label) + '</svg>';
+  } else if (s.kind === 'checklist') {     // items: 'text' or ['text', 'why, one line']
+    M.innerHTML = `<ol style="gap:${s.items.length > 5 ? 34 : 50}px">` + s.items.map((v, i) => { const [a, b] = [].concat(v); return `<li><span>${s.boxes ? '☐' : i + 1}</span><div>${esc(a)}${b ? `<small>${esc(b)}</small>` : ''}</div></li>`; }).join('') + '</ol>';
+    if (s.items.length > 7) bad.push('7 items max');
+  } else if (s.kind === 'compare') {       // left, right: headings; pairs: [[left, right], ...]
+    M.innerHTML = `<div class="cmp"><h2>${esc(s.left)}</h2><h2 class="on">${esc(s.right)}</h2>` + s.pairs.map(([a, b]) => `<p>${esc(a)}</p><p class="on">${esc(b)}</p>`).join('') + '</div>';
+    if (s.pairs.length > 5) bad.push('5 pairs max');
+  } else bad.push('kind must be bars, line, checklist or compare');
+  if (/undefined|NaN/.test(document.body.innerHTML.split('<script')[0])) bad.push('missing value in the spec');
+  if (M.scrollHeight > M.clientHeight + 2 || $('h1').offsetHeight > 290) bad.push('too much text: shorten it');
+  document.querySelectorAll('#main *').forEach(e => { const r = e.getBoundingClientRect(); if (r.right > 1050 || r.left < 20) bad.push('runs off the side: ' + e.textContent.slice(0, 40)); });
+  return [...new Set(bad)];
+};
+</script></body></html>

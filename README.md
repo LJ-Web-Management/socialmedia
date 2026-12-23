@@ -6,8 +6,8 @@ Public hosting for social media images and videos (raw links used by posting aut
 - `cei/instagram/` — Career Education Institute Instagram images, `YYYY-MM-DD-career-slug.png`
 - `lj-web-management/instagram/` — LJ Web Management Instagram images, `YYYY-MM-DD-topic-slug.png`
 - `daily/YYYY-MM-DD/` — daily problem/fix Reels/Shorts for all 4 brands (made by the scheduled task)
-- `automation/` — daily posting playbook (`daily-posting.md`) and `post-log.csv`
-- `templates/` — approved Instagram image templates (1080x1350) and the Reel templates (`reel-motion.html`, the animated one used by `render_reel.py`; `reel.html`, the old still version; `reel-dark.html`, older dark style)
+- `automation/` — daily posting playbook (`daily-posting.md`), the script that runs it (`day.py`), sourced figures (`facts.json`), `weekly-review.md`, `lessons.md` and `post-log.csv`
+- `templates/` — approved Instagram image templates (1080x1350) and the Reel templates (`focus.html` + `designs/*.js`, one idea per screen, used now; `post-image.html`, LinkedIn images; `reel-motion.html`, the retired animated one; `reel.html`, the old still version; `reel-dark.html`, older dark style)
 
 Never delete or rename published images: scheduled posts load them by URL.
 

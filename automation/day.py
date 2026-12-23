@@ -1,0 +1,201 @@
+#!/usr/bin/env python3
+"""The mechanical half of a daily run, so the run spends its effort on ideas.
+
+  day.py start [DAY]       what still has to be posted, the plan, topics and designs already used, unused facts, calendar
+  day.py render [DAY]      renders every new or changed spec in daily/DAY/ and writes one contact sheet to look at
+  day.py publish [DAY]     commits, pushes, waits until every media URL answers 200, prints the URLs
+  day.py log RESULTS.json  adds rows to post-log.csv, new formats to the bank, marks facts used, refreshes the report, pushes
+
+RESULTS.json: a list of
+  {"brand", "platform", "topic", "format", "status": "posted" | "error: ...", "id", "hook", "notes",
+   "fact": "<facts.json id, if used>", "new": {"idea": "...", "design" or "kind"/"style": ...}}   # new = an experiment
+Topic of a series post: day-<N>-<slug>. DAY defaults to today in Chicago.
+"""
+import csv, json, subprocess, sys, tempfile, time, urllib.request
+from collections import defaultdict
+from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime, timedelta
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import optimize as o
+
+ROOT = Path(__file__).resolve().parent.parent
+RAW = "https://raw.githubusercontent.com/LJ-Web-Management/socialmedia/main/"
+FACTS, CAL = ROOT / "automation/facts.json", ROOT / "automation/calendar.md"
+PLATS = ("linkedin", "instagram", "youtube")
+NOW = datetime.now(ZoneInfo("America/Chicago"))
+series = lambda r: r["topic"].startswith("day-")
+
+
+def git(*a, check=True):
+    return subprocess.run(["git", *a], cwd=ROOT, check=check, capture_output=True, text=True).stdout
+
+
+def push(msg, *paths):
+    git("add", *paths)
+    if git("diff", "--cached", "--name-only"):
+        git("commit", "-qm", msg + "\n\nCo-Authored-By: Claude <noreply@anthropic.com>")
+    for i in range(3):
+        git("pull", "-q", "--rebase", "--autostash", check=False)
+        if subprocess.run(["git", "push", "-q"], cwd=ROOT).returncode == 0:
+            return
+        time.sleep(3 * (i + 1))
+    sys.exit("PUSH FAILED: do not post media that is not public yet")
+
+
+def start(day):
+    log = o.load_log()
+    done = {(r["brand"], r["platform"], series(r)) for r in log if r["date"] == str(day) and r["status"] == "posted" or r["date"] == str(day) and "quota" in r["status"]}
+    main = [f"{b}/{p}" for b in o.BRANDS for p in PLATS if (b, p, False) not in done]
+    ser = [b for b in o.BRANDS if (b, "instagram", True) not in done]
+    evening = NOW.hour >= 16 or day != NOW.date()
+    print(f"# {day} {day:%A}\nTODO main: {', '.join(main) or 'done'}\nTODO series (Instagram): "
+          + ((", ".join(ser) or "done") if evening else "not now, the evening run does it"))
+    if not main and (not ser or not evening):
+        return print("Nothing to post. Stop here.")
+    if main:
+        print(f"\nMeasure posts dated {day - timedelta(days=7)} to {day - timedelta(days=3)}"
+              + ("\nMONDAY: also do automation/weekly-review.md" if day.weekday() == 0 else ""))
+        plan = o.pick(day)
+        print("\n## Plan\n" + "\n".join(f"{b}: reel {json.dumps(plan[b]['reel'])}\n   linkedin {json.dumps(plan[b]['linkedin'])}" for b in o.BRANDS)
+              + f"\nexperiments: {json.dumps(plan['experiments'])}")
+    n = {b: len({r["topic"] for r in log if r["brand"] == b and series(r) and r["status"] == "posted" and r["date"] < str(day)}) + 1 for b in o.BRANDS}
+    print("\n## Series day number\n" + ", ".join(f"{b}: Day {k}" for b, k in n.items()))
+    print("\n## Topics used in the last 60 days (do not repeat)")
+    for b in o.BRANDS:
+        print(f"{b}: " + ", ".join(sorted({r["topic"] for r in log if r["brand"] == b and r["date"] >= str(day - timedelta(days=60))})))
+    bank = json.loads(o.BANK.read_text())
+    ex = [e for g in ("reel", "linkedin") for e in bank[g] if e["id"].startswith("X")]
+    print("\n## Already tried (an experiment must differ in kind)\n" + "\n".join(f"- {e['idea'][:130]}" for e in ex[-30:]))
+    print("designs in templates/designs: " + ", ".join(p.stem for p in sorted((ROOT / "templates/designs").glob("*.js"))))
+    print("untried ideas: " + "; ".join(bank["backlog"]))
+    if main:
+        print("\n## Unused facts (automation/facts.json)")
+        for f in json.loads(FACTS.read_text()):
+            if not f["used"]:
+                print(f"- {f['id']} ({', '.join(f['brands'])}): {f['measures']}")
+    print("\n## Calendar")
+    want = {day.strftime("## %B %Y"), (day + timedelta(days=14)).strftime("## %B %Y")}
+    print("\n".join(s.strip() for s in ("\n" + CAL.read_text()).split("\n## ") if "## " + s.split("\n")[0].strip() in want))
+    best(log)
+
+
+def best(log):
+    bank_ids, views = {}, {}
+    for m in csv.DictReader(o.METRICS.open()):
+        views[(m["platform"], m["post_id"])] = float(m["views"])
+    rows = [(views[k], r) for r in log if r["status"] == "posted" and (k := (r["platform"], o.norm_id(r["platform"], r["post_id_or_url"]))) in views]
+    print("\n## Most viewed posts so far (learn from the topic and hook, not only the look)")
+    for p in PLATS:
+        print(f"{p}: " + "; ".join(f"{int(v)} {r['brand']} {r['topic']} [{r['format']}]" for v, r in sorted((x for x in rows if x[1]["platform"] == p), key=lambda x: -x[0])[:5]))
+
+
+def render(day):
+    d, tmp = ROOT / "daily" / str(day), Path(tempfile.mkdtemp())
+    jobs = []
+    for spec in sorted(d.glob("*.json")):
+        s = json.loads(spec.read_text())
+        img = any(k in s for k in ("kind", "html", "pages"))
+        out = spec.with_suffix(".png" if img else ".mp4")
+        made = out.with_name(out.stem + "-p1.png") if s.get("pages") else out
+        newest = max(f.stat().st_mtime for f in [spec] + [spec.parent / s[k] for k in ("design", "html") if str(s.get(k, "")).endswith((".js", ".html"))])
+        if made.exists() and made.stat().st_mtime > newest and not (tmp.parent / f"bad-{spec.stem}").exists():
+            continue
+        jobs.append((spec, out, img))
+
+    def one(j):
+        spec, out, img = j
+        r = subprocess.run([sys.executable, ROOT / "templates" / ("render_image.py" if img else "render_reel.py"), spec, out], capture_output=True, text=True)
+        flag = tmp.parent / f"bad-{spec.stem}"
+        flag.touch() if r.returncode else flag.unlink(missing_ok=True)
+        return spec.name, r.returncode, (r.stdout + r.stderr[-600:]).strip()
+    with ThreadPoolExecutor(2) as ex:
+        res = list(ex.map(one, jobs))
+    for name, rc, text in res:
+        print(("OK   " if rc == 0 else "FIX  ") + name + ("" if rc == 0 else "\n     " + text))
+    from PIL import Image
+    H, strips, pics = 620, [], []
+    for spec, out, img in jobs:
+        ims = []
+        if img:
+            ims = [Image.open(f) for f in (sorted(d.glob(out.stem + "-p*.png")) or [out]) if f.exists()]
+        elif out.exists():
+            dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", out], capture_output=True, text=True).stdout)
+            for i, k in enumerate((0, .22, .42, .62, .95)):
+                f = tmp / f"{out.stem}{i}.png"
+                subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{dur * k:.2f}", "-i", out, "-frames:v", "1", f])
+                ims += [Image.open(f)] if f.exists() else []
+        (pics.extend if img else strips.append)([i.convert("RGB").resize((int(i.width * H / i.height), H)) for i in ims])
+    strips = [s for s in strips if s] + [pics[i:i + 4] for i in range(0, len(pics), 4)]
+    for n in range(0, len(strips), 4):
+        part = strips[n:n + 4]
+        sheet = Image.new("RGB", (max(sum(i.width + 10 for i in s) for s in part), len(part) * (H + 10)), "#888")
+        for y, s in enumerate(part):
+            x = 0
+            for i in s:
+                sheet.paste(i, (x, y * (H + 10))); x += i.width + 10
+        f = tmp / f"sheet{n // 4 + 1}.jpg"; sheet.save(f, quality=85)
+        print("LOOK AT", f)
+    sys.exit(2 if any(rc for _, rc, _ in res) else 0)
+
+
+def publish(day):
+    push(f"Daily media {day}", f"daily/{day}", "automation", "templates")
+    files = [f for f in sorted((ROOT / "daily" / str(day)).iterdir()) if f.suffix in (".mp4", ".jpg", ".png", ".pdf")]
+    waiting, end = list(files), time.time() + 100
+    while waiting and time.time() < end:
+        still = []
+        for f in waiting:
+            try:
+                urllib.request.urlopen(urllib.request.Request(RAW + str(f.relative_to(ROOT)), method="HEAD"), timeout=15)
+            except Exception:
+                still.append(f)
+        waiting = still
+        time.sleep(4 if waiting else 0)
+    for f in files:
+        print("NOT PUBLIC" if f in waiting else "200", RAW + str(f.relative_to(ROOT)))
+    sys.exit(1 if waiting else 0)
+
+
+def log_results(path):
+    day = NOW.date()
+    log, bank, facts = o.load_log(), json.loads(o.BANK.read_text()), json.loads(FACTS.read_text())
+    have = {(r["date"], r["brand"], r["platform"], series(r)) for r in log if r["status"] == "posted"}
+    ids = {e["id"] for g in ("reel", "linkedin") for e in bank[g]}
+    rows = []
+    for r in json.loads(Path(path).read_text()):
+        assert r["brand"] in o.BRANDS and r["platform"] in PLATS and r["format"] and r["topic"], r
+        if (str(day), r["brand"], r["platform"], series(r)) in have:
+            print("already logged, skipped:", r["brand"], r["platform"], r["topic"]); continue
+        if r.get("new") and r["format"] not in ids:
+            bank["linkedin" if r["platform"] == "linkedin" else "reel"].append(
+                {"id": r["format"], "status": "experiment", "platform": r["platform"], "added": str(day), "window": None, **r["new"]})
+            ids.add(r["format"])
+        if r["format"] not in ids:
+            sys.exit(f"unknown format {r['format']}: use a bank id, or add \"new\" with its idea")
+        for f in facts:
+            if f["id"] == r.get("fact") and r["status"] == "posted":
+                f["used"].append(str(day))
+        notes = "; ".join(x for x in ("experiment" if r.get("new") else "", r.get("hook", ""), r.get("notes", "")) if x)
+        rows.append([day, r["brand"], r["platform"], r["topic"], r["status"], r.get("id", ""), notes, r["format"]])
+    with o.LOG.open("a", newline="") as f:
+        csv.writer(f, lineterminator="\n").writerows(rows)
+    o.BANK.write_text(json.dumps(bank, indent=2, ensure_ascii=False) + "\n")
+    FACTS.write_text("[\n" + ",\n".join(json.dumps(f, ensure_ascii=False) for f in facts) + "\n]\n")
+    import contextlib, io
+    with contextlib.redirect_stdout(io.StringIO()):
+        o.review(day, False)
+    push(f"Post log {day}", "automation")
+    print(f"logged {len(rows)} rows and pushed")
+
+
+if __name__ == "__main__":
+    a = sys.argv[1:] or [""]
+    if a[0] == "log" and len(a) == 2:
+        log_results(a[1])
+    elif a[0] in ("start", "render", "publish"):
+        {"start": start, "render": render, "publish": publish}[a[0]](o.d(a[1]) if len(a) > 1 else NOW.date())
+    else:
+        sys.exit(__doc__)

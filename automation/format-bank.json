@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-21",
+  "updated": "2026-12-23",
   "rules": {
     "min_uses_to_judge": 4,
     "retire_below": 0.75,
@@ -15,74 +15,93 @@
       "id": "R01",
       "format": "problem-fix",
       "look": "light",
-      "status": "active",
+      "status": "retired",
       "added": "2026-12-04",
       "window": null,
       "idea": "Control. The original problem -> 3-step fix -> result -> CTA reel. All posts before 2026-12-11 used it.",
-      "style": "kinetic"
+      "style": "kinetic",
+      "history": [
+        "2026-12-23: retired (Hasan: too cluttered, all look alike; replaced by the focus designs)"
+      ]
     },
     {
       "id": "R02",
       "format": "problem-fix",
       "look": "dark",
-      "status": "testing",
+      "status": "retired",
       "added": "2026-12-10",
       "window": null,
       "idea": "Same story as R01 on a dark background: tests whether contrast stops the scroll.",
-      "style": "kinetic"
+      "style": "kinetic",
+      "history": [
+        "2026-12-23: retired (Hasan: too cluttered, all look alike; replaced by the focus designs)"
+      ]
     },
     {
       "id": "R03",
       "format": "myth-fact",
       "look": "dark",
-      "status": "winner",
+      "status": "retired",
       "added": "2026-12-10",
       "window": null,
       "idea": "Opens on a common belief that gets crossed out, then the fact. Curiosity hook.",
       "style": "kinetic",
       "history": [
-        "2026-12-21: winner (score 1.76, n 4)"
+        "2026-12-21: winner (score 1.76, n 4)",
+        "2026-12-23: retired (Hasan: too cluttered, all look alike; replaced by the focus designs)"
       ]
     },
     {
       "id": "R04",
       "format": "signs",
       "look": "light",
-      "status": "testing",
+      "status": "retired",
       "added": "2026-12-10",
       "window": null,
       "idea": "'3 signs you have this problem' with red X cards, then the fix as the result line.",
-      "style": "kinetic"
+      "style": "kinetic",
+      "history": [
+        "2026-12-23: retired (Hasan: too cluttered, all look alike; replaced by the focus designs)"
+      ]
     },
     {
       "id": "R05",
       "format": "how-to",
       "look": "light",
-      "status": "testing",
+      "status": "retired",
       "added": "2026-12-10",
       "window": null,
       "idea": "Pure value: 'How to X in 3 steps'. Save-worthy.",
-      "style": "kinetic"
+      "style": "kinetic",
+      "history": [
+        "2026-12-23: retired (Hasan: too cluttered, all look alike; replaced by the focus designs)"
+      ]
     },
     {
       "id": "R06",
       "format": "question",
       "look": "bold",
-      "status": "testing",
+      "status": "retired",
       "added": "2026-12-10",
       "window": null,
       "idea": "Direct yes/no question on a solid brand-colour background. Pattern interrupt.",
-      "style": "kinetic"
+      "style": "kinetic",
+      "history": [
+        "2026-12-23: retired (Hasan: too cluttered, all look alike; replaced by the focus designs)"
+      ]
     },
     {
       "id": "R07",
       "format": "before-after",
       "look": "light",
-      "status": "testing",
+      "status": "retired",
       "added": "2026-12-10",
       "window": null,
       "idea": "Greyed-out 'before' scene, then the 'after' fix. Transformation story.",
-      "style": "kinetic"
+      "style": "kinetic",
+      "history": [
+        "2026-12-23: retired (Hasan: too cluttered, all look alike; replaced by the focus designs)"
+      ]
     },
     {
       "id": "R08",
@@ -102,27 +121,33 @@
       "id": "S01",
       "format": "problem-fix",
       "look": "winter",
-      "status": "seasonal",
+      "status": "retired",
       "added": "2026-12-10",
       "window": [
         "12-01",
         "01-04"
       ],
       "idea": "Year-end angle (tag1 like 'Year-end check'): closing out the year, planning the next one. Snow look.",
-      "style": "kinetic"
+      "style": "kinetic",
+      "history": [
+        "2026-12-23: retired (Hasan: too cluttered, all look alike; replaced by the focus designs)"
+      ]
     },
     {
       "id": "S02",
       "format": "how-to",
       "look": "newyear",
-      "status": "seasonal",
+      "status": "retired",
       "added": "2026-12-10",
       "window": [
         "12-26",
         "01-31"
       ],
       "idea": "New-year angle (tag1 like 'New year, new skill'): one small goal for January. Gold sparkle look.",
-      "style": "kinetic"
+      "style": "kinetic",
+      "history": [
+        "2026-12-23: retired (Hasan: too cluttered, all look alike; replaced by the focus designs)"
+      ]
     },
     {
       "id": "V01",
@@ -261,6 +286,46 @@
       "window": null,
       "title_style": "curiosity-gap",
       "idea": "First use of the new 'split' style (backlog split-screen before/after): grey 'before' panel and brand-colour 'after' panel on screen at once, steps as the bridge, then the before gets struck out. Plus a first curiosity-gap Short title ('You use AI for 1 thing. Here are 4 more')."
+    },
+    {
+      "id": "F01",
+      "design": "flash",
+      "status": "testing",
+      "added": "2026-12-23",
+      "window": null,
+      "idea": "One short line fills the screen, hard cut to the next, colours invert."
+    },
+    {
+      "id": "F02",
+      "design": "pile",
+      "status": "testing",
+      "added": "2026-12-23",
+      "window": null,
+      "idea": "The same chore keeps landing on a stack; one sweep clears it."
+    },
+    {
+      "id": "F03",
+      "design": "search",
+      "status": "testing",
+      "added": "2026-12-23",
+      "window": null,
+      "idea": "Empty screen, one search bar, the question people really type, a one-line answer."
+    },
+    {
+      "id": "F04",
+      "design": "switch",
+      "status": "testing",
+      "added": "2026-12-23",
+      "window": null,
+      "idea": "One giant off switch flips and colour floods the screen."
+    },
+    {
+      "id": "F05",
+      "design": "swap",
+      "status": "testing",
+      "added": "2026-12-23",
+      "window": null,
+      "idea": "A sentence with one wrong word: struck out, drops away, the right word lands."
     }
   ],
   "linkedin": [
@@ -268,60 +333,74 @@
       "id": "L01",
       "kind": "text-link",
       "style": "problem-fix",
-      "status": "active",
+      "status": "retired",
       "added": "2026-12-04",
       "window": null,
-      "idea": "Control. Hook line, the problem, why it hurts, how the brand solves it, one CTA, link card (create_post)."
+      "idea": "Control. Hook line, the problem, why it hurts, how the brand solves it, one CTA, link card (create_post).",
+      "history": [
+        "2026-12-23: retired (Hasan: every LinkedIn post gets its own useful image and stops selling)"
+      ]
     },
     {
       "id": "L02",
       "kind": "text-link",
       "style": "list",
-      "status": "testing",
+      "status": "retired",
       "added": "2026-12-10",
       "window": null,
-      "idea": "Skimmable list post: hook, then 3-5 numbered or arrowed points (checklist, signs, steps), CTA, link card (create_post)."
+      "idea": "Skimmable list post: hook, then 3-5 numbered or arrowed points (checklist, signs, steps), CTA, link card (create_post).",
+      "history": [
+        "2026-12-23: retired (Hasan: every LinkedIn post gets its own useful image and stops selling)"
+      ]
     },
     {
       "id": "L03",
       "kind": "text-link",
       "style": "question",
-      "status": "testing",
+      "status": "retired",
       "added": "2026-12-10",
       "window": null,
-      "idea": "Opens and closes with a real question to the reader to invite comments; short; link card (create_post)."
+      "idea": "Opens and closes with a real question to the reader to invite comments; short; link card (create_post).",
+      "history": [
+        "2026-12-23: retired (Hasan: every LinkedIn post gets its own useful image and stops selling)"
+      ]
     },
     {
       "id": "L04",
       "kind": "video",
       "style": "reel",
-      "status": "active",
+      "status": "retired",
       "added": "2026-12-10",
       "window": null,
       "idea": "Native video: upload the day's reel MP4 (create_video_post) with a short caption and the site URL in the text.",
       "history": [
-        "2026-12-21: active (score 0.83, n 5)"
+        "2026-12-21: active (score 0.83, n 5)",
+        "2026-12-23: retired (Hasan: every LinkedIn post gets its own useful image and stops selling)"
       ]
     },
     {
       "id": "L05",
       "kind": "document",
       "style": "carousel",
-      "status": "testing",
+      "status": "retired",
       "added": "2026-12-10",
       "window": null,
-      "idea": "Swipeable carousel: the reel's 4 scenes as a PDF (render with --slides, create_document_post), site URL in the text."
+      "idea": "Swipeable carousel: the reel's 4 scenes as a PDF (render with --slides, create_document_post), site URL in the text.",
+      "history": [
+        "2026-12-23: retired (Hasan: every LinkedIn post gets its own useful image and stops selling)"
+      ]
     },
     {
       "id": "L06",
       "kind": "image",
       "style": "cover",
-      "status": "active",
+      "status": "retired",
       "added": "2026-12-10",
       "window": null,
       "idea": "Single image: the reel cover JPG (create_image_post), site URL in the text.",
       "history": [
-        "2026-12-21: active (score 0.78, n 4)"
+        "2026-12-21: active (score 0.78, n 4)",
+        "2026-12-23: retired (Hasan: every LinkedIn post gets its own useful image and stops selling)"
       ]
     },
     {
@@ -341,10 +420,13 @@
       "id": "L08",
       "kind": "text-link",
       "style": "poll",
-      "status": "testing",
+      "status": "retired",
       "added": "2026-12-14",
       "window": null,
-      "idea": "Explore (from backlog): poll-style text post. Hook, then 'Which one is you? A) ... or B) ...' with two short options, one line on how the brand fixes either, CTA, link card (create_post). 50-110 words. Invites comments."
+      "idea": "Explore (from backlog): poll-style text post. Hook, then 'Which one is you? A) ... or B) ...' with two short options, one line on how the brand fixes either, CTA, link card (create_post). 50-110 words. Invites comments.",
+      "history": [
+        "2026-12-23: retired (Hasan: every LinkedIn post gets its own useful image and stops selling)"
+      ]
     },
     {
       "id": "X261219-li",
@@ -369,10 +451,13 @@
       "id": "L09",
       "kind": "text-link",
       "style": "myth-fact",
-      "status": "testing",
+      "status": "retired",
       "added": "2026-12-21",
       "window": null,
-      "idea": "Explore: myth/fact text post. A common belief on line 1, the fact on line 2, a few short lines why, CTA, link card (create_post). Brings the winning reel story (R03) to LinkedIn text for the first time."
+      "idea": "Explore: myth/fact text post. A common belief on line 1, the fact on line 2, a few short lines why, CTA, link card (create_post). Brings the winning reel story (R03) to LinkedIn text for the first time.",
+      "history": [
+        "2026-12-23: retired (Hasan: every LinkedIn post gets its own useful image and stops selling)"
+      ]
     },
     {
       "id": "X261221-li",
@@ -393,17 +478,56 @@
       "style": "faq",
       "window": null,
       "idea": "First FAQ post: a hook, then three short Q: / A: pairs answering the questions a buyer actually asks, CTA, link card (create_post)."
+    },
+    {
+      "id": "I01",
+      "kind": "image",
+      "style": "chart",
+      "status": "testing",
+      "added": "2026-12-23",
+      "window": null,
+      "idea": "A chart of a sourced figure from facts.json (bars or line); the post explains what it means for the reader."
+    },
+    {
+      "id": "I02",
+      "kind": "image",
+      "style": "checklist",
+      "status": "testing",
+      "added": "2026-12-23",
+      "window": null,
+      "idea": "A checklist or numbered steps worth saving; complete and usable without clicking anything."
+    },
+    {
+      "id": "I03",
+      "kind": "image",
+      "style": "compare",
+      "status": "testing",
+      "added": "2026-12-23",
+      "window": null,
+      "idea": "Two columns: common way against better way, or option A against option B."
+    },
+    {
+      "id": "I04",
+      "kind": "document",
+      "style": "mini-guide",
+      "status": "testing",
+      "added": "2026-12-23",
+      "window": null,
+      "idea": "3 to 5 page swipeable guide (spec with pages, create_document_post): one idea per page."
     }
   ],
   "backlog": [
-    "checklist reel: one scene listing 5 short items that tick off fast (needs a new scene layout)",
-    "quote-card reel: one strong line from the brand facts, slow and calm, minimal motion",
-    "spring look (pastel, petals) for March-May; summer look (sun, heat) for June-August",
-    "different pacing: 12 s cut of the same reel (shorter = higher completion?)",
-    "photo/illustration style: a simple drawn scene behind the text (CSS/SVG illustration, no stock photos of real people)",
-    "talking-points style: a single slow-scrolling list, like a teleprompter",
-    "split chat: two people texting (manager and employee) instead of viewer and brand",
-    "longer 30 s explainer cut with 5 steps; shorter 10 s single-tip cut",
-    "music test: same design with soft vs drive music"
+    "one object drawn large in SVG that breaks, fills up or empties (a jar, a clock, a battery)",
+    "a receipt that keeps printing",
+    "a calendar whose days flip over",
+    "one emoji-free icon that changes meaning when it rotates",
+    "a 4-second loop that ends exactly where it starts",
+    "a map route that reroutes",
+    "a wrong answer erased from a whiteboard",
+    "a phone lock screen filling with notifications, then one",
+    "a two-choice question held on screen, answer at the end",
+    "LinkedIn: annotated screenshot-style diagram of a process",
+    "LinkedIn: decision tree with three questions",
+    "LinkedIn: a filled-in template people can copy"
   ]
 }

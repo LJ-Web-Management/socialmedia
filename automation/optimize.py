@@ -1,23 +1,26 @@
 #!/usr/bin/env python3
 """Score the format bank from real views and pick today's formats.
 
-  python3 automation/optimize.py ingest ROWS.csv --measured YYYY-MM-DD
+  python3 automation/optimize.py ingest ROWS.csv --measured YYYY-MM-DD --window FROM TO
       ROWS.csv lines: platform,post_id,views   (platform = instagram | youtube | linkedin)
       Post ids not in post-log.csv are ignored. Appends to automation/metrics.csv.
+      --window = the post dates the pull covered. LinkedIn and YouTube leave out posts nobody saw,
+      so logged posts in the window that are missing from the pull are stored as 0 views.
   python3 automation/optimize.py review YYYY-MM-DD [--apply]
       Scores every bank entry, writes automation/format-report.md. With --apply, also changes
       statuses in format-bank.json (testing->active, ->winner, ->retired) by the rules in the bank.
   python3 automation/optimize.py pick YYYY-MM-DD
       Prints today's reel + LinkedIn format for each brand as JSON, plus "experiments": the one
-      account per platform (linkedin, instagram, youtube) that tries something new today. The three
-      slots go to three different brands and rotate daily so every brand gets them.
+      LinkedIn and one YouTube account that try something new today, rotating daily.
 
 Status "experiment" = a one-day trial invented by the daily run (never picked by pick). The review
 judges it once it has a scored post: score >= winner_at -> "testing" (joins the rotation), else "retired".
 
 Score = how a post did against that brand's own normal on that platform:
-(views + 1) / (median views of the brand's posts on that platform over the previous 30 days + 1).
-A format's score is the geometric mean of its posts' ratios. 1.0 = average, 1.3 = 30% better.
+(views + SMOOTH) / (median views of the brand's posts on that platform over the previous 30 days + SMOOTH).
+A format's score is the geometric mean of its posts' ratios, pulled toward 1.0 as if it also had
+PRIOR average posts, so one lucky post can't crown a format. 1.0 = average, 1.3 = 30% better.
+With PRIOR = 3 a single post must do about 2.4x the brand's normal to reach 1.25.
 Only posts at least min_post_age_days old count (views keep growing for a few days).
 """
 import csv, json, math, random, statistics, sys
@@ -28,6 +31,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 BANK, LOG, METRICS, REPORT = ROOT / "format-bank.json", ROOT / "post-log.csv", ROOT / "metrics.csv", ROOT / "format-report.md"
 BRANDS = ["ict", "cei", "ai-skills", "lj"]
+SMOOTH = 3   # most posts get under 10 views; without this, 2 views vs 0 looks like a big win
+PRIOR = 3
 LIVE = {"testing", "active", "winner", "seasonal"}
 
 d = date.fromisoformat
@@ -76,12 +81,12 @@ def scores(bank, today):
         ref = [x for dd, x in by_bp[(r["brand"], plat)] if pd_ - timedelta(days=rules["baseline_window_days"]) <= dd <= pd_]
         if len(ref) < 3:
             ref = [x for _, x in by_bp[(r["brand"], plat)]]
-        lr = math.log((v + 1) / (statistics.median(ref) + 1))
+        lr = math.log((v + SMOOTH) / (statistics.median(ref) + SMOOTH))
         out[r["format"]]["logs"].append(lr)
         out[r["format"]]["ch"][plat].append(lr)
     res = {}
     for fid, o in out.items():
-        g = lambda xs: round(math.exp(sum(xs) / len(xs)), 2) if xs else None
+        g = lambda xs: round(math.exp(sum(xs) / (len(xs) + PRIOR)), 2) if xs else None
         res[fid] = {"n": len(o["logs"]), "score": g(o["logs"]), **{p: g(xs) for p, xs in o["ch"].items()}}
     uses = defaultdict(int)
     for r in load_log():
@@ -104,7 +109,7 @@ def review(today, apply):
             new = e["status"]
             if e["status"] == "experiment":
                 new = "testing" if score >= R["winner_at"] else "retired"
-            elif n >= R["retire_min_uses"] and score < R["retire_below"] and e["id"] not in ("R01", "L01"):
+            elif n >= R["retire_min_uses"] and score < R["retire_below"]:
                 new = "retired"
             elif n >= R["min_uses_to_judge"] and score >= R["winner_at"] and e["status"] != "seasonal":
                 new = "winner"
@@ -121,7 +126,7 @@ def review(today, apply):
         bank["updated"] = str(today)
         BANK.write_text(json.dumps(bank, indent=2) + "\n")
     lines = [f"# Format report ({today})", "",
-             "Score = views against the brand's own normal on that platform (1.00 = average). "
+             "Score = views against the brand's own normal on that platform (1.00 = average), pulled toward 1.00 while a format has few posts. "
              f"n = scored posts (at least {R['min_post_age_days']} days old). Uses = all posts with this format.", ""]
     for group, chans in (("reel", ("instagram", "youtube")), ("linkedin", ("linkedin",))):
         lines += [f"## {group.capitalize()} formats", "",
@@ -129,7 +134,7 @@ def review(today, apply):
                   "|---|---|---|---|---|---|" + "---|" * len(chans)]
         for e in sorted(bank[group], key=lambda e: -(sc.get(e["id"], {}).get("score") or 0)):
             s = sc.get(e["id"], {})
-            design = f"{e.get('format', e.get('kind'))} / {e.get('look', e.get('style'))}"
+            design = e.get("design") or " / ".join(e[k] for k in ("kind", "style", "format", "look") if e.get(k))
             lines.append(f"| {e['id']} | {e['status']} | {design} | {uses.get(e['id'], 0)} | {s.get('n', 0)} | {s.get('score', '-')} | "
                          + " | ".join(str(s.get(c, '-')) for c in chans) + " |")
         lines.append("")
@@ -143,7 +148,8 @@ def pick(today):
     R = bank["rules"]
     sc, _ = scores(bank, today)
     log = load_log()
-    yday = {(r["brand"], r["platform"]): r.get("format") for r in log if r["date"] == str(today - timedelta(days=1))}
+    yday = {(r["brand"], r["platform"]): r.get("format") for r in log
+            if r["date"] == str(today - timedelta(days=1)) and not r["topic"].startswith("day-")}
     rng = random.Random(str(today))
     plan = {b: {} for b in BRANDS}
     for group, plat in (("reel", "instagram"), ("linkedin", "linkedin")):
@@ -157,32 +163,31 @@ def pick(today):
                     w *= 1.5
                 if e.get("window"):
                     w *= 1.5
-                if e["id"] in ("R01", "L01"):      # the control stays in rotation as the yardstick
-                    w = max(w, 1.0)
-                fam = e.get("style") or e.get("kind")  # variety: a style already used today gets picked less
+                fam = e.get("design") or e.get("style") or e.get("kind")  # variety: a style already used today gets picked less
                 return w * (.35 ** styles_today[fam])
             cands = [e for e in pool if e["id"] != yday.get((b, plat)) and e["id"] not in taken] or \
                     [e for e in pool if e["id"] != yday.get((b, plat))] or pool
             ws = [weight(e) for e in cands]
             e = rng.choices(cands, ws)[0]
             taken.add(e["id"])
-            styles_today[e.get("style") or e.get("kind")] += 1
-            plan[b][group] = {k: e.get(k) for k in ("id", "format", "look", "kind", "style", "idea") if e.get(k)}
+            styles_today[e.get("design") or e.get("style") or e.get("kind")] += 1
+            plan[b][group] = {k: e.get(k) for k in ("id", "design", "format", "look", "kind", "style", "idea") if e.get(k)}
     plan["experiments"] = experiment_slots(today)
-    print(json.dumps(plan, indent=1))
+    return plan
 
 
 def experiment_slots(day):
-    """One brand per platform tries something new today; three different brands, rotating daily."""
+    """LinkedIn and YouTube: one brand each tries something new today, rotating daily.
+    Instagram needs no slot: its evening series post is something new on all four accounts."""
     i = day.toordinal() % len(BRANDS)
-    return {plat: BRANDS[(i + k) % len(BRANDS)] for k, plat in enumerate(("linkedin", "instagram", "youtube"))}
+    return {"linkedin": BRANDS[i], "youtube": BRANDS[(i + 2) % len(BRANDS)]}
 
 
-def ingest(path, measured):
+def ingest(path, measured, window=None):
     log = load_log()
     meta = {(r["platform"], norm_id(r["platform"], r["post_id_or_url"])): r for r in log if r["status"] == "posted"}
     new = not METRICS.exists()
-    n = 0
+    n, seen, zeros = 0, set(), defaultdict(int)
     with METRICS.open("a", newline="") as f:
         w = csv.writer(f)
         if new:
@@ -195,8 +200,19 @@ def ingest(path, measured):
             r = meta.get((plat, pid))
             if r:
                 w.writerow([measured, r["date"], r["brand"], plat, pid, r.get("format", ""), views])
+                seen.add((plat, pid))
                 n += 1
+        if window:
+            for (plat, pid), r in meta.items():
+                # only when the pull returned something for that platform, so a failed pull is never read as 0 views
+                if window[0] <= r["date"] <= window[1] and (plat, pid) not in seen and any(p == plat for p, _ in seen):
+                    w.writerow([measured, r["date"], r["brand"], plat, pid, r.get("format", ""), 0])
+                    zeros[(plat, r["brand"])] += 1
     print(f"ingested {n} rows")
+    for (plat, brand), z in sorted(zeros.items()):
+        print(f"  {plat} {brand}: {z} posts had no views")
+        if not any(p == plat and meta[(p, i)]["brand"] == brand for p, i in seen):
+            print(f"  WARNING {plat} {brand}: no post in the window has any views; check that the account is still connected")
 
 
 if __name__ == "__main__":
@@ -204,10 +220,11 @@ if __name__ == "__main__":
     if not a:
         sys.exit(__doc__)
     if a[0] == "ingest":
-        ingest(a[1], a[a.index("--measured") + 1])
+        i = a.index("--window") if "--window" in a else None
+        ingest(a[1], a[a.index("--measured") + 1], a[i + 1:i + 3] if i else None)
     elif a[0] == "review":
         review(d(a[1]), "--apply" in a)
     elif a[0] == "pick":
-        pick(d(a[1]))
+        print(json.dumps(pick(d(a[1])), indent=1))
     else:
         sys.exit(__doc__)

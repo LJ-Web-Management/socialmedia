@@ -1,5 +1,12 @@
 #!/usr/bin/env python3
-"""Render an animated 1080x1920 problem/fix Reel (MP4, 18 s, 30 fps, with music) plus a JPEG cover.
+"""Render an animated 1080x1920 Reel (MP4, 30 fps, with music) plus a JPEG cover.
+
+Preferred: a "design" spec. {"brand", "design", "cta", ...the text keys that design names}
+  design   a name in templates/designs/ (flash, pile, search, switch, swap: see the top of each file)
+           or a .js file next to the spec for a one-off design. Contract: top of templates/focus.html
+  day      optional number: small "Day N" label for the daily series
+  bg fg ac optional colour overrides (page, text, accent)
+Everything below describes the older template styles.
 
 Usage:
   python3 templates/render_reel.py spec.json out.mp4
@@ -126,40 +133,54 @@ def main():
             chrome = find_chrome()
             browser = p.chromium.launch(executable_path=chrome) if chrome else p.chromium.launch()
             page = browser.new_page(viewport={"width": 1080, "height": 1920}, device_scale_factor=1)
-            style = spec.get("style", "kinetic")
-            page.goto((HERE / ("reel-motion.html" if style == "kinetic" else "reel-styles.html")).resolve().as_uri())
+            design = spec.get("design")
+            style = None if design else spec.get("style", "kinetic")
+            speed = float(spec.get("speed", 1.5 if style not in (None, "kinetic") else 1))
+            page.goto((HERE / ("focus.html" if design else "reel-motion.html" if style == "kinetic" else "reel-styles.html")).resolve().as_uri())
+            if design:   # a name in templates/designs/, or a .js file next to the spec
+                js = Path(spec_path).parent / design if design.endswith(".js") else HERE / "designs" / f"{design}.js"
+                if not js.exists():
+                    sys.exit(f"design not found: {js}")
+                page.add_script_tag(path=str(js))
             mod = HERE / "styles" / f"{style}.js"
-            if style != "kinetic" and mod.exists():
+            if style not in (None, "kinetic") and mod.exists():
                 page.add_script_tag(path=str(mod))
             page.evaluate("b => document.body.dataset.brand = b", brand)
             problems += page.evaluate("s => REEL.fill(s)", spec)
-            page.evaluate("document.fonts.ready")
+            page.evaluate("""() => Promise.all([...document.fonts].map(f => f.load())).then(() => 0)""")
             page.wait_for_timeout(150)
             page.evaluate("REEL.init()")
             meta = page.evaluate("({dur: REEL.DUR, fps: REEL.FPS, cover: REEL.COVER, cues: REEL.cues, mood: REEL.mood || null})")
 
-            for i in range(4):
-                page.evaluate("i => REEL.restScene(i)", i)
-                problems += page.evaluate(CHECK_JS)
+            if design:
+                stops = page.evaluate("REEL.STOPS")
+                problems += [e for e in page.evaluate("REEL.check()") if e not in problems]
+            else:
+                stops = page.evaluate("REEL.REST")
+                for i in range(4):
+                    page.evaluate("i => REEL.restScene(i)", i)
+                    problems += page.evaluate(CHECK_JS)
             page.evaluate("document.querySelectorAll('.scene').forEach(s => s.classList.remove('on'))")
 
             mood = spec.get("mood") or meta.get("mood") or {"kinetic": "drive", "calm": "calm"}.get(style, "soft")
-            reel_music.make_track(audio, brand, seed, meta["dur"], meta["cues"], mood=mood)
+            dur = meta["dur"] / speed
+            cues = {k: [x / speed for x in v] for k, v in meta["cues"].items()}
+            reel_music.make_track(audio, brand, seed, dur, cues, mood=mood)
 
-            frames = int(round(meta["dur"] * meta["fps"]))
+            frames = int(round(dur * meta["fps"]))
             ff = subprocess.Popen(
                 ["ffmpeg", "-v", "error", "-y",
                  "-f", "image2pipe", "-framerate", str(meta["fps"]), "-c:v", "mjpeg", "-i", "-",
                  "-i", str(audio),
                  "-map", "0:v", "-map", "1:a",
-                 "-c:v", "libx264", "-preset", "veryfast", "-crf", "19", "-pix_fmt", "yuv420p",
+                 "-c:v", "libx264", "-preset", "veryfast", "-crf", "23", "-pix_fmt", "yuv420p",
                  "-r", str(meta["fps"]), "-g", str(meta["fps"] * 2),
                  "-af", "loudnorm=I=-14:TP=-1.5:LRA=11", "-ar", "44100",
                  "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", str(out)],
                 stdin=subprocess.PIPE)
             try:
                 for f in range(frames):
-                    page.evaluate("t => REEL.seek(t)", f / meta["fps"])
+                    page.evaluate("t => REEL.seek(t)", f / meta["fps"] * speed)
                     ff.stdin.write(page.screenshot(type="jpeg", quality=92))
             finally:
                 ff.stdin.close()
@@ -172,8 +193,8 @@ def main():
             if slides:
                 from PIL import Image
                 pages = []
-                for i in range(4):
-                    page.evaluate("i => REEL.restScene(i)", i)
+                for i, at in enumerate(stops):
+                    page.evaluate("t => REEL.seek(t, {rest: true})", at)
                     jp = out.with_name(f"{out.stem}-slide{i + 1}.jpg")
                     page.screenshot(path=str(jp), type="jpeg", quality=88)
                     pages.append(Image.open(jp).convert("RGB"))

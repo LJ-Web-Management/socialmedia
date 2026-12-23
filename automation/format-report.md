@@ -1,58 +1,66 @@
-# Format report (2026-12-22)
+# Format report (2026-12-23)
 
-Score = views against the brand's own normal on that platform (1.00 = average). n = scored posts (at least 3 days old). Uses = all posts with this format.
+Score = views against the brand's own normal on that platform (1.00 = average), pulled toward 1.00 while a format has few posts. n = scored posts (at least 3 days old). Uses = all posts with this format.
 
 ## Reel formats
 
 | id | status | design | uses | n | score | instagram | youtube |
 |---|---|---|---|---|---|---|---|
-| V02 | winner | None / notes | 11 | 8 | 2.08 | 1.23 | 4.99 |
-| R07 | testing | before-after / light | 4 | 3 | 1.91 | 0.76 | 12.0 |
-| R03 | winner | myth-fact / dark | 6 | 4 | 1.76 | 1.5 | 2.06 |
-| V04 | testing | None / typewriter | 5 | 2 | 1.61 | 1.61 | - |
-| V03 | active | None / calm | 17 | 10 | 1.33 | 1.11 | 1.74 |
-| R02 | testing | problem-fix / dark | 7 | 3 | 1.19 | 1.31 | 1.0 |
-| R06 | testing | question / bold | 7 | 5 | 1.11 | 0.78 | 1.89 |
-| V01 | active | None / chat | 6 | 6 | 1.09 | 0.92 | 1.29 |
-| R01 | active | problem-fix / light | 50 | 42 | 0.95 | 0.96 | 0.93 |
-| R04 | testing | signs / light | 5 | 4 | 0.93 | 0.53 | 1.63 |
-| S01 | seasonal | problem-fix / winter | 8 | 6 | 0.84 | 0.81 | 0.93 |
-| R08 | retired | myth-fact / bold | 4 | 4 | 0.79 | 0.79 | 0.78 |
-| X261219-ig | experiment | None / showcase | 1 | 1 | 0.42 | 0.42 | - |
-| R05 | testing | how-to / light | 4 | 2 | 0.39 | 0.4 | 0.38 |
-| S02 | seasonal | how-to / newyear | 0 | 0 | - | - | - |
-| X261219-yt | experiment | None / stop | 1 | 0 | - | - | - |
-| X261220-ig | experiment | before-after / winter | 1 | 0 | - | - | - |
-| X261220-yt | experiment | how-to / dark | 1 | 0 | - | - | - |
-| V05 | testing | None / dark | 2 | 0 | - | - | - |
-| X261221-ig | experiment | problem-fix / dark | 1 | 0 | - | - | - |
-| X261221-yt | experiment | None / countdown | 1 | 0 | - | - | - |
-| X261222-ig | experiment | question / winter | 1 | 0 | - | - | - |
-| X261222-yt | experiment | None / split | 1 | 0 | - | - | - |
+| V02 | winner | notes | 11 | 10 | 1.44 | 1.12 | 1.61 |
+| R03 | retired | kinetic / myth-fact / dark | 6 | 4 | 1.37 | 1.17 | 1.33 |
+| R07 | retired | kinetic / before-after / light | 4 | 4 | 1.27 | 0.91 | 1.54 |
+| V03 | active | calm | 17 | 12 | 1.27 | 1.14 | 1.31 |
+| R06 | retired | kinetic / question / bold | 7 | 6 | 1.14 | 0.9 | 1.34 |
+| V04 | testing | typewriter | 5 | 3 | 1.14 | 1.16 | 1.0 |
+| R02 | retired | kinetic / problem-fix / dark | 7 | 4 | 1.12 | 1.1 | 1.06 |
+| V01 | active | chat | 6 | 6 | 1.08 | 0.96 | 1.16 |
+| X261219-yt | experiment | stop | 1 | 1 | 1.0 | - | 1.0 |
+| R01 | retired | kinetic / problem-fix / light | 50 | 50 | 0.99 | 0.98 | 1.0 |
+| R08 | retired | kinetic / myth-fact / bold | 4 | 4 | 0.98 | 0.92 | 1.06 |
+| R04 | retired | kinetic / signs / light | 5 | 5 | 0.86 | 0.84 | 0.94 |
+| X261219-ig | experiment | showcase | 1 | 1 | 0.84 | 0.84 | - |
+| R05 | retired | kinetic / how-to / light | 4 | 2 | 0.81 | 0.84 | 0.91 |
+| S01 | retired | kinetic / problem-fix / winter | 8 | 8 | 0.8 | 0.9 | 0.78 |
+| S02 | retired | kinetic / how-to / newyear | 0 | 0 | - | - | - |
+| X261220-ig | experiment | kinetic / before-after / winter | 1 | 0 | - | - | - |
+| X261220-yt | experiment | kinetic / how-to / dark | 1 | 0 | - | - | - |
+| V05 | testing | notes / dark | 2 | 0 | - | - | - |
+| X261221-ig | experiment | carousel / kinetic / problem-fix / dark | 1 | 0 | - | - | - |
+| X261221-yt | experiment | countdown | 1 | 0 | - | - | - |
+| X261222-ig | experiment | kinetic / question / winter | 1 | 0 | - | - | - |
+| X261222-yt | experiment | split | 1 | 0 | - | - | - |
+| F01 | testing | flash | 0 | 0 | - | - | - |
+| F02 | testing | pile | 0 | 0 | - | - | - |
+| F03 | testing | search | 0 | 0 | - | - | - |
+| F04 | testing | switch | 0 | 0 | - | - | - |
+| F05 | testing | swap | 0 | 0 | - | - | - |
 
 ## Linkedin formats
 
 | id | status | design | uses | n | score | linkedin |
 |---|---|---|---|---|---|---|
-| L02 | testing | text-link / list | 9 | 4 | 1.17 | 1.17 |
-| L01 | active | text-link / problem-fix | 32 | 25 | 1.12 | 1.12 |
-| L03 | testing | text-link / question | 3 | 2 | 0.89 | 0.89 |
-| L04 | active | video / reel | 5 | 5 | 0.83 | 0.83 |
-| L08 | testing | text-link / poll | 7 | 1 | 0.8 | 0.8 |
-| L06 | active | image / cover | 6 | 5 | 0.71 | 0.71 |
-| L05 | testing | document / carousel | 4 | 2 | 0.67 | 0.67 |
-| L07 | retired | video / question | 5 | 5 | 0.61 | 0.61 |
-| X261219-li | experiment | multi-image / slides | 1 | 1 | 0.5 | 0.5 |
-| X261220-li | experiment | text-link / one-liner | 1 | 0 | - | - |
-| L09 | testing | text-link / myth-fact | 1 | 0 | - | - |
+| X261220-li | experiment | text-link / one-liner | 1 | 1 | 1.21 | 1.21 |
+| L01 | retired | text-link / problem-fix | 32 | 30 | 1.06 | 1.06 |
+| L03 | retired | text-link / question | 3 | 2 | 0.99 | 0.99 |
+| L04 | retired | video / reel | 5 | 5 | 0.99 | 0.99 |
+| L06 | retired | image / cover | 6 | 5 | 0.93 | 0.93 |
+| X261219-li | experiment | multi-image / slides | 1 | 1 | 0.92 | 0.92 |
+| L02 | retired | text-link / list | 9 | 7 | 0.89 | 0.89 |
+| L07 | retired | video / question | 5 | 5 | 0.84 | 0.84 |
+| L05 | retired | document / carousel | 4 | 4 | 0.74 | 0.74 |
+| L08 | retired | text-link / poll | 7 | 5 | 0.67 | 0.67 |
+| L09 | retired | text-link / myth-fact | 1 | 0 | - | - |
 | X261221-li | experiment | text-link / timeline | 1 | 0 | - | - |
 | X261222-li | experiment | text-link / faq | 1 | 0 | - | - |
+| I01 | testing | image / chart | 0 | 0 | - | - |
+| I02 | testing | image / checklist | 0 | 0 | - | - |
+| I03 | testing | image / compare | 0 | 0 | - | - |
+| I04 | testing | document / mini-guide | 0 | 0 | - | - |
 
 ## Status changes suggested
 
-- R04: testing -> active (score 0.93, n 4)
-- R06: testing -> active (score 1.11, n 5)
-- V03: active -> winner (score 1.33, n 10)
-- X261219-ig: experiment -> retired (score 0.42, n 1)
-- L02: testing -> active (score 1.17, n 4)
-- X261219-li: experiment -> retired (score 0.5, n 1)
+- V03: active -> winner (score 1.27, n 12)
+- X261219-ig: experiment -> retired (score 0.84, n 1)
+- X261219-yt: experiment -> retired (score 1.0, n 1)
+- X261219-li: experiment -> retired (score 0.92, n 1)
+- X261220-li: experiment -> retired (score 1.21, n 1)

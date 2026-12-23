@@ -40,10 +40,12 @@ body[data-brand="lj"] .brand .word{font-size:40px}
 body[data-brand="cei"] .brand img.cei{display:block;height:140px}
 body[data-brand="cei"] .brand .word{display:none}
 body[data-brand="ict"] .brand .word::before{content:"";display:inline-block;width:28px;height:28px;margin-right:16px;background:var(--accent);transform:rotate(45deg);vertical-align:3px}
-.progress{position:absolute;top:84px;left:80px;right:80px;display:flex;gap:14px;z-index:6}
+.progress{display:none!important;position:absolute;top:84px;left:80px;right:80px;display:flex;gap:14px;z-index:6}
 .progress .seg{flex:1;height:8px;border-radius:4px;background:rgba(0,0,0,.1);overflow:hidden}
 .progress .fill{height:100%;width:0;background:var(--accent)}
 
+/* one thing per screen: no kickers, labels, glows or stacked calls to action */
+.brand,.cta-tag,.cta-btn,.cta-small,.c-kicker,.c-rule,.n-date{display:none!important}
 /* ---------- shared CTA scene ---------- */
 .cta-big{font:800 104px/1.06 "Sora",sans-serif;letter-spacing:-.03em;text-align:center;max-height:340px;overflow:hidden}
 .cta-tag{margin-top:34px;padding:16px 30px;border-radius:999px;background:var(--ink);color:#fff;font:700 34px/1.25 "Inter",sans-serif;text-align:center}
@@ -109,8 +111,7 @@ body[data-style="notes"][data-look="dark"] .cta-small{color:rgba(255,255,255,.65
 
 /* =================== CALM =================== */
 body[data-style="calm"]{background:var(--deep);color:#F5F2EA}
-body[data-style="calm"] .bg{background:radial-gradient(900px 900px at 25% 30%,color-mix(in srgb,var(--glow) 34%,transparent),transparent 65%),
-  radial-gradient(800px 800px at 80% 80%,color-mix(in srgb,var(--glow) 18%,transparent),transparent 65%),var(--deep)}
+body[data-style="calm"] .bg{background:var(--deep)}
 body[data-style="calm"] .brand .word{color:#F5F2EA}
 body[data-style="calm"] .brand img,body[data-style="typewriter"] .brand img{background:#fff;border-radius:20px;padding:10px 18px;box-sizing:content-box}
 body[data-style="calm"] .progress .seg,body[data-style="typewriter"] .progress .seg{background:rgba(255,255,255,.14)}
@@ -247,6 +248,7 @@ window.REEL = (() => {
   const rich = s => nb(esc(s).replace(/\*([^*]+)\*([?!.,:]*)/g, '<em>$1$2</em>'));
   const plain = s => String(s).replace(/\*/g, '');
   const STYLES = ['chat', 'notes', 'calm', 'typewriter', 'showcase'];
+  const LEAD = 2.6;
   let style = 'chat', XF = .35, els = [], cues = {}, mood = null;
   // Style modules: templates/styles/<name>.js call REEL.register(name, {css, build(s, H), init(H)?, seek(t, rest, H)?, xf?, mood?}).
   // render_reel.py loads the module file for the spec's style before REEL.fill().
@@ -559,7 +561,7 @@ window.REEL = (() => {
       const enter = i === 0 || rest ? 1 : P(t, s, XF), leave = i === 3 || rest ? 0 : P(t, e - XF, XF);
       sc.style.opacity = Math.min(enter, 1 - leave).toFixed(3);
     });
-    els.forEach(o => apply(o, t, rest && o.t <= t));
+    els.forEach(o => { const u = o.t < B[1] ? t + LEAD : t; apply(o, u, rest && o.t <= u); });   // LEAD: the hook is readable on frame one
     if (style === 'showcase') scSeek(t, rest);
     if (MODS[style] && MODS[style].seek) MODS[style].seek(t, rest, H);
   }
@@ -571,7 +573,7 @@ window.REEL = (() => {
 
   const H = { A, rich, esc, nb, plain, P, clamp, outCubic, outBack, inOut, $, $$, cta, B, DUR, FPS, REST,
               get cues() { return cues; }, set cues(v) { cues = v; } };
-  return { DUR, FPS, COVER, REST, get cues() { return cues; }, get mood() { return mood; }, fill, init, seek, restScene, register, H };
+  return { DUR, FPS, COVER, REST, get cues() { return Object.fromEntries(Object.entries(cues).map(([k, v]) => [k, v.map(c => c < B[1] ? Math.max(0, c - LEAD) : c)])); }, get mood() { return mood; }, fill, init, seek, restScene, register, H };
 })();
 </script>
 </body>
