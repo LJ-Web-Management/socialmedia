@@ -71,7 +71,8 @@ CTA: book a free consultation; ROI calculator; AI Readiness Assessment. Series: 
 
 ## Steps
 
-**1. Start.** `python3 automation/day.py start` prints what to post, the plan, used topics, tried designs, unused facts, the calendar
+**1. Start.** `git fetch origin main && git reset --hard origin/main` (not `git pull`: history was rewritten on 2026-12-23, and an old
+copy must not be merged back). Then `python3 automation/day.py start` prints what to post, the plan, used topics, tried designs, unused facts, the calendar
 and the best posts so far. Read `automation/lessons.md`. If it says there is nothing to post, stop.
 
 **2. Measure (main run only).** Six `get_data` calls in one turn, using the two dates `start` printed:
