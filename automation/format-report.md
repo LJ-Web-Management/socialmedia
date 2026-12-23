@@ -6,24 +6,24 @@ Score = views against the brand's own normal on that platform (1.00 = average), 
 
 | id | status | design | uses | n | score | instagram | youtube |
 |---|---|---|---|---|---|---|---|
-| V02 | winner | notes | 11 | 10 | 1.44 | 1.12 | 1.61 |
+| V02 | winner | notes | 11 | 11 | 1.43 | 1.12 | 1.58 |
 | R03 | retired | kinetic / myth-fact / dark | 6 | 4 | 1.37 | 1.17 | 1.33 |
 | R07 | retired | kinetic / before-after / light | 4 | 4 | 1.27 | 0.91 | 1.54 |
-| V03 | active | calm | 17 | 12 | 1.27 | 1.14 | 1.31 |
-| R06 | retired | kinetic / question / bold | 7 | 6 | 1.14 | 0.9 | 1.34 |
+| V03 | active | calm | 17 | 14 | 1.21 | 1.1 | 1.27 |
+| R02 | retired | kinetic / problem-fix / dark | 7 | 6 | 1.14 | 1.1 | 1.1 |
 | V04 | testing | typewriter | 5 | 3 | 1.14 | 1.16 | 1.0 |
-| R02 | retired | kinetic / problem-fix / dark | 7 | 4 | 1.12 | 1.1 | 1.06 |
-| V01 | active | chat | 6 | 6 | 1.08 | 0.96 | 1.16 |
+| V01 | active | chat | 6 | 6 | 1.09 | 0.99 | 1.16 |
+| R06 | retired | kinetic / question / bold | 7 | 7 | 1.08 | 0.87 | 1.34 |
+| R01 | retired | kinetic / problem-fix / light | 50 | 50 | 1.0 | 0.98 | 1.02 |
 | X261219-yt | experiment | stop | 1 | 1 | 1.0 | - | 1.0 |
-| R01 | retired | kinetic / problem-fix / light | 50 | 50 | 0.99 | 0.98 | 1.0 |
-| R08 | retired | kinetic / myth-fact / bold | 4 | 4 | 0.98 | 0.92 | 1.06 |
-| R04 | retired | kinetic / signs / light | 5 | 5 | 0.86 | 0.84 | 0.94 |
+| R08 | retired | kinetic / myth-fact / bold | 4 | 4 | 0.99 | 0.93 | 1.06 |
+| X261220-ig | experiment | kinetic / before-after / winter | 1 | 1 | 0.92 | 0.92 | - |
+| X261220-yt | experiment | kinetic / how-to / dark | 1 | 1 | 0.91 | - | 0.91 |
+| R04 | retired | kinetic / signs / light | 5 | 5 | 0.88 | 0.84 | 0.97 |
 | X261219-ig | experiment | showcase | 1 | 1 | 0.84 | 0.84 | - |
 | R05 | retired | kinetic / how-to / light | 4 | 2 | 0.81 | 0.84 | 0.91 |
-| S01 | retired | kinetic / problem-fix / winter | 8 | 8 | 0.8 | 0.9 | 0.78 |
+| S01 | retired | kinetic / problem-fix / winter | 8 | 8 | 0.8 | 0.89 | 0.78 |
 | S02 | retired | kinetic / how-to / newyear | 0 | 0 | - | - | - |
-| X261220-ig | experiment | kinetic / before-after / winter | 1 | 0 | - | - | - |
-| X261220-yt | experiment | kinetic / how-to / dark | 1 | 0 | - | - | - |
 | V05 | testing | notes / dark | 2 | 0 | - | - | - |
 | X261221-ig | experiment | carousel / kinetic / problem-fix / dark | 1 | 0 | - | - | - |
 | X261221-yt | experiment | countdown | 1 | 0 | - | - | - |
@@ -40,27 +40,29 @@ Score = views against the brand's own normal on that platform (1.00 = average), 
 | id | status | design | uses | n | score | linkedin |
 |---|---|---|---|---|---|---|
 | X261220-li | experiment | text-link / one-liner | 1 | 1 | 1.21 | 1.21 |
-| L01 | retired | text-link / problem-fix | 32 | 30 | 1.06 | 1.06 |
+| L01 | retired | text-link / problem-fix | 32 | 31 | 1.05 | 1.05 |
 | L03 | retired | text-link / question | 3 | 2 | 0.99 | 0.99 |
 | L04 | retired | video / reel | 5 | 5 | 0.99 | 0.99 |
-| L06 | retired | image / cover | 6 | 5 | 0.93 | 0.93 |
+| L06 | retired | image / cover | 6 | 5 | 0.98 | 0.98 |
 | X261219-li | experiment | multi-image / slides | 1 | 1 | 0.92 | 0.92 |
-| L02 | retired | text-link / list | 9 | 7 | 0.89 | 0.89 |
+| L02 | retired | text-link / list | 9 | 8 | 0.9 | 0.9 |
 | L07 | retired | video / question | 5 | 5 | 0.84 | 0.84 |
 | L05 | retired | document / carousel | 4 | 4 | 0.74 | 0.74 |
-| L08 | retired | text-link / poll | 7 | 5 | 0.67 | 0.67 |
+| L08 | retired | text-link / poll | 7 | 6 | 0.66 | 0.66 |
 | L09 | retired | text-link / myth-fact | 1 | 0 | - | - |
 | X261221-li | experiment | text-link / timeline | 1 | 0 | - | - |
 | X261222-li | experiment | text-link / faq | 1 | 0 | - | - |
-| I01 | testing | image / chart | 0 | 0 | - | - |
-| I02 | testing | image / checklist | 0 | 0 | - | - |
-| I03 | testing | image / compare | 0 | 0 | - | - |
+| I01 | testing | image / chart | 1 | 0 | - | - |
+| I02 | testing | image / checklist | 1 | 0 | - | - |
+| I03 | testing | image / compare | 1 | 0 | - | - |
 | I04 | testing | document / mini-guide | 0 | 0 | - | - |
+| X261223-li | experiment | image / decision-tree | 1 | 0 | - | - |
 
 ## Status changes suggested
 
-- V03: active -> winner (score 1.27, n 12)
 - X261219-ig: experiment -> retired (score 0.84, n 1)
 - X261219-yt: experiment -> retired (score 1.0, n 1)
+- X261220-ig: experiment -> retired (score 0.92, n 1)
+- X261220-yt: experiment -> retired (score 0.91, n 1)
 - X261219-li: experiment -> retired (score 0.92, n 1)
 - X261220-li: experiment -> retired (score 1.21, n 1)

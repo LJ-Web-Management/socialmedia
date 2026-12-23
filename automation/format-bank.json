@@ -514,6 +514,16 @@
       "added": "2026-12-23",
       "window": null,
       "idea": "3 to 5 page swipeable guide (spec with pages, create_document_post): one idea per page."
+    },
+    {
+      "id": "X261223-li",
+      "status": "experiment",
+      "platform": "linkedin",
+      "added": "2026-12-23",
+      "window": null,
+      "idea": "First decision tree: three yes/no questions in boxes with arrows, each answer leading to a next step the reader can take.",
+      "kind": "image",
+      "style": "decision-tree"
     }
   ],
   "backlog": [
