@@ -335,6 +335,42 @@
       "window": null,
       "idea": "First receipt: the same small line keeps printing, the total is the surprise (your evening), then it is torn off and the fix stands alone.",
       "design": "receipt"
+    },
+    {
+      "id": "X261223-ig-ict",
+      "status": "experiment",
+      "platform": "instagram",
+      "added": "2026-12-23",
+      "window": null,
+      "design": "clipboard",
+      "idea": "First clipboard: a signature draws itself, the sheet flips over, and the page underneath asks whether they can do the task; the box is ticked."
+    },
+    {
+      "id": "X261223-ig-cei",
+      "status": "experiment",
+      "platform": "instagram",
+      "added": "2026-12-23",
+      "window": null,
+      "design": "door",
+      "idea": "First door: a closed door with a job title swings open and the viewer moves through it into the question worth asking."
+    },
+    {
+      "id": "X261223-ig-ai-skills",
+      "status": "experiment",
+      "platform": "instagram",
+      "added": "2026-12-23",
+      "window": null,
+      "design": "thermometer",
+      "idea": "First thermometer: a full red thermometer empties while the whole screen cools from red to teal."
+    },
+    {
+      "id": "X261223-ig-lj",
+      "status": "experiment",
+      "platform": "instagram",
+      "added": "2026-12-23",
+      "window": null,
+      "design": "sticky",
+      "idea": "First sticky note: it peels off the monitor and falls away, then the monitor itself shows the reminder. Text sits below the object."
     }
   ],
   "linkedin": [

@@ -35,6 +35,10 @@ Score = views against the brand's own normal on that platform (1.00 = average), 
 | F04 | testing | switch | 0 | 0 | - | - | - |
 | F05 | testing | swap | 2 | 0 | - | - | - |
 | X261223-yt | experiment | receipt | 1 | 0 | - | - | - |
+| X261223-ig-ict | experiment | clipboard | 1 | 0 | - | - | - |
+| X261223-ig-cei | experiment | door | 1 | 0 | - | - | - |
+| X261223-ig-ai-skills | experiment | thermometer | 1 | 0 | - | - | - |
+| X261223-ig-lj | experiment | sticky | 1 | 0 | - | - | - |
 
 ## Linkedin formats
 
