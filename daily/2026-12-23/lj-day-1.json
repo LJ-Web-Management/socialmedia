@@ -1,0 +1,14 @@
+{
+ "brand": "lj",
+ "bank_id": "X261223-ig-lj",
+ "day": 1,
+ "design": "sticky.js",
+ "hook": "Is *this* your reminder system?",
+ "lost": "Sam never got *that call.*",
+ "after": "Let your software *remind you.*",
+ "note": "Call Sam back",
+ "alert": "Call Sam back",
+ "bg": "#CBE8F6",
+ "ac": "#0B6FA8",
+ "cta": "Book a *free consultation*"
+}

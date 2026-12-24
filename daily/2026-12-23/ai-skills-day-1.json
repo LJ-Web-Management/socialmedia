@@ -1,0 +1,13 @@
+{
+ "brand": "ai-skills",
+ "bank_id": "X261223-ig-ai-skills",
+ "day": 1,
+ "design": "thermometer.js",
+ "hook": "Is this email *too angry* to send?",
+ "ask": "Ask AI: “Calmer. *Keep the facts.*”",
+ "after": "Read it once. *Then send.*",
+ "bg": "#BE2018",
+ "fg": "#FFFFFF",
+ "ac": "#FFE08A",
+ "cta": "Learn AI *for your job*"
+}

@@ -1,0 +1,14 @@
+{
+ "brand": "cei",
+ "bank_id": "X261223-ig-cei",
+ "day": 1,
+ "design": "door.js",
+ "hook": "What's *behind* the job title?",
+ "plate": "Dream job",
+ "ask": "Ask what a *normal Tuesday* looks like.",
+ "then": "Would you *want* that day?",
+ "room": "#F9CF5F",
+ "bg": "#EADFCB",
+ "ac": "#A93A12",
+ "cta": "Take the *free* Career Match Quiz"
+}
