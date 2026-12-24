@@ -371,6 +371,60 @@
       "window": null,
       "design": "sticky",
       "idea": "First sticky note: it peels off the monitor and falls away, then the monitor itself shows the reminder. Text sits below the object."
+    },
+    {
+      "id": "X261224-ig-ict",
+      "status": "experiment",
+      "platform": "instagram",
+      "added": "2026-12-24",
+      "window": null,
+      "design": "extinguisher",
+      "idea": "First challenge opener ('Day N of finding training gaps') with voiceover: an extinguisher everyone walks past, the pin flies out and it gets used."
+    },
+    {
+      "id": "X261224-ig-cei",
+      "status": "experiment",
+      "platform": "instagram",
+      "added": "2026-12-24",
+      "window": null,
+      "design": "turbine",
+      "idea": "First career-profile episode ('Day N of exploring different careers') with voiceover: a turning turbine, one fact at a time (job, pay, training)."
+    },
+    {
+      "id": "X261224-ig-ai-skills",
+      "status": "experiment",
+      "platform": "instagram",
+      "added": "2026-12-24",
+      "window": null,
+      "design": "notes",
+      "idea": "First challenge opener ('Day N of handing work to AI') with voiceover: scattered words slide into rows of who, what, when."
+    },
+    {
+      "id": "X261224-ig-lj",
+      "status": "experiment",
+      "platform": "instagram",
+      "added": "2026-12-24",
+      "window": null,
+      "design": "phone",
+      "idea": "First challenge opener ('Day N of finding things to automate') with voiceover: a phone fills with missed calls, then answers by itself."
+    },
+    {
+      "id": "X261224-ig-cei-car",
+      "status": "experiment",
+      "platform": "instagram",
+      "added": "2026-12-24",
+      "window": null,
+      "kind": "carousel",
+      "idea": "Guess-then-swipe carousel: a job on one slide, its median pay on the next."
+    },
+    {
+      "id": "X261224-ig-ai-skills-car",
+      "status": "experiment",
+      "platform": "instagram",
+      "added": "2026-12-24",
+      "window": null,
+      "kind": "carousel",
+      "idea": "Save-and-copy carousel: one ready-made prompt per slide in a chat bubble."
     }
   ],
   "linkedin": [

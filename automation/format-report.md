@@ -1,4 +1,4 @@
-# Format report (2026-12-23)
+# Format report (2026-12-24)
 
 Score = views against the brand's own normal on that platform (1.00 = average), pulled toward 1.00 while a format has few posts. n = scored posts (at least 3 days old). Uses = all posts with this format.
 
@@ -39,6 +39,12 @@ Score = views against the brand's own normal on that platform (1.00 = average), 
 | X261223-ig-cei | experiment | door | 1 | 0 | - | - | - |
 | X261223-ig-ai-skills | experiment | thermometer | 1 | 0 | - | - | - |
 | X261223-ig-lj | experiment | sticky | 1 | 0 | - | - | - |
+| X261224-ig-ict | experiment | extinguisher | 1 | 0 | - | - | - |
+| X261224-ig-cei | experiment | turbine | 1 | 0 | - | - | - |
+| X261224-ig-ai-skills | experiment | notes | 1 | 0 | - | - | - |
+| X261224-ig-lj | experiment | phone | 1 | 0 | - | - | - |
+| X261224-ig-cei-car | experiment | carousel | 1 | 0 | - | - | - |
+| X261224-ig-ai-skills-car | experiment | carousel | 1 | 0 | - | - | - |
 
 ## Linkedin formats
 
