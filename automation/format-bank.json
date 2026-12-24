@@ -425,6 +425,15 @@
       "window": null,
       "kind": "carousel",
       "idea": "Save-and-copy carousel: one ready-made prompt per slide in a chat bubble."
+    },
+    {
+      "id": "X261224-yt",
+      "status": "experiment",
+      "platform": "youtube",
+      "added": "2026-12-24",
+      "window": null,
+      "idea": "First warning sign: it asks if the viewer can follow it, but it is in Finnish; its letters flip into plain English. The viewer feels the problem.",
+      "design": "sign.js"
     }
   ],
   "linkedin": [
