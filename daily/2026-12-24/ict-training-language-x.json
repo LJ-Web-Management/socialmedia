@@ -1,0 +1,38 @@
+{
+ "brand": "ict",
+ "bank_id": "X261224-yt",
+ "design": "sign.js",
+ "hook": "Could you *follow* this sign?",
+ "feel": "That's some training, *for some crews.*",
+ "after": "Use words *they know.*",
+ "foreign": [
+  "KUUMA",
+  "PINTA"
+ ],
+ "plain": [
+  "HOT",
+  "SURFACE"
+ ],
+ "bg": "#FFFFFF",
+ "ac": "#B3261E",
+ "cta": "Find the *right program*",
+ "music": "funk",
+ "say": [
+  [
+   0.1,
+   "Could you follow this sign?"
+  ],
+  [
+   2.5,
+   "For some crews, training feels like this."
+  ],
+  [
+   5.2,
+   "Use words they know."
+  ],
+  [
+   7.6,
+   "Find the right program."
+  ]
+ ]
+}

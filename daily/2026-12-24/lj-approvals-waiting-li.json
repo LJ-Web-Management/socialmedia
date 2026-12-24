@@ -1,0 +1,29 @@
+{
+ "brand": "lj",
+ "kind": "compare",
+ "title": "Most approvals don't need you. They need a rule.",
+ "left": "Waits for you",
+ "right": "Moves by itself",
+ "pairs": [
+  [
+   "Every request lands in your inbox",
+   "Small ones pass under a set limit"
+  ],
+  [
+   "\"Can I take Friday off?\" by text",
+   "One form that shows who else is off"
+  ],
+  [
+   "You approve from memory",
+   "The cost and reason arrive with the request"
+  ],
+  [
+   "Nobody knows it's stuck",
+   "A reminder goes out after one day"
+  ],
+  [
+   "You're away, so it stops",
+   "A named backup gets it instead"
+  ]
+ ]
+}

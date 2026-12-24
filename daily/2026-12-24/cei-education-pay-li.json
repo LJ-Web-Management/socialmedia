@@ -1,0 +1,63 @@
+{
+ "brand": "cei",
+ "pages": [
+  {
+   "html": "cei-earn.html",
+   "slide": 1
+  },
+  {
+   "html": "cei-earn.html",
+   "slide": 2
+  },
+  {
+   "kind": "bars",
+   "title": "Pay rises with every step of school",
+   "subtitle": "Median weekly earnings by education, full-time workers 25 and over, 2025",
+   "prefix": "$",
+   "rows": [
+    {
+     "label": "Doctoral degree",
+     "value": 2307
+    },
+    {
+     "label": "Professional degree",
+     "value": 2294
+    },
+    {
+     "label": "Master's degree",
+     "value": 1876
+    },
+    {
+     "label": "Bachelor's degree",
+     "value": 1578
+    },
+    {
+     "label": "Associate's degree",
+     "value": 1135
+    },
+    {
+     "label": "Some college, no degree",
+     "value": 1062
+    },
+    {
+     "label": "High school diploma",
+     "value": 966
+    },
+    {
+     "label": "Less than high school",
+     "value": 770
+    }
+   ],
+   "highlight": "Bachelor's degree",
+   "source": "US Bureau of Labor Statistics, Career Outlook, Sept 2026"
+  },
+  {
+   "html": "cei-earn.html",
+   "slide": 4
+  },
+  {
+   "html": "cei-earn.html",
+   "slide": 5
+  }
+ ]
+}

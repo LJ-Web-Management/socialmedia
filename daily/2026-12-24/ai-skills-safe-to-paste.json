@@ -1,0 +1,25 @@
+{
+ "brand": "ai-skills",
+ "bank_id": "F03",
+ "design": "search",
+ "query": "can i paste customer emails into ai?",
+ "answer": "Remove *private details* first.",
+ "bg": "#FFE3DC",
+ "ac": "#B4336B",
+ "cta": "Learn AI *for your job*",
+ "music": "marimba",
+ "say": [
+  [
+   0.1,
+   "Can I paste customer emails into A.I.?"
+  ],
+  [
+   3.2,
+   "Remove private details first."
+  ],
+  [
+   6.7,
+   "Learn A.I. for your job."
+  ]
+ ]
+}

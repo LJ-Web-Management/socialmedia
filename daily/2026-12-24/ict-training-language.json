@@ -1,0 +1,26 @@
+{
+ "brand": "ict",
+ "bank_id": "F04",
+ "design": "switch",
+ "before": "Training they *can't follow*",
+ "after": "Training in *their language*",
+ "bg": "#16243A",
+ "ac": "#FF8A1F",
+ "cta": "Find the *right program*",
+ "music": "synthwave",
+ "say": [
+  [
+   0.1,
+   "Is your crew nodding, but not following?"
+  ],
+  [
+   2.8,
+   "Train them in the language they know."
+  ],
+  [
+   6.1,
+   "Find the right program."
+  ]
+ ],
+ "fg": "#FFFFFF"
+}

@@ -1,0 +1,36 @@
+{
+ "brand": "lj",
+ "bank_id": "V02",
+ "style": "notes",
+ "speed": 2,
+ "trim": 1.2,
+ "hook": "Who's waiting on *my yes?*",
+ "detail": "Time off. A discount. An order.",
+ "fix": "Stop being the *bottleneck*",
+ "steps": [
+  "Small ones just pass",
+  "Big ones ping my phone",
+  "Nudge me after a day"
+ ],
+ "result": "Work moves *without the chase*",
+ "cta": "Book a free consultation",
+ "music": "lofi",
+ "say": [
+  [
+   0.1,
+   "Who's waiting on my yes?"
+  ],
+  [
+   2.1,
+   "Small ones just pass. Big ones ping my phone."
+  ],
+  [
+   5.6,
+   "Work moves without the chase."
+  ],
+  [
+   7.5,
+   "Book a free consultation."
+  ]
+ ]
+}

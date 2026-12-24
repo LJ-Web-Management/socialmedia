@@ -46,6 +46,7 @@ Spec keys:
   format   (kinetic) problem-fix (default) | myth-fact | signs | how-to | question | before-after
   look     light (default) | dark | bold | winter | newyear
   tag1/2   optional: override the two scene labels (<= ~18 chars), e.g. "Year-end check"
+  trim     optional: template seconds to cut from the start (notes 1.2, typewriter 1.6) so the first frame shows the hook
   bank_id  optional: the automation/format-bank.json id this spec uses (recorded, not rendered)
 
 Options:
@@ -165,8 +166,9 @@ def main():
             page.evaluate("document.querySelectorAll('.scene').forEach(s => s.classList.remove('on'))")
 
             mood = spec.get("mood") or meta.get("mood") or {"kinetic": "drive", "calm": "calm"}.get(style, "soft")
-            dur = meta["dur"] / speed
-            cues = {k: [x / speed for x in v] for k, v in meta["cues"].items()}
+            trim = float(spec.get("trim", 0))   # seconds of the template cut from the start, so frame one already shows the hook
+            dur = (meta["dur"] - trim) / speed
+            cues = {k: [(x - trim) / speed for x in v if x > trim] for k, v in meta["cues"].items()}
             if spec.get("say") or spec.get("music"):
                 import reel_sound
                 problems += reel_sound.make(audio, brand, dur, cues, spec.get("say"), spec.get("music"), spec.get("voice"), seed)
@@ -186,7 +188,7 @@ def main():
                 stdin=subprocess.PIPE)
             try:
                 for f in range(frames):
-                    page.evaluate("t => REEL.seek(t)", f / meta["fps"] * speed)
+                    page.evaluate("t => REEL.seek(t)", trim + f / meta["fps"] * speed)
                     ff.stdin.write(page.screenshot(type="jpeg", quality=92))
             finally:
                 ff.stdin.close()

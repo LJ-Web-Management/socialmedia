@@ -1,0 +1,31 @@
+{
+ "brand": "ict",
+ "kind": "checklist",
+ "title": "Did the training land? Six checks for a crew with more than one language",
+ "items": [
+  [
+   "Ask which language each person prefers",
+   "Speaking some English isn't the same as learning in it."
+  ],
+  [
+   "Match the reading level too",
+   "If someone can't read it, don't hand them a manual."
+  ],
+  [
+   "Have them show you, not nod",
+   "Watch the task done once, start to finish."
+  ],
+  [
+   "Ask open questions",
+   "\"What would you do if...\" beats \"Understood?\""
+  ],
+  [
+   "Check signs and labels on the floor",
+   "The words should match the ones used in training."
+  ],
+  [
+   "Write down the language used",
+   "Keep it with the date, topic and trainer."
+  ]
+ ]
+}

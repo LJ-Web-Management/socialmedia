@@ -1,0 +1,38 @@
+{
+ "brand": "cei",
+ "bank_id": "V04",
+ "style": "typewriter",
+ "speed": 2,
+ "trim": 1.6,
+ "tag1": "question",
+ "tag2": "before you pay",
+ "hook": "Is a degree worth it *for this job?*",
+ "detail": "Check before you enroll.",
+ "fix": "Look up *3 things*",
+ "steps": [
+  "The job's median pay",
+  "Usual education",
+  "State license rules"
+ ],
+ "result": "Now you can *decide.*",
+ "cta": "Free Career Match Quiz",
+ "music": "strings",
+ "say": [
+  [
+   0.1,
+   "Is a degree worth it for this job?"
+  ],
+  [
+   2.1,
+   "Look up the pay, the education, and the license rules."
+  ],
+  [
+   5.4,
+   "Now you can decide."
+  ],
+  [
+   7.3,
+   "Take the free Career Match Quiz."
+  ]
+ ]
+}
