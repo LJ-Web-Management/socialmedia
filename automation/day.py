@@ -9,7 +9,7 @@
 RESULTS.json: a list of
   {"brand", "platform", "topic", "format", "status": "posted" | "error: ...", "id", "hook", "notes",
    "fact": "<facts.json id, if used>", "new": {"idea": "...", "design" or "kind"/"style": ...}}   # new = an experiment
-Topic of a series post: day-<N>-<slug>. DAY defaults to today in Chicago.
+Topic of a series post: day-<N>-<slug>; of an Instagram carousel: carousel-<slug>. DAY defaults to today in Chicago.
 """
 import csv, json, os, subprocess, sys, tempfile, time, urllib.request
 from collections import defaultdict
@@ -28,7 +28,8 @@ KEEP = 2   # videos kept per format still in use
 FACTS, CAL = ROOT / "automation/facts.json", ROOT / "automation/calendar.md"
 PLATS = ("linkedin", "instagram", "youtube")
 NOW = datetime.now(ZoneInfo("America/Chicago"))
-series = lambda r: r["topic"].startswith("day-")
+SERIES_START = "2026-12-24"   # "Day N of ..." challenge; the four Day 1 clips of 2026-12-23 were a trial and do not count
+series = lambda r: next((k for k in ("day", "carousel") if r["topic"].startswith(k + "-")), "main")   # one post of each kind per brand, platform and day
 
 
 def git(*a, check=True):
@@ -91,12 +92,14 @@ url = lambda f: RAW + (MEDIA + "/" if f.suffix == ".mp4" else "main/") + str(f.r
 def start(day):
     log = o.load_log()
     done = {(r["brand"], r["platform"], series(r)) for r in log if r["date"] == str(day) and r["status"] == "posted" or r["date"] == str(day) and "quota" in r["status"]}
-    main = [f"{b}/{p}" for b in o.BRANDS for p in PLATS if (b, p, False) not in done]
-    ser = [b for b in o.BRANDS if (b, "instagram", True) not in done]
+    main = [f"{b}/{p}" for b in o.BRANDS for p in PLATS if (b, p, "main") not in done]
+    due = (["cei", "ai-skills"], ["ict", "lj"])[day.toordinal() % 2]   # carousels: two brands a day, taking turns
+    car = [b for b in due if (b, "instagram", "carousel") not in done]
+    ser = [f"{b}/{p}" for b in o.BRANDS for p in PLATS if (b, p, "day") not in done]
     evening = NOW.hour >= 16 or day != NOW.date()
-    print(f"# {day} {day:%A}\nTODO main: {', '.join(main) or 'done'}\nTODO series (Instagram): "
+    print(f"# {day} {day:%A}\nTODO main: {', '.join(main) or 'done'}\nTODO carousel (Instagram): {', '.join(car) or 'done'}\nTODO series: "
           + ((", ".join(ser) or "done") if evening else "not now, the evening run does it"))
-    if not main and (not ser or not evening):
+    if not main and not car and (not ser or not evening):
         return print("Nothing to post. Stop here.")
     if main:
         print(f"\nMeasure posts dated {day - timedelta(days=7)} to {day - timedelta(days=3)}"
@@ -104,7 +107,7 @@ def start(day):
         plan = o.pick(day)
         print("\n## Plan\n" + "\n".join(f"{b}: reel {json.dumps(plan[b]['reel'])}\n   linkedin {json.dumps(plan[b]['linkedin'])}" for b in o.BRANDS)
               + f"\nexperiments: {json.dumps(plan['experiments'])}")
-    n = {b: len({r["topic"] for r in log if r["brand"] == b and series(r) and r["status"] == "posted" and r["date"] < str(day)}) + 1 for b in o.BRANDS}
+    n = {b: len({r["topic"] for r in log if r["brand"] == b and series(r) == "day" and r["status"] == "posted" and SERIES_START <= r["date"] < str(day)}) + 1 for b in o.BRANDS}
     print("\n## Series day number\n" + ", ".join(f"{b}: Day {k}" for b, k in n.items()))
     print("\n## Topics used in the last 60 days (do not repeat)")
     for b in o.BRANDS:
@@ -143,10 +146,15 @@ def render(day):
         img = any(k in s for k in ("kind", "html", "pages"))
         out = spec.with_suffix(".png" if img else ".mp4")
         made = out.with_name(out.stem + "-p1.png") if s.get("pages") else out
-        newest = max(f.stat().st_mtime for f in [spec] + [spec.parent / s[k] for k in ("design", "html") if str(s.get(k, "")).endswith((".js", ".html"))])
+        newest = max(f.stat().st_mtime for f in [spec] + [spec.parent / x[k] for x in [s, *s.get("pages", [])] for k in ("design", "html") if str(x.get(k, "")).endswith((".js", ".html"))])
         if made.exists() and made.stat().st_mtime > newest and not (tmp.parent / f"bad-{spec.stem}").exists():
             continue
         jobs.append((spec, out, img))
+
+    if any(json.loads(j[0].read_text()).get("say") for j in jobs):
+        sys.path.insert(0, str(ROOT / "templates"))
+        import reel_sound
+        reel_sound.setup()   # once, before the parallel renders
 
     def one(j):
         spec, out, img = j

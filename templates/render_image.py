@@ -12,6 +12,7 @@
              checklist  items ["do this", ["do this", "why"]], boxes true = tick boxes instead of numbers
              compare    left, right (headings), pairs [["left", "right"], ...]
   html       instead of kind: a one-off .html file next to the spec, drawn at 1080x1350
+  slide      with html: open file.html#<slide>, so one file can hold a whole carousel (.slide:target)
   pages      a list of the above: writes out-p1.png ... and out.pdf for a document post
 Exit code 2 = fix the spec and render again.
 """
@@ -31,7 +32,9 @@ def main(spec_path, out):
         for s, f in zip(pages, files):
             pg = b.new_page(viewport={"width": 1080, "height": 1350})
             if s.get("html"):
-                pg.goto((Path(spec_path).resolve().parent / s["html"]).as_uri())
+                pg.goto((Path(spec_path).resolve().parent / s["html"]).as_uri() + (f"#{s['slide']}" if s.get("slide") else ""))
+                pg.evaluate("() => document.fonts.ready.then(() => 0)")
+                bad += [f"{f.name}: text cut off" for _ in range(pg.evaluate("[...document.querySelectorAll('.slide')].some(e => e.offsetHeight && (e.scrollHeight > 1351 || e.scrollWidth > 1081)) ? 1 : 0"))]
             else:
                 pg.goto((HERE / "post-image.html").as_uri())
                 pg.evaluate("() => Promise.all([...document.fonts].map(f => f.load())).then(() => 0)")

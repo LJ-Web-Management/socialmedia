@@ -7,8 +7,8 @@ Two runs a day use this file. `python3 automation/day.py start` says which posts
 
 | Run | Posts |
 |---|---|
-| Main (late morning) | per brand: 1 LinkedIn post, 1 Instagram Reel, and the same Reel as a YouTube Short |
-| Evening | per brand: 1 more Instagram Reel, the next "Day N" of its series, always a design never used before |
+| Main (late morning) | per brand: 1 LinkedIn post, 1 Instagram Reel, and the same Reel as a YouTube Short. For two brands, taking turns: 1 Instagram carousel |
+| Evening | per brand: the next episode of its "Day N of ..." challenge, the same Reel on Instagram, LinkedIn and YouTube |
 
 ## What good looks like
 
@@ -17,7 +17,17 @@ object with one line. Everything else is empty space. No background shapes, conf
 or logos before the closing card. If two things compete, delete one.
 
 **The first frame is the ad.** People leave after about 3 seconds. Frame one must already show the hook, in at most 7 words, and make sense
-with the sound off. No slow build and no greeting. Total length 6 to 10 seconds.
+with the sound off. No slow build and no greeting. Total length 6 to 10 seconds, up to 12 for a challenge episode.
+
+**The series is a challenge, not a label.** People should want to follow it, like the "Day 1 of ..." trend. Every episode opens full-screen on
+"Day N of <the challenge>", finds or explores ONE new, specific thing, says why it matters, gives the fix or the fact, and ends by asking what
+comes next. Never repeat an episode's subject. If someone suggests a subject in the comments, use it when it fits; never pretend someone did.
+
+**Every Reel talks.** Hasan wants a voiceover and varied music on every video. The voice says the on-screen lines, as each one appears. Give each
+brand a different `music` that day, and not the one it had yesterday.
+
+**Carousels are for trying things.** A different kind each time: guess then swipe, copy-and-save prompts, a story in steps, myth then fact, a
+checklist to save, before and after. One thing per slide, 5 to 9 slides, a first slide that makes people swipe, a last slide worth saving.
 
 **Videos must not look like siblings.** Give each brand a different visual idea that day: a different object, layout, background colour,
 pace and type treatment. Same layout with new words is not new.
@@ -45,20 +55,25 @@ from the advice; often leave it out. No "book a call", phone numbers or discount
 **ict, Industrial Certified Training** (ictraining.us). Parent company of certified safety and compliance training brands: OSHA, HAZWOPER and
 ELDT, plus oil & gas, construction, maritime, radiation, healthcare, general industry and hospitality. Every brand is held to the same
 certification and compliance standard. Matches employers with the right brand and program; reporting and completion tracking for audits.
-For employers, safety managers, training providers and government buyers. CTA: find the right program. Series: one safety-training gap a day.
+For employers, safety managers, training providers and government buyers. CTA: find the right program. Challenge: **"Day N of finding training gaps"**, one real gap per
+episode and how to close it.
 
 **cei, Career Education Institute** (cei.ictraining.us). 700+ self-paced online trainings, each tied to a job title; free Career Match Quiz,
 BLS salary data, career profiles, college and career finder; programs for employers, high schools and colleges. For students, career
-changers, schools and workforce programs. CTA: take the free Career Match Quiz. Series: one career question a day.
+changers, schools and workforce programs. CTA: take the free Career Match Quiz. Challenge: **"Day N of exploring
+different careers"**, one real career per episode: what it is, median pay, what it takes. Open its BLS Occupational Outlook Handbook page that day
+(WebFetch or the web-fetch agent), copy the figures exactly, show the source, and say so if it needs a degree or license.
 
 **ai-skills, AI-Skills.Work** (ai-skills.work). Role-based, non-technical AI training: pick a job role and daily tasks, get a tailored course.
 Covers email writing, meeting summaries, organizing and analyzing information, project planning and status reports, and customer service
 automation. AI Integration Plan consulting for organizations. For non-technical employees and employers. CTA: start learning; webinar
-at webinar.ai-skills.work. Series: one work task AI can help with a day.
+at webinar.ai-skills.work. Challenge: **"Day N of handing work to AI"**, one work task per episode: the task, the exact
+prompt, what to check.
 
 **lj, LJ Web Management** (ljwebmanagement.com). Custom automation connecting the tools a business already uses (CRM, email, scheduling, field
 service): lead follow-up, reminders, billing, reviews, onboarding, HR, compliance, reporting. Small and mid-size businesses in 57 industries.
-CTA: book a free consultation; ROI calculator; AI Readiness Assessment. Series: one thing to stop doing by hand a day.
+CTA: book a free consultation; ROI calculator; AI Readiness Assessment. Challenge: **"Day N of finding things to automate"**, one
+everyday job per episode and what runs it instead.
 
 ## Accounts (Windsor.ai for Social Media)
 
@@ -93,13 +108,19 @@ post something never tried on that platform instead of their planned format. For
 still gets the planned Reel. Series posts are always new designs; they may revisit a topic, but never a hook.
 
 **4. Make.** Write one spec per file in `daily/<today>/`, named `<brand>-<slug>.json`, `-li.json` for the LinkedIn image,
-`-x.json` for a YouTube experiment, `<brand>-day-<N>.json` for the series.
+`-x.json` for a YouTube experiment, `<brand>-day-<N>.json` for the challenge,
+`<brand>-carousel-<slug>.json` for a carousel.
 - Every Reel spec also carries `"bank_id"`, the format id it will be logged under. It decides how long the video file is kept.
 - Reel, existing design: `{"brand", "design", "cta", ...}`; the text keys are at the top of `templates/designs/<design>.js`. V-formats use
   `"style"` with the keys hook, detail, fix, steps (3), result, cta. Vary `bg`, `fg` and `ac`.
 - Reel, new design: write a `.js` file next to the spec and name it in `"design"`. The contract is at the top of `templates/focus.html`;
   `templates/designs/pile.js` is a good example. Start from one physical thing people recognize and what happens to it. Draw it large, in
-  code. For the series, add `"day": N`.
+  code. For the challenge, add `"day": N` and `"series": "finding things *to automate*"` (or the brand's own); the 2.3 s "Day N of ..." title is
+  then added for you, so the design holds only the episode (about 7 s), and `cta` is the "what next?" question. Examples: `daily/2026-12-24/`.
+- Every Reel: `"say": [[second, "line"], ...]` and `"music"` (list in `templates/reel_sound.py`). Seconds count from the start of the finished video,
+  so add 2.3 to the design's own times for the challenge. Write numbers and odd names the way they are spoken. If `render` warns that
+  the voice could not be installed, post with music only and say so in the report.
+- Carousel: `{"brand", "bank_id", "pages": [{"html": "x.html", "slide": 1}, ...]}`; one html file holds all slides as `.slide` with ids 1, 2, ...
 - LinkedIn image: keys in `templates/render_image.py`. The title states the finding, not the topic. For something new, use `"html"`.
 
 `python3 automation/day.py render` (allow it 10 minutes), then open the contact sheets it names and look at every frame as a stranger scrolling past. Fix
@@ -116,13 +137,17 @@ interrupted run never posts twice.
   returned URN.
 - `instagram`: `create_video_post` {`video_url`, `cover_url` (the `-cover.jpg`), `caption`, `share_to_feed`: true, `is_ai_generated`: true}. The AI
   label can only be set at creation. Caption: 1 to 3 short lines and 3 to 5 hashtags; series captions open with "Day N of ...".
+- Instagram carousel: `create_carousel_post` {`image_urls` (the `-p1.png` ... files in order), `caption`, `is_ai_generated`: true}.
+- Challenge Reel on LinkedIn: `create_video_post` {`video_url`, `title`, `commentary`}. Commentary opens with "Day N of ...", then 40 to 120 useful words.
 - `youtube`: `upload_video` {`video_url`, `title` (90 characters at most, ending in " #Shorts"), `description` (2 lines and the site URL),
   `privacy_status`: "public", `made_for_kids`: false, `category_id`: "27", or "22" for lj}.
 
 Retry a failed post once at most, and only if the error shows nothing was published. Never retry a YouTube quota error; log `error: quota`.
 
 **7. Log.** Write the results as JSON (fields at the top of `automation/day.py`) and run `python3 automation/day.py log FILE`. `format` is
-the bank id. An experiment gets the id `X<YYMMDD>-li`, `-yt` or `-ig-<brand>` plus `"new"` with an `idea` that says what is new.
+the bank id. A challenge
+episode uses the same topic (`day-<N>-<slug>`) and format id on all three platforms; a carousel's topic is `carousel-<slug>`, its id
+`X<YYMMDD>-ig-<brand>-car` with `"kind": "carousel"` in `new`. An experiment gets the id `X<YYMMDD>-li`, `-yt` or `-ig-<brand>` plus `"new"` with an `idea` that says what is new.
 
 **8. Report.** A short table (brand, platform, topic, format, result, link or id), then what was new today, anything that failed or was
 skipped, and any warning from step 2. On Mondays add what the review changed.

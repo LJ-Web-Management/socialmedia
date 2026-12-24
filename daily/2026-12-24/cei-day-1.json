@@ -1,0 +1,37 @@
+{
+ "brand": "cei",
+ "bank_id": "X261224-ig-cei",
+ "day": 1,
+ "series": "exploring *different careers*",
+ "design": "turbine.js",
+ "job": "Today: *wind turbine* technician",
+ "pay": "Median pay: *$64,120* a year",
+ "src": "US Bureau of Labor Statistics, May 2025",
+ "train": "Usually *no bachelor's* degree needed",
+ "bg": "#BFE3F7",
+ "ac": "#A93A12",
+ "cta": "Which career should we *explore next?*",
+ "music": "marimba",
+ "say": [
+  [
+   0.1,
+   "Day one of exploring different careers."
+  ],
+  [
+   2.4,
+   "Today: wind turbine technician."
+  ],
+  [
+   4.45,
+   "About sixty-four thousand dollars a year."
+  ],
+  [
+   7,
+   "Usually, no bachelor's degree needed."
+  ],
+  [
+   9.4,
+   "Which career should we explore next?"
+  ]
+ ]
+}

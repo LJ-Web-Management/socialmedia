@@ -1,0 +1,38 @@
+{
+ "brand": "lj",
+ "bank_id": "X261224-ig-lj",
+ "day": 1,
+ "series": "finding things *to automate*",
+ "design": "phone.js",
+ "found": "Found one: *missed calls*",
+ "lost": "They may call *someone else.*",
+ "after": "Let a text *answer for you.*",
+ "call": "Missed call",
+ "reply": "Sorry we missed you! How can we help?",
+ "bg": "#FFD3C2",
+ "ac": "#0B6FA8",
+ "cta": "What should we *automate next?*",
+ "music": "funk",
+ "say": [
+  [
+   0.1,
+   "Day one of finding things to automate."
+  ],
+  [
+   2.4,
+   "Found one: missed calls."
+  ],
+  [
+   4.7,
+   "They may call someone else."
+  ],
+  [
+   6.9,
+   "Let a text answer for you."
+  ],
+  [
+   9.4,
+   "What should we automate next?"
+  ]
+ ]
+}

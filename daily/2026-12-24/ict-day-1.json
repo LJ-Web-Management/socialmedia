@@ -1,0 +1,36 @@
+{
+ "brand": "ict",
+ "bank_id": "X261224-ig-ict",
+ "day": 1,
+ "series": "finding *training gaps*",
+ "design": "extinguisher.js",
+ "found": "Found one: the *fire extinguisher*",
+ "ask": "Who has *actually* used one?",
+ "after": "Practice *before* you need it.",
+ "bg": "#F2A900",
+ "ac": "#A81C10",
+ "cta": "Which gap should we *find next?*",
+ "music": "industrial",
+ "say": [
+  [
+   0.1,
+   "Day one of finding training gaps."
+  ],
+  [
+   2.4,
+   "Found one: the fire extinguisher."
+  ],
+  [
+   4.7,
+   "Who has actually used one?"
+  ],
+  [
+   7,
+   "Practice before you need it."
+  ],
+  [
+   9.6,
+   "Which gap should we find next?"
+  ]
+ ]
+}

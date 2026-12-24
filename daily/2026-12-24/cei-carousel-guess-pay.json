@@ -1,0 +1,38 @@
+{
+ "brand": "cei",
+ "bank_id": "X261224-ig-cei-car",
+ "pages": [
+  {
+   "html": "cei-guess-pay.html",
+   "slide": 1
+  },
+  {
+   "html": "cei-guess-pay.html",
+   "slide": 2
+  },
+  {
+   "html": "cei-guess-pay.html",
+   "slide": 3
+  },
+  {
+   "html": "cei-guess-pay.html",
+   "slide": 4
+  },
+  {
+   "html": "cei-guess-pay.html",
+   "slide": 5
+  },
+  {
+   "html": "cei-guess-pay.html",
+   "slide": 6
+  },
+  {
+   "html": "cei-guess-pay.html",
+   "slide": 7
+  },
+  {
+   "html": "cei-guess-pay.html",
+   "slide": 8
+  }
+ ]
+}

@@ -149,11 +149,11 @@ def pick(today):
     sc, _ = scores(bank, today)
     log = load_log()
     yday = {(r["brand"], r["platform"]): r.get("format") for r in log
-            if r["date"] == str(today - timedelta(days=1)) and not r["topic"].startswith("day-")}
+            if r["date"] == str(today - timedelta(days=1)) and not r["topic"].startswith(("day-", "carousel-"))}
     rng = random.Random(str(today))
     plan = {b: {} for b in BRANDS}
     for group, plat in (("reel", "instagram"), ("linkedin", "linkedin")):
-        pool = [e for e in bank[group] if e["status"] in LIVE and in_window(e, today)]
+        pool = [e for e in bank[group] if e["status"] in LIVE and in_window(e, today) and not (group == "reel" and e.get("kind") == "carousel")]
         taken, styles_today = set(), defaultdict(int)
         for b in BRANDS:
             def weight(e):
@@ -178,7 +178,7 @@ def pick(today):
 
 def experiment_slots(day):
     """LinkedIn and YouTube: one brand each tries something new today, rotating daily.
-    Instagram needs no slot: its evening series post is something new on all four accounts."""
+    Instagram needs no slot: its series Reels and carousels are always something new."""
     i = day.toordinal() % len(BRANDS)
     return {"linkedin": BRANDS[i], "youtube": BRANDS[(i + 2) % len(BRANDS)]}
 

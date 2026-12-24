@@ -4,7 +4,9 @@
 Preferred: a "design" spec. {"brand", "design", "cta", ...the text keys that design names}
   design   a name in templates/designs/ (flash, pile, search, switch, swap: see the top of each file)
            or a .js file next to the spec for a one-off design. Contract: top of templates/focus.html
-  day      optional number: small "Day N" label for the daily series
+  day      number, with "series": opens on a full-screen "Day N of <series>" title (see focus.html)
+  say      voiceover: [[start_second, "text"], ...] in seconds of the finished video, and
+  music    industrial | marimba | lofi | funk | strings | synthwave (both: templates/reel_sound.py; work with every style)
   bg fg ac optional colour overrides (page, text, accent)
 Everything below describes the older template styles.
 
@@ -165,7 +167,11 @@ def main():
             mood = spec.get("mood") or meta.get("mood") or {"kinetic": "drive", "calm": "calm"}.get(style, "soft")
             dur = meta["dur"] / speed
             cues = {k: [x / speed for x in v] for k, v in meta["cues"].items()}
-            reel_music.make_track(audio, brand, seed, dur, cues, mood=mood)
+            if spec.get("say") or spec.get("music"):
+                import reel_sound
+                problems += reel_sound.make(audio, brand, dur, cues, spec.get("say"), spec.get("music"), spec.get("voice"), seed)
+            else:
+                reel_music.make_track(audio, brand, seed, dur, cues, mood=mood)
 
             frames = int(round(dur * meta["fps"]))
             ff = subprocess.Popen(
@@ -175,7 +181,7 @@ def main():
                  "-map", "0:v", "-map", "1:a",
                  "-c:v", "libx264", "-preset", "veryfast", "-crf", "23", "-pix_fmt", "yuv420p",
                  "-r", str(meta["fps"]), "-g", str(meta["fps"] * 2),
-                 "-af", "loudnorm=I=-14:TP=-1.5:LRA=11", "-ar", "44100",
+                 "-af", "loudnorm=I=-14:TP=-2:LRA=11", "-ar", "44100",
                  "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", str(out)],
                 stdin=subprocess.PIPE)
             try:

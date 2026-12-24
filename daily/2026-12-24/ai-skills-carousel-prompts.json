@@ -1,0 +1,30 @@
+{
+ "brand": "ai-skills",
+ "bank_id": "X261224-ig-ai-skills-car",
+ "pages": [
+  {
+   "html": "ai-prompts.html",
+   "slide": 1
+  },
+  {
+   "html": "ai-prompts.html",
+   "slide": 2
+  },
+  {
+   "html": "ai-prompts.html",
+   "slide": 3
+  },
+  {
+   "html": "ai-prompts.html",
+   "slide": 4
+  },
+  {
+   "html": "ai-prompts.html",
+   "slide": 5
+  },
+  {
+   "html": "ai-prompts.html",
+   "slide": 6
+  }
+ ]
+}

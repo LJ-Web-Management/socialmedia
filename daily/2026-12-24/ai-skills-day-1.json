@@ -1,0 +1,53 @@
+{
+ "brand": "ai-skills",
+ "bank_id": "X261224-ig-ai-skills",
+ "day": 1,
+ "series": "handing work *to AI*",
+ "design": "notes.js",
+ "found": "Today: *messy* meeting notes",
+ "ask": "Ask AI: “*Who* does what, by *when?*”",
+ "after": "Then check *names and dates.*",
+ "rows": [
+  [
+   "Ana",
+   "Invoice",
+   "Friday"
+  ],
+  [
+   "Ben",
+   "Slides",
+   "Monday"
+  ],
+  [
+   "Kim",
+   "Budget",
+   "Tuesday"
+  ]
+ ],
+ "bg": "#CFC2F7",
+ "ac": "#5B2FB8",
+ "cta": "What should AI *try next?*",
+ "music": "lofi",
+ "say": [
+  [
+   0.1,
+   "Day one of handing work to A.I."
+  ],
+  [
+   2.4,
+   "Today: messy meeting notes."
+  ],
+  [
+   4.6,
+   "Ask it: who does what, by when?"
+  ],
+  [
+   7.3,
+   "Then check the names and dates."
+  ],
+  [
+   9.8,
+   "What should A.I. try next?"
+  ]
+ ]
+}
