@@ -623,6 +623,16 @@
       "idea": "First decision tree: three yes/no questions in boxes with arrows, each answer leading to a next step the reader can take.",
       "kind": "image",
       "style": "decision-tree"
+    },
+    {
+      "id": "X261224-li",
+      "status": "experiment",
+      "platform": "linkedin",
+      "added": "2026-12-24",
+      "window": null,
+      "idea": "First redacted message: a real-looking email with five numbered details blacked out, each bar naming what to remove before pasting into AI.",
+      "kind": "image",
+      "style": "redacted"
     }
   ],
   "backlog": [
