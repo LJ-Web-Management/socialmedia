@@ -7,11 +7,11 @@ Score = views against the brand's own normal on that platform (1.00 = average), 
 | id | status | design | uses | n | score | instagram | youtube |
 |---|---|---|---|---|---|---|---|
 | X261221-yt | experiment | countdown | 1 | 1 | 1.57 | - | 1.57 |
-| V02 | winner | notes | 13 | 11 | 1.43 | 1.12 | 1.58 |
+| V02 | winner | notes | 14 | 11 | 1.43 | 1.12 | 1.58 |
 | R07 | retired | kinetic / before-after / light | 4 | 4 | 1.27 | 0.91 | 1.54 |
 | R03 | retired | kinetic / myth-fact / dark | 6 | 6 | 1.24 | 1.1 | 1.27 |
 | V03 | active | calm | 17 | 16 | 1.22 | 1.14 | 1.24 |
-| V04 | testing | typewriter | 5 | 4 | 1.21 | 1.25 | 1.0 |
+| V04 | testing | typewriter | 6 | 4 | 1.21 | 1.25 | 1.0 |
 | V01 | active | chat | 6 | 6 | 1.09 | 0.99 | 1.16 |
 | R06 | retired | kinetic / question / bold | 7 | 7 | 1.08 | 0.87 | 1.34 |
 | R02 | retired | kinetic / problem-fix / dark | 7 | 7 | 1.07 | 1.1 | 1.02 |
@@ -31,8 +31,8 @@ Score = views against the brand's own normal on that platform (1.00 = average), 
 | X261222-yt | experiment | split | 1 | 0 | - | - | - |
 | F01 | testing | flash | 2 | 0 | - | - | - |
 | F02 | testing | pile | 1 | 0 | - | - | - |
-| F03 | testing | search | 0 | 0 | - | - | - |
-| F04 | testing | switch | 0 | 0 | - | - | - |
+| F03 | testing | search | 1 | 0 | - | - | - |
+| F04 | testing | switch | 1 | 0 | - | - | - |
 | F05 | testing | swap | 2 | 0 | - | - | - |
 | X261223-yt | experiment | receipt | 1 | 0 | - | - | - |
 | X261223-ig-ict | experiment | clipboard | 1 | 0 | - | - | - |
