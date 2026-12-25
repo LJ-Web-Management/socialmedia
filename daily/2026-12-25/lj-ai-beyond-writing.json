@@ -1,0 +1,26 @@
+{
+ "brand": "lj",
+ "bank_id": "F05",
+ "design": "swap",
+ "lead": "Let AI do your",
+ "wrong": "captions",
+ "right": "busywork",
+ "bg": "#D5F1E3",
+ "ac": "#0A6B4A",
+ "cta": "Book a *free consultation*",
+ "music": "synthwave",
+ "say": [
+  [
+   0.1,
+   "Only using A.I. for captions?"
+  ],
+  [
+   2.8,
+   "Hand it the reminders and follow-ups."
+  ],
+  [
+   5.95,
+   "Book a free consultation."
+  ]
+ ]
+}

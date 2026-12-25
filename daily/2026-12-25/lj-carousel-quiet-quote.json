@@ -1,0 +1,38 @@
+{
+ "brand": "lj",
+ "bank_id": "X261225-ig-lj-car",
+ "pages": [
+  {
+   "html": "lj-quote.html",
+   "slide": 1
+  },
+  {
+   "html": "lj-quote.html",
+   "slide": 2
+  },
+  {
+   "html": "lj-quote.html",
+   "slide": 3
+  },
+  {
+   "html": "lj-quote.html",
+   "slide": 4
+  },
+  {
+   "html": "lj-quote.html",
+   "slide": 5
+  },
+  {
+   "html": "lj-quote.html",
+   "slide": 6
+  },
+  {
+   "html": "lj-quote.html",
+   "slide": 7
+  },
+  {
+   "html": "lj-quote.html",
+   "slide": 8
+  }
+ ]
+}

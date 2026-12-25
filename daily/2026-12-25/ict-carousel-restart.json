@@ -1,0 +1,34 @@
+{
+ "brand": "ict",
+ "bank_id": "X261225-ig-ict-car",
+ "pages": [
+  {
+   "html": "ict-restart.html",
+   "slide": 1
+  },
+  {
+   "html": "ict-restart.html",
+   "slide": 2
+  },
+  {
+   "html": "ict-restart.html",
+   "slide": 3
+  },
+  {
+   "html": "ict-restart.html",
+   "slide": 4
+  },
+  {
+   "html": "ict-restart.html",
+   "slide": 5
+  },
+  {
+   "html": "ict-restart.html",
+   "slide": 6
+  },
+  {
+   "html": "ict-restart.html",
+   "slide": 7
+  }
+ ]
+}

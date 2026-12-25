@@ -1,0 +1,26 @@
+{
+ "brand": "cei",
+ "bank_id": "F04",
+ "design": "switch",
+ "before": "I don't fit *the job ad*",
+ "after": "Check the *musts* first",
+ "bg": "#3B1E54",
+ "fg": "#FFFFFF",
+ "ac": "#FFC23C",
+ "cta": "Free Career Match Quiz",
+ "music": "lofi",
+ "say": [
+  [
+   0.1,
+   "Skipping a job because you don't meet every line?"
+  ],
+  [
+   2.9,
+   "Check the must-haves first."
+  ],
+  [
+   6.1,
+   "Take the free Career Match Quiz."
+  ]
+ ]
+}

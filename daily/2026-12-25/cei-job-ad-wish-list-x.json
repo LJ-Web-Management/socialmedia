@@ -1,0 +1,56 @@
+{
+ "brand": "cei",
+ "bank_id": "X261225-yt",
+ "design": "job-ad.js",
+ "hook": "Would you *skip* this job?",
+ "mid": "Drop every “nice to have”",
+ "after": "Now, *would you apply?*",
+ "lines": [
+  [
+   "License",
+   "required"
+  ],
+  [
+   "Degree",
+   "preferred"
+  ],
+  [
+   "Spanish",
+   "a plus"
+  ],
+  [
+   "Weekends",
+   "required"
+  ],
+  [
+   "Excel",
+   "a plus"
+  ],
+  [
+   "Experience",
+   "preferred"
+  ]
+ ],
+ "bg": "#F9C1AE",
+ "ac": "#8A1C3B",
+ "cta": "Free *Career Match Quiz*",
+ "music": "funk",
+ "say": [
+  [
+   0.1,
+   "Would you skip this job?"
+  ],
+  [
+   2.5,
+   "Drop every nice to have."
+  ],
+  [
+   5.2,
+   "Now, would you apply?"
+  ],
+  [
+   7.7,
+   "Take the free Career Match Quiz."
+  ]
+ ]
+}
