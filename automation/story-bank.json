@@ -1,5 +1,5 @@
 {
-  "about": "What a story video can vary. story.py picks one value per lever each day, favouring what gets views. Every Monday the weakest proven value is retired and a new idea takes its place.",
+  "about": "What a story video can vary. story.py picks one value per lever for each of the day's two videos, favouring what gets views. Every Monday the weakest proven value is retired and a new idea takes its place.",
   "levers": {
     "opening": {
       "picture-this": {"status": "live", "how": "Starts \"Picture ...\" and puts one person in the moment the problem hits."},

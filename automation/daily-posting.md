@@ -7,7 +7,7 @@ Two runs a day use this file. `python3 automation/day.py start` says which posts
 
 | Run | Posts |
 |---|---|
-| Main (late morning) | per brand: 1 LinkedIn post, 1 Instagram Reel, and the same Reel as a YouTube Short. For two brands, taking turns: 1 Instagram carousel. **One brand a day, in turn, posts a story video instead** (see Story video) |
+| Main (late morning) | per brand: 1 LinkedIn post, 1 Instagram Reel, and the same Reel as a YouTube Short. For two brands, taking turns: 1 Instagram carousel. **Two brands a day, in turn, each post a Higgsfield story video instead** (see Story videos) |
 | Evening | per brand: the next episode of its "Day N of ..." challenge, the same Reel on Instagram, LinkedIn and YouTube |
 
 ## What good looks like
@@ -40,11 +40,14 @@ from the advice; often leave it out. No "book a call", phone numbers or discount
 
 **Plain words.** Write as a knowledgeable person talks. Be specific, use short sentences, and skip hype and filler.
 
-## Story video (one brand a day)
+## Story videos (Higgsfield, two brands a day)
 
-A realistic AI presenter tells a short story: a problem, then how the training (for lj, the automation) fixes it. `start` names the brand and today's
-recipe under "Story video today". It replaces that brand's planned Reel AND LinkedIn post; the same video goes to Instagram, YouTube and LinkedIn.
-If the Higgsfield tools are missing, the balance is under 45 credits, or both attempts fail, post that brand's planned Reel and LinkedIn post instead and say so.
+Hasan asked on 2026-12-25 for two Higgsfield videos every day: one each for two brands, so every brand gets one every other day.
+
+A realistic AI presenter tells a short story: a problem, then how the training (for lj, the automation) fixes it. `start` names both brands and their
+recipes under "Story videos today". Each replaces that brand's planned Reel AND LinkedIn post; the same video goes to Instagram, YouTube and LinkedIn.
+The two must differ in topic, presenter, clothes and place. Do the steps below for each brand, and finish the first even if the second fails.
+If the Higgsfield tools are missing, the balance is under 30 credits when a brand's video is due, or both its attempts fail, post that brand's planned Reel and LinkedIn post instead and say so.
 
 1. **Script.** 34 to 42 words for 15 s. The first half is one person in one moment where the problem hurts; the second half is the training or automation and what
    it changes. Follow the recipe's `how` lines. One idea, spoken language, no figures, no brand name, no promise of a result. The topic follows the usual rules.
@@ -53,12 +56,13 @@ If the Higgsfield tools are missing, the balance is under 45 credits, or both at
 3. **Generate.** `estimate_video_cost`, then `generate_video` with model `muse_video_2_0`, `9:16`, duration 15 (15 credits on 2026-12-24). Stop if the quote is over 20. Prompt, in this order:
    vertical photorealistic one continuous handheld shot; the presenter and plain clothes without logos; the setting; feelings (worried for the problem, relieved for
    the fix); chest-up, centred, space above the head; starts speaking at once and finishes a second before the end; `She says exactly: "..."`; accurate lip sync, quiet
-   room sound, no music, no text, no captions, no logos. Change the look, clothes and place every time. Poll with `jobs_wait`. Two attempts a day at most.
+   room sound, no music, no text, no captions, no logos. Change the look, clothes and place every time. Poll with `jobs_wait`. Two attempts per brand at most, so four a day. Two videos cost about 30 credits a day
+   and the plan gives 1,000 a month, so retry only for a fault a viewer would notice. Put the balance left in the report.
 4. **Finish** in the Higgsfield sandbox (`sandbox_exec`), not here: this shell cannot reach Higgsfield's files. There: `git clone --depth 1` this public repo, `curl` the clip, write
    the spec (`brand, script, hook, cta`), run `templates/story_finish.py`. It checks that the words spoken match the script and adds captions, the logo watermark and the ending with the
    company's logo. Call `media_upload` for the mp4 and the cover, `curl -X PUT` both from the sandbox, then `media_confirm`: those URLs are what you post.
 5. **Look** at `-check.jpg` and the cover through `image_paths`. Hands, eyes, teeth, stray text or a face that changes: make it again (that is the second attempt). Never post a FIX.
-6. **Post** as in step 6 below, `format` `T01`. On Instagram set `is_ai_generated`: true. Hasan wants no AI label in the video or the captions. Then `python3 automation/story.py add FILE` so it can learn.
+6. **Post** as in step 6 below, `format` `T01`. On Instagram set `is_ai_generated`: true. Hasan wants no AI label in the video or the captions. Then `python3 automation/story.py add FILE` so it can learn (once per brand).
 
 `story.py` picks the recipe from what earned views before. Do not override it because of a hunch.
 

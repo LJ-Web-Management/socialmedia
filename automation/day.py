@@ -108,9 +108,10 @@ def start(day):
         plan = o.pick(day)
         print("\n## Plan\n" + "\n".join(f"{b}: reel {json.dumps(plan[b]['reel'])}\n   linkedin {json.dumps(plan[b]['linkedin'])}" for b in o.BRANDS)
               + f"\nexperiments: {json.dumps(plan['experiments'])}")
-        st = story.turn(day)
-        if st["on"]:
-            print(f"\n## Story video today: {st['brand']} (replaces its planned reel AND linkedin post above; every other brand keeps its plan)\n" + json.dumps(st, indent=1, ensure_ascii=False))
+        st = [s for s in story.turns(day) if s["on"]]
+        if st:
+            print(f"\n## Story videos today: {' and '.join(s['brand'] for s in st)} (each replaces that brand's planned reel AND linkedin post above; the other brands keep their plan)\n"
+                  + json.dumps(st, indent=1, ensure_ascii=False) + "\nstory hooks already used: " + json.dumps([s["hook"] for s in story.stories()][-40:], ensure_ascii=False))
     n = {b: len({r["topic"] for r in log if r["brand"] == b and series(r) == "day" and r["status"] == "posted" and SERIES_START <= r["date"] < str(day)}) + 1 for b in o.BRANDS}
     print("\n## Series day number\n" + ", ".join(f"{b}: Day {k}" for b, k in n.items()))
     print("\n## Topics used in the last 60 days (do not repeat)")

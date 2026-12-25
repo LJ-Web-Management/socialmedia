@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""The daily story video: a realistic person tells a problem, then how the training (or automation) fixes it. It learns from views.
+"""The two daily story videos (Higgsfield), for two different brands: a realistic person tells a problem, then how the training (or automation) fixes it. It learns from views.
 
-  story.py turn [DAY]      whose turn it is, and today's recipe (one value per lever). Same answer all day.
+  story.py turn [DAY]      the two brands whose turn it is, each with its recipe (one value per lever). Same answer all day.
   story.py add FILE.json   after posting: {"brand","topic","recipe":{...},"hook","script","credits","job_id","fixes"} -> stories.csv
   story.py report          what each lever value has earned so far
   story.py evolve DAY      Mondays: retires at most one proven-weak value per lever, and says which levers need a new idea
@@ -10,7 +10,7 @@ How it learns: a story's result is its views against that brand's own normal on 
 optimize.py, 0 = normal), averaged over the platforms. Each lever value is
 compared with the average story and holds the average of its stories, pulled toward
 normal while there are few. The pick is a random draw from what each value could plausibly be worth (Thompson sampling), so
-new ideas get tried, good ones come back more often and weak ones fade. One story a day is slow evidence: it takes weeks
+new ideas get tried, good ones come back more often and weak ones fade. Two stories a day are slow evidence: it takes weeks
 before a difference means anything, and `report` says so.
 """
 import csv, json, math, random, statistics, sys
@@ -28,7 +28,7 @@ FID, LEVERS = "T01", ("opening", "presenter", "setting", "ending")
 FIELDS = ["date", "brand", "topic", *LEVERS, "hook", "script", "credits", "job_id", "fixes"]
 SPREAD, PULL = .6, 2   # how much single stories bounce around (log scale), and how many "normal" stories a new value starts with
 bank = lambda: json.loads(BANK.read_text())
-turn_of = lambda day: o.BRANDS[(day.toordinal() + 3) % len(o.BRANDS)]   # never the brand with that day's LinkedIn or YouTube experiment
+turns_of = lambda day: [o.BRANDS[(day.toordinal() + k) % len(o.BRANDS)] for k in (3, 1)]   # the two brands without that day's LinkedIn or YouTube experiment
 
 
 def stories():
@@ -53,17 +53,21 @@ def belief(xs):
     return sum(xs) / (n + PULL), SPREAD / math.sqrt(n + PULL)
 
 
-def turn(day):
-    done = next((s for s in stories() if s["date"] == str(day)), None)
-    b, per, rng = bank(), results(day), random.Random(f"story{day}")
-    rec = {}
-    for lv in LEVERS:
-        live = [v for v, e in b["levers"][lv].items() if e["status"] == "live"]
-        v = done[lv] if done else max(live, key=lambda x: rng.gauss(*belief(per[(lv, x)])))
-        rec[lv] = v
+def turns(day):
+    """Today's two stories. The second never shares a lever value with the first, so the two videos do not look alike."""
+    b, per, made = bank(), results(day), stories()
     e = next(x for x in json.loads(o.BANK.read_text())["reel"] if x["id"] == FID)
-    return {"brand": turn_of(day), "on": e["status"] != "retired", "recipe": rec, "how": {lv: b["levers"][lv][v]["how"] for lv, v in rec.items()},
-            "already_made": bool(done), "hooks_used": [s["hook"] for s in stories()][-40:]}
+    out = []
+    for i, brand in enumerate(turns_of(day)):
+        done = next((s for s in made if s["date"] == str(day) and s["brand"] == brand), None)
+        rng, rec = random.Random(f"story{day}" + (brand if i else "")), {}
+        for lv in LEVERS:
+            live = [v for v, x in b["levers"][lv].items() if x["status"] == "live"]
+            free = [v for v in live if all(v != t["recipe"][lv] for t in out)] or live
+            rec[lv] = done[lv] if done else max(free, key=lambda x: rng.gauss(*belief(per[(lv, x)])))
+        out.append({"brand": brand, "on": e["status"] != "retired", "recipe": rec, "how": {lv: b["levers"][lv][v]["how"] for lv, v in rec.items()},
+                    "already_made": bool(done)})
+    return out
 
 
 def report(day):
@@ -92,8 +96,8 @@ def evolve(day):
 
 def add(path):
     s, day = json.loads(Path(path).read_text()), datetime.now(ZoneInfo("America/Chicago")).date()
-    if any(x["date"] == str(day) for x in stories()):
-        return print("today's story is already recorded")
+    if any(x["date"] == str(day) and x["brand"] == s["brand"] for x in stories()):
+        return print(f"today's {s['brand']} story is already recorded")
     for lv in LEVERS:
         assert s["recipe"][lv] in bank()["levers"][lv], (lv, s["recipe"][lv])
     new = not STORIES.exists()
@@ -107,7 +111,7 @@ def add(path):
 if __name__ == "__main__":
     a = sys.argv[1:] or [""]
     day = o.d(a[1]) if len(a) > 1 and a[0] != "add" else datetime.now(ZoneInfo("America/Chicago")).date()
-    if a[0] == "turn": print(json.dumps(turn(day), indent=1, ensure_ascii=False))
+    if a[0] == "turn": print(json.dumps(turns(day), indent=1, ensure_ascii=False))
     elif a[0] == "report": report(day)
     elif a[0] == "evolve": evolve(day)
     elif a[0] == "add" and len(a) == 2: add(a[1])
