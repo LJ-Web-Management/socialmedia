@@ -20,6 +20,7 @@ from zoneinfo import ZoneInfo
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import optimize as o
+import story
 
 ROOT = Path(__file__).resolve().parent.parent
 RAW = "https://raw.githubusercontent.com/LJ-Web-Management/socialmedia/"
@@ -107,6 +108,9 @@ def start(day):
         plan = o.pick(day)
         print("\n## Plan\n" + "\n".join(f"{b}: reel {json.dumps(plan[b]['reel'])}\n   linkedin {json.dumps(plan[b]['linkedin'])}" for b in o.BRANDS)
               + f"\nexperiments: {json.dumps(plan['experiments'])}")
+        st = story.turn(day)
+        if st["on"]:
+            print(f"\n## Story video today: {st['brand']} (replaces its planned reel AND linkedin post above; every other brand keeps its plan)\n" + json.dumps(st, indent=1, ensure_ascii=False))
     n = {b: len({r["topic"] for r in log if r["brand"] == b and series(r) == "day" and r["status"] == "posted" and SERIES_START <= r["date"] < str(day)}) + 1 for b in o.BRANDS}
     print("\n## Series day number\n" + ", ".join(f"{b}: Day {k}" for b, k in n.items()))
     print("\n## Topics used in the last 60 days (do not repeat)")

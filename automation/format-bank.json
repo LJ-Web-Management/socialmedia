@@ -434,6 +434,14 @@
       "window": null,
       "idea": "First warning sign: it asks if the viewer can follow it, but it is in Finnish; its letters flip into plain English. The viewer feels the problem.",
       "design": "sign.js"
+    },
+    {
+      "id": "T01",
+      "kind": "story",
+      "status": "active",
+      "added": "2026-12-25",
+      "window": null,
+      "idea": "Daily story video: a realistic AI presenter tells a problem, then how the training or automation fixes it. Captions, logo watermark, logo ending. One brand a day in turn; story.py learns what works."
     }
   ],
   "linkedin": [
@@ -642,6 +650,15 @@
       "idea": "First redacted message: a real-looking email with five numbered details blacked out, each bar naming what to remove before pasting into AI.",
       "kind": "image",
       "style": "redacted"
+    },
+    {
+      "id": "L10",
+      "kind": "text",
+      "style": "story-lesson",
+      "status": "testing",
+      "added": "2026-12-25",
+      "window": null,
+      "idea": "Plain text post, no image and no link (create_post): one 'picture this' moment, the problem in it, then the steps that fix it. 80 to 150 words, short lines."
     }
   ],
   "backlog": [

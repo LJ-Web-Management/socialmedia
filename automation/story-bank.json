@@ -1,0 +1,26 @@
+{
+  "about": "What a story video can vary. story.py picks one value per lever each day, favouring what gets views. Every Monday the weakest proven value is retired and a new idea takes its place.",
+  "levers": {
+    "opening": {
+      "picture-this": {"status": "live", "how": "Starts \"Picture ...\" and puts one person in the moment the problem hits."},
+      "mid-action": {"status": "live", "how": "First words are the problem already happening, no introduction. (\"The alarm goes off.\")"},
+      "question": {"status": "live", "how": "Opens with one short question the viewer has to answer in their head."},
+      "wrong-belief": {"status": "live", "how": "Opens with something people wrongly take as proof that all is fine, then shows it failing."}
+    },
+    "presenter": {
+      "seasoned": {"status": "live", "how": "Adult in their mid-forties to fifties, calm, has clearly done the job."},
+      "young-pro": {"status": "live", "how": "Adult about thirty, quick and friendly."},
+      "elder": {"status": "live", "how": "Adult in their sixties, warm, unhurried, a little dry."}
+    },
+    "setting": {
+      "at-work": {"status": "live", "how": "Standing where the story happens (shop floor, office, clinic, van), background softly blurred."},
+      "walking": {"status": "live", "how": "Walking slowly toward the camera through the workplace, handheld."},
+      "sitting-close": {"status": "live", "how": "Sitting at a plain table, closer to the camera, like a video call with a friend."}
+    },
+    "ending": {
+      "next-time": {"status": "live", "how": "Ends on the same moment going right, because of the training or the automation."},
+      "one-step": {"status": "live", "how": "Ends with the one thing the viewer can do this week."},
+      "ask": {"status": "live", "how": "Ends by asking the viewer if this would go right at their place."}
+    }
+  }
+}

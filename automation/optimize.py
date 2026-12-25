@@ -59,7 +59,8 @@ def in_window(entry, day):
     return a <= md <= b if a <= b else (md >= a or md <= b)
 
 
-def scores(bank, today):
+def post_ratios(bank, today):
+    """[(log row, platform, log(views against that brand's normal))] for every post old enough to judge."""
     rules = bank["rules"]
     log = [r for r in load_log() if r["status"] == "posted" and r.get("format")]
     meta = {(r["platform"], norm_id(r["platform"], r["post_id_or_url"])): r for r in log}
@@ -75,13 +76,20 @@ def scores(bank, today):
     by_bp = defaultdict(list)
     for r, plat, v in posts:
         by_bp[(r["brand"], plat)].append((d(r["date"]), v))
-    out = defaultdict(lambda: {"logs": [], "ch": defaultdict(list)})
+    out = []
     for r, plat, v in posts:
         pd_ = d(r["date"])
         ref = [x for dd, x in by_bp[(r["brand"], plat)] if pd_ - timedelta(days=rules["baseline_window_days"]) <= dd <= pd_]
         if len(ref) < 3:
             ref = [x for _, x in by_bp[(r["brand"], plat)]]
         lr = math.log((v + SMOOTH) / (statistics.median(ref) + SMOOTH))
+        out.append((r, plat, lr))
+    return out
+
+
+def scores(bank, today):
+    out = defaultdict(lambda: {"logs": [], "ch": defaultdict(list)})
+    for r, plat, lr in post_ratios(bank, today):
         out[r["format"]]["logs"].append(lr)
         out[r["format"]]["ch"][plat].append(lr)
     res = {}
@@ -153,7 +161,7 @@ def pick(today):
     rng = random.Random(str(today))
     plan = {b: {} for b in BRANDS}
     for group, plat in (("reel", "instagram"), ("linkedin", "linkedin")):
-        pool = [e for e in bank[group] if e["status"] in LIVE and in_window(e, today) and not (group == "reel" and e.get("kind") == "carousel")]
+        pool = [e for e in bank[group] if e["status"] in LIVE and in_window(e, today) and e.get("kind") not in ("carousel", "story")]
         taken, styles_today = set(), defaultdict(int)
         for b in BRANDS:
             def weight(e):
