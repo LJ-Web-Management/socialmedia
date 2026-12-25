@@ -33,7 +33,7 @@ Score = views against the brand's own normal on that platform (1.00 = average), 
 | F02 | testing | pile | 1 | 0 | - | - | - |
 | F03 | testing | search | 2 | 0 | - | - | - |
 | F04 | testing | switch | 2 | 0 | - | - | - |
-| F05 | testing | swap | 3 | 0 | - | - | - |
+| F05 | testing | swap | 4 | 0 | - | - | - |
 | X261223-yt | experiment | receipt | 1 | 0 | - | - | - |
 | X261223-ig-ict | experiment | clipboard | 1 | 0 | - | - | - |
 | X261223-ig-cei | experiment | door | 1 | 0 | - | - | - |
@@ -46,9 +46,10 @@ Score = views against the brand's own normal on that platform (1.00 = average), 
 | X261224-ig-cei-car | experiment | carousel | 1 | 0 | - | - | - |
 | X261224-ig-ai-skills-car | experiment | carousel | 1 | 0 | - | - | - |
 | X261224-yt | experiment | sign.js | 1 | 0 | - | - | - |
-| T01 | active | story | 7 | 0 | - | - | - |
+| T01 | active | story | 9 | 0 | - | - | - |
 | X261225-ig-ict-car | experiment | carousel | 1 | 0 | - | - | - |
 | X261225-ig-lj-car | experiment | carousel | 1 | 0 | - | - | - |
+| X261225-yt | experiment | job-ad.js | 1 | 0 | - | - | - |
 
 ## Linkedin formats
 

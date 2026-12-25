@@ -460,6 +460,15 @@
       "window": null,
       "kind": "carousel",
       "idea": "Story-in-steps carousel told twice: Day 2, 5, 9 without follow-up (grey), then Day 2 and 5 with it (blue), ending on a rule to copy."
+    },
+    {
+      "id": "X261225-yt",
+      "status": "experiment",
+      "platform": "youtube",
+      "added": "2026-12-25",
+      "window": null,
+      "design": "job-ad.js",
+      "idea": "First job ad: six lines on a page, every 'preferred' and 'a plus' drops off, two real musts are left, and the viewer is asked again."
     }
   ],
   "linkedin": [
