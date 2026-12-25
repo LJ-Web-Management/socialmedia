@@ -110,7 +110,7 @@ everyday job per episode and what runs it instead.
 
 ## Steps
 
-**1. Start.** `git fetch origin main && git reset --hard origin/main` (not `git pull`: history was rewritten on 2026-12-23, and an old
+**1. Start.** `git fetch origin main && git checkout main && git reset --hard origin/main` (not `git pull`: history was rewritten on 2026-12-23, and an old
 copy must not be merged back). Then `python3 automation/day.py start` prints what to post, the plan, used topics, tried designs, unused facts, the calendar
 and the best posts so far. Read `automation/lessons.md`. If it says there is nothing to post, stop.
 
