@@ -11,6 +11,9 @@ Do this in the main run, after the metrics are in and before planning.
 3. **Learn from topics.** Read the most-viewed list in `day.py start` and the hooks in `post-log.csv`. Write the two or three
    patterns you can actually support to `automation/lessons.md`, replacing old ones, with the evidence beside each.
    Most posts get under 20 views, so say when a pattern rests on a handful of posts.
+   Then the story videos: `python3 automation/story.py report` and `python3 automation/story.py evolve <today>`. Where it says a lever has room, add one new value to
+   `story-bank.json` that differs in kind, built on what the best stories share. Read the scripts in `stories.csv` too: the subject may matter more than the levers. If `T01` was
+   retired by the review, story videos do worse than coded ones: they stop by themselves, so tell Hasan, with the numbers.
 4. **Restock facts.** `automation/facts.json` needs at least 2 unused facts per brand. Find real data with web search and open the
    page before using it. Prefer government statistics, central banks, large polls and standards bodies over vendor blogs.
    Copy digits exactly and fill in every field the existing entries have, including `checked` (today) and `used` (empty).

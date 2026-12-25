@@ -7,7 +7,7 @@ Two runs a day use this file. `python3 automation/day.py start` says which posts
 
 | Run | Posts |
 |---|---|
-| Main (late morning) | per brand: 1 LinkedIn post, 1 Instagram Reel, and the same Reel as a YouTube Short. For two brands, taking turns: 1 Instagram carousel |
+| Main (late morning) | per brand: 1 LinkedIn post, 1 Instagram Reel, and the same Reel as a YouTube Short. For two brands, taking turns: 1 Instagram carousel. **One brand a day, in turn, posts a story video instead** (see Story video) |
 | Evening | per brand: the next episode of its "Day N of ..." challenge, the same Reel on Instagram, LinkedIn and YouTube |
 
 ## What good looks like
@@ -32,11 +32,35 @@ checklist to save, before and after. One thing per slide, 5 to 9 slides, a first
 **Videos must not look like siblings.** Give each brand a different visual idea that day: a different object, layout, background colour,
 pace and type treatment. Same layout with new words is not new.
 
+**On days that are not its story day,** a brand posts coded or Blender Reels, carousels, images and text posts, as planned by `start`.
+
 **LinkedIn teaches.** A reader who never clicks should still leave with something they can use: a number and what it means for them, a
 checklist, a comparison, steps. Do not pitch. At most one quiet closing line may mention the brand, only where it follows naturally
 from the advice; often leave it out. No "book a call", phone numbers or discounts.
 
 **Plain words.** Write as a knowledgeable person talks. Be specific, use short sentences, and skip hype and filler.
+
+## Story video (one brand a day)
+
+A realistic AI presenter tells a short story: a problem, then how the training (for lj, the automation) fixes it. `start` names the brand and today's
+recipe under "Story video today". It replaces that brand's planned Reel AND LinkedIn post; the same video goes to Instagram, YouTube and LinkedIn.
+If the Higgsfield tools are missing, the balance is under 45 credits, or both attempts fail, post that brand's planned Reel and LinkedIn post instead and say so.
+
+1. **Script.** 34 to 42 words for 15 s. The first half is one person in one moment where the problem hurts; the second half is the training or automation and what
+   it changes. Follow the recipe's `how` lines. One idea, spoken language, no figures, no brand name, no promise of a result. The topic follows the usual rules.
+2. **Never a testimonial.** The presenter tells a "picture this" story about someone. They never say "I", "we" or "my company", never claim to be a customer, student or
+   employee, and never say the story happened. Always a fictional adult, never a likeness of a real person. No injuries or deaths.
+3. **Generate.** `estimate_video_cost`, then `generate_video` with model `muse_video_2_0`, `9:16`, duration 15 (15 credits on 2026-12-24). Stop if the quote is over 20. Prompt, in this order:
+   vertical photorealistic one continuous handheld shot; the presenter and plain clothes without logos; the setting; feelings (worried for the problem, relieved for
+   the fix); chest-up, centred, space above the head; starts speaking at once and finishes a second before the end; `She says exactly: "..."`; accurate lip sync, quiet
+   room sound, no music, no text, no captions, no logos. Change the look, clothes and place every time. Poll with `jobs_wait`. Two attempts a day at most.
+4. **Finish** in the Higgsfield sandbox (`sandbox_exec`), not here: this shell cannot reach Higgsfield's files. There: `git clone --depth 1` this public repo, `curl` the clip, write
+   the spec (`brand, script, hook, cta`), run `templates/story_finish.py`. It checks that the words spoken match the script and adds captions, the logo watermark and the ending with the
+   company's logo. Call `media_upload` for the mp4 and the cover, `curl -X PUT` both from the sandbox, then `media_confirm`: those URLs are what you post.
+5. **Look** at `-check.jpg` and the cover through `image_paths`. Hands, eyes, teeth, stray text or a face that changes: make it again (that is the second attempt). Never post a FIX.
+6. **Post** as in step 6 below, `format` `T01`. End the caption, commentary and description with "Presenter made with AI." Then `python3 automation/story.py add FILE` so it can learn.
+
+`story.py` picks the recipe from what earned views before. Do not override it because of a hunch.
 
 ## Facts and safety
 
@@ -117,10 +141,13 @@ still gets the planned Reel. Series posts are always new designs; they may revis
   `templates/designs/pile.js` is a good example. Start from one physical thing people recognize and what happens to it. Draw it large, in
   code. For the challenge, add `"day": N` and `"series": "finding things *to automate*"` (or the brand's own); the 2.3 s "Day N of ..." title is
   then added for you, so the design holds only the episode (about 7 s), and `cta` is the "what next?" question. Examples: `daily/2026-12-24/`.
+- Blender: `pip install --break-system-packages bpy` gives real Blender (about 400 MB). One 540x960 Cycles frame takes about 15 s here, so render the one
+  hero object as a transparent PNG, or up to 24 frames of it, next to the spec, and move it in the design (`<img src="../daily/DATE/x.png">`). Good for one Reel a day.
 - Every Reel: `"say": [[second, "line"], ...]` and `"music"` (list in `templates/reel_sound.py`). Seconds count from the start of the finished video,
   so add 2.3 to the design's own times for the challenge. Write numbers and odd names the way they are spoken. If `render` warns that
   the voice could not be installed, post with music only and say so in the report.
 - Carousel: `{"brand", "bank_id", "pages": [{"html": "x.html", "slide": 1}, ...]}`; one html file holds all slides as `.slide` with ids 1, 2, ...
+- LinkedIn text post (`L10`): no spec. `create_post` with `commentary` only: one moment, the problem in it, the steps that fix it.
 - LinkedIn image: keys in `templates/render_image.py`. The title states the finding, not the topic. For something new, use `"html"`.
 
 `python3 automation/day.py render` (allow it 10 minutes), then open the contact sheets it names and look at every frame as a stranger scrolling past. Fix

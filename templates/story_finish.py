@@ -48,7 +48,7 @@ def groups(tw):
             out.append([" ".join(x for x, _ in cur), cur[0][1][0], cur[-1][1][1]]); cur = []
     i = 1
     while i < len(out):   # no word left alone on screen when it can join the line before it
-        if " " not in out[i][0] and len(out[i - 1][0] + out[i][0]) < 24 and not re.search(r"[.!?]$", out[i - 1][0]):
+        if " " not in out[i][0] and len(out[i - 1][0] + out[i][0]) < 32 and not re.search(r"[.!?]$", out[i - 1][0]):
             out[i - 1] = [out[i - 1][0] + " " + out[i][0], out[i - 1][1], out[i][2]]; out.pop(i)
         else:
             i += 1
@@ -77,7 +77,7 @@ def main(spec, clip, out):
     css = f"""<style>@font-face{{font-family:Sora;font-weight:100 800;src:url({(HERE / 'fonts/sora.woff2').as_uri()})}}
     *{{margin:0;box-sizing:border-box}}body{{width:1080px;height:1920px;font:800 84px/1.12 Sora;letter-spacing:-.03em;text-align:center;color:#fff}}
     .c{{position:absolute;left:90px;right:90px;top:1190px;text-wrap:balance;-webkit-text-stroke:16px #0B0F18;paint-order:stroke fill}}
-    .h{{position:absolute;left:80px;right:80px;top:1080px;font-size:120px;text-wrap:balance;-webkit-text-stroke:20px #0B0F18;paint-order:stroke fill}}
+    .h{{position:absolute;left:80px;right:80px;top:1000px;font-size:112px;text-wrap:balance;-webkit-text-stroke:20px #0B0F18;paint-order:stroke fill}}
     .w{{position:absolute;left:48px;top:1440px;background:rgba(255,255,255,.86);border-radius:22px;padding:14px 20px;display:flex}}.w img{{height:{104 if s['brand'] in ('ict', 'lj') else 58}px}}
     .e{{position:absolute;inset:0;background:#fff;color:{ink};display:flex;flex-direction:column;align-items:center;justify-content:center;gap:70px;padding:0 90px 160px}}
     .e img{{width:{logo_w}px}}.e p{{font-size:92px;text-wrap:balance}}.e b{{font-size:50px;letter-spacing:0;color:{ink}}}.e em{{font-style:normal;color:{ac}}}
