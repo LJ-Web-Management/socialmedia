@@ -442,6 +442,24 @@
       "added": "2026-12-25",
       "window": null,
       "idea": "Daily story video: a realistic AI presenter tells a problem, then how the training or automation fixes it. Captions, logo watermark, logo ending. Two brands a day in turn; story.py learns what works."
+    },
+    {
+      "id": "X261225-ig-ict-car",
+      "status": "experiment",
+      "platform": "instagram",
+      "added": "2026-12-25",
+      "window": null,
+      "kind": "carousel",
+      "idea": "Checklist-to-save carousel: one ticked check per slide, timed for the first day back after the holidays."
+    },
+    {
+      "id": "X261225-ig-lj-car",
+      "status": "experiment",
+      "platform": "instagram",
+      "added": "2026-12-25",
+      "window": null,
+      "kind": "carousel",
+      "idea": "Story-in-steps carousel told twice: Day 2, 5, 9 without follow-up (grey), then Day 2 and 5 with it (blue), ending on a rule to copy."
     }
   ],
   "linkedin": [
