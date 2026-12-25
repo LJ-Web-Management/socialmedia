@@ -78,7 +78,7 @@ def main(spec, clip, out):
     *{{margin:0;box-sizing:border-box}}body{{width:1080px;height:1920px;font:800 84px/1.12 Sora;letter-spacing:-.03em;text-align:center;color:#fff}}
     .c{{position:absolute;left:90px;right:90px;top:1190px;text-wrap:balance;-webkit-text-stroke:16px #0B0F18;paint-order:stroke fill}}
     .h{{position:absolute;left:80px;right:80px;top:1000px;font-size:112px;text-wrap:balance;-webkit-text-stroke:20px #0B0F18;paint-order:stroke fill}}
-    .w{{position:absolute;left:48px;top:1440px;background:rgba(255,255,255,.86);border-radius:22px;padding:14px 20px;display:flex}}.w img{{height:{104 if s['brand'] in ('ict', 'lj') else 58}px}}
+    .w{{position:absolute;left:48px;top:1440px;background:rgba(255,255,255,.86);border-radius:22px;padding:14px 20px;display:flex}}.w img{{height:{dict(ict=104, lj=120, cei=96).get(s['brand'], 58)}px}}
     .e{{position:absolute;inset:0;background:#fff;color:{ink};display:flex;flex-direction:column;align-items:center;justify-content:center;gap:70px;padding:0 90px 160px}}
     .e img{{width:{logo_w}px}}.e p{{font-size:92px;text-wrap:balance}}.e b{{font-size:50px;letter-spacing:0;color:{ink}}}.e em{{font-style:normal;color:{ac}}}
     .e small{{position:absolute;bottom:400px;left:0;right:0;font:600 30px Sora;letter-spacing:0;color:#59616E}}</style>"""
