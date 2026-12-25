@@ -8,7 +8,7 @@ spec: brand, script (the exact words asked for), hook (cover text, 7 words max),
 Writes out.mp4 (1080x1920), out-cover.jpg and out-check.jpg (look at it before posting).
 Exit code 2 = do not post: the spoken words differ from the script, or the clip has the wrong shape or no speech.
 """
-import difflib, html, json, re, subprocess, sys, tempfile, wave
+import difflib, html, json, os, re, subprocess, sys, tempfile, wave
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -86,14 +86,13 @@ def main(spec, clip, out):
     pages = {"wm": f'<div class="w"><img src="{logo}"></div>', "hook": f'<div class="h">{html.escape(s["hook"])}</div>',
              "end": f'<div class="e"><img src="{logo}"><p>{rich(s["cta"])}</p><b>{url}</b><small>Presenter made with AI</small></div>',
              **{f"c{i}": f'<div class="c">{html.escape(g[0], quote=False)}</div>' for i, g in enumerate(caps)}}
-    from playwright.sync_api import sync_playwright
-    with sync_playwright() as p:
-        b = p.chromium.launch(); pg = b.new_page(viewport={"width": 1080, "height": 1920})
-        for n, h in pages.items():
-            (tmp / "p.html").write_text(css + h); pg.goto((tmp / "p.html").as_uri())
-            pg.evaluate("() => Promise.all([document.fonts.load('800 84px Sora'), ...[...document.images].map(i => i.decode())]).then(() => 0)")
-            pg.screenshot(path=str(tmp / f"{n}.png"), omit_background=True)
-        b.close()
+    for n, h in pages.items():
+        (tmp / f"{n}.html").write_text('<meta charset="utf-8">' + css + h)
+    (tmp / "shot.js").write_text("""const {chromium} = require('playwright'); (async () => { const b = await chromium.launch(), g = await b.newPage({viewport: {width: 1080, height: 1920}});
+      for (const n of process.argv.slice(3)) { await g.goto('file://' + process.argv[2] + '/' + n + '.html');
+        await g.evaluate(() => Promise.all([document.fonts.load('800 84px Sora'), ...[...document.images].map(i => i.decode())]).then(() => 0));
+        await g.screenshot({path: process.argv[2] + '/' + n + '.png', omitBackground: true}); } await b.close(); })();""")
+    subprocess.run(["node", tmp / "shot.js", tmp, *pages], check=True, env={**os.environ, "NODE_PATH": run("npm", "root", "-g").strip()})
     import numpy as np
     sr = 48000; t = np.arange(int(END * sr)) / sr   # a soft chord under the ending
     chord = sum(np.sin(2 * np.pi * f * t) * np.exp(-1.5 * t) for f in (261.63, 329.63, 392, 523.25)) * np.minimum(1, t / .02) * np.clip((END - t) / .3, 0, 1) * .09
