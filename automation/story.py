@@ -2,6 +2,7 @@
 """The two daily story videos (Higgsfield), for two different brands: a realistic person tells a problem, then how the training (or automation) fixes it. It learns from views.
 
   story.py turn [DAY]      the two brands whose turn it is, each with its recipe (one value per lever). Same answer all day.
+  story.py credits N       before making any: N = Higgsfield balance, or "unknown". Says which brands get a video and which post their normal plan
   story.py add FILE.json   after posting: {"brand","topic","recipe":{...},"hook","script","credits","job_id","fixes"} -> stories.csv
   story.py report          what each lever value has earned so far
   story.py evolve DAY      Mondays: retires at most one proven-weak value per lever, and says which levers need a new idea
@@ -23,7 +24,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import optimize as o
 
 HERE = Path(__file__).resolve().parent
-BANK, STORIES = HERE / "story-bank.json", HERE / "stories.csv"
+BANK, STORIES, CREDITS = HERE / "story-bank.json", HERE / "stories.csv", HERE / "story-credits.json"
+COST = 15   # credits for one 15 s video
 FID, LEVERS = "T01", ("opening", "presenter", "setting", "ending")
 FIELDS = ["date", "brand", "topic", *LEVERS, "hook", "script", "credits", "job_id", "fixes"]
 SPREAD, PULL = .6, 2   # how much single stories bounce around (log scale), and how many "normal" stories a new value starts with
@@ -70,6 +72,32 @@ def turns(day):
     return out
 
 
+def credits(text, day):
+    """Decides from the balance alone, so an empty or unreadable account can never stop the day's posts."""
+    try:
+        have = max(0.0, float(str(text).replace(",", "")))
+        assert math.isfinite(have)
+    except (ValueError, AssertionError):
+        have = None
+    todo = [t["brand"] for t in turns(day) if t["on"] and not t["already_made"]]
+    n = 0 if have is None else min(len(todo), int(have // COST))
+    spare = 0 if have is None else int((have - n * COST) // COST)
+    print("MAKE A STORY VIDEO: " + (", ".join(todo[:n]) or "none"))
+    print("POST THE NORMAL PLAN (planned Reel and LinkedIn post): " + (", ".join(todo[n:]) or "none"))
+    print(f"remakes affordable today, all brands together: {min(spare, n)}")
+    level = "unknown" if have is None else "out" if n < len(todo) else "low" if have < 6 * COST else "ok"   # low = under 3 days of videos
+    try:
+        old = json.loads(CREDITS.read_text())
+    except (OSError, ValueError):
+        old = {}
+    if not todo:
+        return
+    since = old["since"] if old.get("level") == level and old.get("since") else str(day)
+    CREDITS.write_text(json.dumps({"level": level, "since": since, "checked": str(day), "credits": have}) + "\n")
+    if level != "ok":
+        print(f"credits: {level} since {since}. " + ("NOTIFY Hasan once today, after posting." if since == str(day) else "Hasan was already told: report only, no notification."))
+
+
 def report(day):
     b, per = bank(), results(day)
     print(f"stories made: {len(stories())}. Result 1.00 = the average story. Under 5 stories, treat a number as noise.")
@@ -110,9 +138,10 @@ def add(path):
 
 if __name__ == "__main__":
     a = sys.argv[1:] or [""]
-    day = o.d(a[1]) if len(a) > 1 and a[0] != "add" else datetime.now(ZoneInfo("America/Chicago")).date()
+    day = o.d(a[1]) if len(a) > 1 and a[0] not in ("add", "credits") else datetime.now(ZoneInfo("America/Chicago")).date()
     if a[0] == "turn": print(json.dumps(turns(day), indent=1, ensure_ascii=False))
     elif a[0] == "report": report(day)
     elif a[0] == "evolve": evolve(day)
+    elif a[0] == "credits" and len(a) == 2: credits(a[1], day)
     elif a[0] == "add" and len(a) == 2: add(a[1])
     else: sys.exit(__doc__)

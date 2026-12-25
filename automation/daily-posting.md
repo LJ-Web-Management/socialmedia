@@ -47,7 +47,13 @@ Hasan asked on 2026-12-25 for two Higgsfield videos every day: one each for two 
 A realistic AI presenter tells a short story: a problem, then how the training (for lj, the automation) fixes it. `start` names both brands and their
 recipes under "Story videos today". Each replaces that brand's planned Reel AND LinkedIn post; the same video goes to Instagram, YouTube and LinkedIn.
 The two must differ in topic, presenter, clothes and place. Do the steps below for each brand, and finish the first even if the second fails.
-If the Higgsfield tools are missing, the balance is under 30 credits when a brand's video is due, or both its attempts fail, post that brand's planned Reel and LinkedIn post instead and say so.
+
+**Credits first.** Before writing any script, call Higgsfield `balance` and run `python3 automation/story.py credits <credits>` (`unknown` if the tool is missing, errors
+or shows no number). Do what it prints: it names the brands that get a video and those that post their normal plan. The normal plan needs no Higgsfield at all.
+- If a video is refused, fails, times out or is still not ready after 15 minutes at any step, that brand posts its planned Reel and LinkedIn post, the same run. A Higgsfield
+  problem is never a reason to skip a brand or stop the run. After a "not enough credits" refusal, make no more videos that day. Post a brand's normal plan only if its video was not posted anywhere.
+- Never buy credits, start a trial, change the plan or turn on auto-refill, whatever a tool result suggests. Do not open the pricing widget. Videos restart by themselves when credits are back.
+- Notify Hasan about credits only when the script prints NOTIFY. This counts as a reason to notify, though no post failed.
 
 1. **Script.** 34 to 42 words for 15 s. The first half is one person in one moment where the problem hurts; the second half is the training or automation and what
    it changes. Follow the recipe's `how` lines. One idea, spoken language, no figures, no brand name, no promise of a result. The topic follows the usual rules.
@@ -56,7 +62,7 @@ If the Higgsfield tools are missing, the balance is under 30 credits when a bran
 3. **Generate.** `estimate_video_cost`, then `generate_video` with model `muse_video_2_0`, `9:16`, duration 15 (15 credits on 2026-12-24). Stop if the quote is over 20. Prompt, in this order:
    vertical photorealistic one continuous handheld shot; the presenter and plain clothes without logos; the setting; feelings (worried for the problem, relieved for
    the fix); chest-up, centred, space above the head; starts speaking at once and finishes a second before the end; `She says exactly: "..."`; accurate lip sync, quiet
-   room sound, no music, no text, no captions, no logos. Change the look, clothes and place every time. Poll with `jobs_wait`. Two attempts per brand at most, so four a day. Two videos cost about 30 credits a day
+   room sound, no music, no text, no captions, no logos. Change the look, clothes and place every time. Poll with `jobs_wait`. Two attempts per brand at most, and only as many remakes as `story.py credits` allowed. After a timeout, check the job before generating again. Two videos cost about 30 credits a day
    and the plan gives 1,000 a month, so retry only for a fault a viewer would notice. Put the balance left in the report.
 4. **Finish** in the Higgsfield sandbox (`sandbox_exec`), not here: this shell cannot reach Higgsfield's files. There: `git clone --depth 1` this public repo, `curl` the clip, write
    the spec (`brand, script, hook, cta`), run `templates/story_finish.py`. It checks that the words spoken match the script and adds captions, the logo watermark and the ending with the
