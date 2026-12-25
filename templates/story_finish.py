@@ -80,11 +80,10 @@ def main(spec, clip, out):
     .h{{position:absolute;left:80px;right:80px;top:1000px;font-size:112px;text-wrap:balance;-webkit-text-stroke:20px #0B0F18;paint-order:stroke fill}}
     .w{{position:absolute;left:48px;top:1440px;background:rgba(255,255,255,.86);border-radius:22px;padding:14px 20px;display:flex}}.w img{{height:{dict(ict=104, lj=120, cei=96).get(s['brand'], 58)}px}}
     .e{{position:absolute;inset:0;background:#fff;color:{ink};display:flex;flex-direction:column;align-items:center;justify-content:center;gap:70px;padding:0 90px 160px}}
-    .e img{{width:{logo_w}px}}.e p{{font-size:92px;text-wrap:balance}}.e b{{font-size:50px;letter-spacing:0;color:{ink}}}.e em{{font-style:normal;color:{ac}}}
-    .e small{{position:absolute;bottom:400px;left:0;right:0;font:600 30px Sora;letter-spacing:0;color:#59616E}}</style>"""
+    .e img{{width:{logo_w}px}}.e p{{font-size:92px;text-wrap:balance}}.e b{{font-size:50px;letter-spacing:0;color:{ink}}}.e em{{font-style:normal;color:{ac}}}</style>"""
     rich = lambda x: re.sub(r"\*([^*]+)\*", r"<em>\1</em>", html.escape(x, quote=False))
     pages = {"wm": f'<div class="w"><img src="{logo}"></div>', "hook": f'<div class="h">{html.escape(s["hook"])}</div>',
-             "end": f'<div class="e"><img src="{logo}"><p>{rich(s["cta"])}</p><b>{url}</b><small>Presenter made with AI</small></div>',
+             "end": f'<div class="e"><img src="{logo}"><p>{rich(s["cta"])}</p><b>{url}</b></div>',
              **{f"c{i}": f'<div class="c">{html.escape(g[0], quote=False)}</div>' for i, g in enumerate(caps)}}
     for n, h in pages.items():
         (tmp / f"{n}.html").write_text('<meta charset="utf-8">' + css + h)

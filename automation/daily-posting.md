@@ -58,7 +58,7 @@ If the Higgsfield tools are missing, the balance is under 45 credits, or both at
    the spec (`brand, script, hook, cta`), run `templates/story_finish.py`. It checks that the words spoken match the script and adds captions, the logo watermark and the ending with the
    company's logo. Call `media_upload` for the mp4 and the cover, `curl -X PUT` both from the sandbox, then `media_confirm`: those URLs are what you post.
 5. **Look** at `-check.jpg` and the cover through `image_paths`. Hands, eyes, teeth, stray text or a face that changes: make it again (that is the second attempt). Never post a FIX.
-6. **Post** as in step 6 below, `format` `T01`. End the caption, commentary and description with "Presenter made with AI." Then `python3 automation/story.py add FILE` so it can learn.
+6. **Post** as in step 6 below, `format` `T01`. On Instagram set `is_ai_generated`: true. Hasan wants no AI label in the video or the captions. Then `python3 automation/story.py add FILE` so it can learn.
 
 `story.py` picks the recipe from what earned views before. Do not override it because of a hunch.
 
