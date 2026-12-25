@@ -1,4 +1,4 @@
-# Format report (2026-12-24)
+# Format report (2026-12-25)
 
 Score = views against the brand's own normal on that platform (1.00 = average), pulled toward 1.00 while a format has few posts. n = scored posts (at least 3 days old). Uses = all posts with this format.
 
@@ -6,29 +6,29 @@ Score = views against the brand's own normal on that platform (1.00 = average), 
 
 | id | status | design | uses | n | score | instagram | youtube |
 |---|---|---|---|---|---|---|---|
-| X261221-yt | experiment | countdown | 1 | 1 | 1.57 | - | 1.57 |
+| X261221-yt | experiment | countdown | 1 | 1 | 1.6 | - | 1.6 |
 | V02 | winner | notes | 15 | 11 | 1.43 | 1.12 | 1.58 |
 | R07 | retired | kinetic / before-after / light | 4 | 4 | 1.27 | 0.91 | 1.54 |
 | R03 | retired | kinetic / myth-fact / dark | 6 | 6 | 1.24 | 1.1 | 1.27 |
-| V03 | active | calm | 17 | 16 | 1.22 | 1.14 | 1.24 |
-| V04 | testing | typewriter | 7 | 4 | 1.21 | 1.25 | 1.0 |
+| V04 | testing | typewriter | 7 | 5 | 1.23 | 1.27 | 1.0 |
+| V03 | active | calm | 17 | 17 | 1.21 | 1.14 | 1.22 |
+| V05 | testing | notes / dark | 2 | 2 | 1.2 | 1.11 | 1.12 |
 | V01 | active | chat | 6 | 6 | 1.09 | 0.99 | 1.16 |
 | R06 | retired | kinetic / question / bold | 7 | 7 | 1.08 | 0.87 | 1.34 |
-| R02 | retired | kinetic / problem-fix / dark | 7 | 7 | 1.07 | 1.1 | 1.02 |
+| X261222-yt | experiment | split | 1 | 1 | 1.07 | - | 1.07 |
+| R02 | retired | kinetic / problem-fix / dark | 7 | 7 | 1.06 | 1.1 | 1.0 |
 | X261219-yt | experiment | stop | 1 | 1 | 1.0 | - | 1.0 |
-| R01 | retired | kinetic / problem-fix / light | 50 | 50 | 0.99 | 0.98 | 1.01 |
+| X261220-yt | experiment | kinetic / how-to / dark | 1 | 1 | 1.0 | - | 1.0 |
 | R08 | retired | kinetic / myth-fact / bold | 4 | 4 | 0.99 | 0.93 | 1.07 |
+| R01 | retired | kinetic / problem-fix / light | 50 | 50 | 0.98 | 0.98 | 0.98 |
 | X261221-ig | experiment | carousel / kinetic / problem-fix / dark | 1 | 1 | 0.98 | 0.98 | - |
-| X261220-yt | experiment | kinetic / how-to / dark | 1 | 1 | 0.97 | - | 0.97 |
 | X261220-ig | experiment | kinetic / before-after / winter | 1 | 1 | 0.92 | 0.92 | - |
 | R04 | retired | kinetic / signs / light | 5 | 5 | 0.88 | 0.84 | 0.97 |
-| X261219-ig | experiment | showcase | 1 | 1 | 0.84 | 0.84 | - |
-| R05 | retired | kinetic / how-to / light | 4 | 2 | 0.81 | 0.84 | 0.91 |
+| R05 | retired | kinetic / how-to / light | 4 | 4 | 0.88 | 0.89 | 0.93 |
+| X261219-ig | experiment | showcase | 1 | 1 | 0.87 | 0.87 | - |
+| X261222-ig | experiment | kinetic / question / winter | 1 | 1 | 0.83 | 0.83 | - |
 | S01 | retired | kinetic / problem-fix / winter | 8 | 8 | 0.8 | 0.89 | 0.78 |
 | S02 | retired | kinetic / how-to / newyear | 0 | 0 | - | - | - |
-| V05 | testing | notes / dark | 2 | 0 | - | - | - |
-| X261222-ig | experiment | kinetic / question / winter | 1 | 0 | - | - | - |
-| X261222-yt | experiment | split | 1 | 0 | - | - | - |
 | F01 | testing | flash | 2 | 0 | - | - | - |
 | F02 | testing | pile | 1 | 0 | - | - | - |
 | F03 | testing | search | 2 | 0 | - | - | - |
@@ -46,42 +46,46 @@ Score = views against the brand's own normal on that platform (1.00 = average), 
 | X261224-ig-cei-car | experiment | carousel | 1 | 0 | - | - | - |
 | X261224-ig-ai-skills-car | experiment | carousel | 1 | 0 | - | - | - |
 | X261224-yt | experiment | sign.js | 1 | 0 | - | - | - |
-| T01 | active | story | 3 | 0 | - | - | - |
+| T01 | active | story | 5 | 0 | - | - | - |
 
 ## Linkedin formats
 
 | id | status | design | uses | n | score | linkedin |
 |---|---|---|---|---|---|---|
 | X261220-li | experiment | text-link / one-liner | 1 | 1 | 1.24 | 1.24 |
-| L01 | retired | text-link / problem-fix | 32 | 32 | 1.1 | 1.1 |
+| L01 | retired | text-link / problem-fix | 32 | 32 | 1.11 | 1.11 |
 | L04 | retired | video / reel | 5 | 5 | 0.99 | 0.99 |
 | L06 | retired | image / cover | 6 | 6 | 0.97 | 0.97 |
 | L03 | retired | text-link / question | 3 | 3 | 0.96 | 0.96 |
+| L09 | retired | text-link / myth-fact | 1 | 1 | 0.96 | 0.96 |
+| X261222-li | experiment | text-link / faq | 1 | 1 | 0.95 | 0.95 |
+| L02 | retired | text-link / list | 9 | 9 | 0.92 | 0.92 |
 | X261219-li | experiment | multi-image / slides | 1 | 1 | 0.92 | 0.92 |
-| L02 | retired | text-link / list | 9 | 8 | 0.9 | 0.9 |
 | X261221-li | experiment | text-link / timeline | 1 | 1 | 0.9 | 0.9 |
-| L07 | retired | video / question | 5 | 5 | 0.84 | 0.84 |
+| L07 | retired | video / question | 5 | 5 | 0.86 | 0.86 |
 | L05 | retired | document / carousel | 4 | 4 | 0.74 | 0.74 |
-| L08 | retired | text-link / poll | 7 | 6 | 0.66 | 0.66 |
-| L09 | retired | text-link / myth-fact | 1 | 0 | - | - |
-| X261222-li | experiment | text-link / faq | 1 | 0 | - | - |
+| L08 | retired | text-link / poll | 7 | 7 | 0.69 | 0.69 |
 | I01 | testing | image / chart | 1 | 0 | - | - |
-| I02 | testing | image / checklist | 2 | 0 | - | - |
+| I02 | testing | image / checklist | 3 | 0 | - | - |
 | I03 | testing | image / compare | 2 | 0 | - | - |
 | I04 | testing | document / mini-guide | 1 | 0 | - | - |
 | X261223-li | experiment | image / decision-tree | 1 | 0 | - | - |
 | X261224-li | experiment | image / redacted | 1 | 0 | - | - |
 | L10 | testing | text / story-lesson | 0 | 0 | - | - |
+| X261225-li | experiment | image / pictogram | 1 | 0 | - | - |
 
 ## Status changes suggested
 
-- V04: testing -> active (score 1.21, n 4)
-- X261219-ig: experiment -> retired (score 0.84, n 1)
+- V04: testing -> active (score 1.23, n 5)
+- X261219-ig: experiment -> retired (score 0.87, n 1)
 - X261219-yt: experiment -> retired (score 1.0, n 1)
 - X261220-ig: experiment -> retired (score 0.92, n 1)
-- X261220-yt: experiment -> retired (score 0.97, n 1)
+- X261220-yt: experiment -> retired (score 1.0, n 1)
 - X261221-ig: experiment -> retired (score 0.98, n 1)
-- X261221-yt: experiment -> testing (score 1.57, n 1)
+- X261221-yt: experiment -> testing (score 1.6, n 1)
+- X261222-ig: experiment -> retired (score 0.83, n 1)
+- X261222-yt: experiment -> retired (score 1.07, n 1)
 - X261219-li: experiment -> retired (score 0.92, n 1)
 - X261220-li: experiment -> retired (score 1.24, n 1)
 - X261221-li: experiment -> retired (score 0.9, n 1)
+- X261222-li: experiment -> retired (score 0.95, n 1)

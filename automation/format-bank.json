@@ -659,6 +659,16 @@
       "added": "2026-12-25",
       "window": null,
       "idea": "Plain text post, no image and no link (create_post): one 'picture this' moment, the problem in it, then the steps that fix it. 80 to 150 words, short lines."
+    },
+    {
+      "id": "X261225-li",
+      "status": "experiment",
+      "platform": "linkedin",
+      "added": "2026-12-25",
+      "window": null,
+      "kind": "image",
+      "style": "pictogram",
+      "idea": "First pictogram: 100 dots, 21 coloured, so a survey share is seen as people-sized units instead of bars."
     }
   ],
   "backlog": [
