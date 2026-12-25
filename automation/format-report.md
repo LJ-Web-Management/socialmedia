@@ -46,6 +46,7 @@ Score = views against the brand's own normal on that platform (1.00 = average), 
 | X261224-ig-cei-car | experiment | carousel | 1 | 0 | - | - | - |
 | X261224-ig-ai-skills-car | experiment | carousel | 1 | 0 | - | - | - |
 | X261224-yt | experiment | sign.js | 1 | 0 | - | - | - |
+| T01 | active | story | 3 | 0 | - | - | - |
 
 ## Linkedin formats
 
@@ -70,6 +71,7 @@ Score = views against the brand's own normal on that platform (1.00 = average), 
 | I04 | testing | document / mini-guide | 1 | 0 | - | - |
 | X261223-li | experiment | image / decision-tree | 1 | 0 | - | - |
 | X261224-li | experiment | image / redacted | 1 | 0 | - | - |
+| L10 | testing | text / story-lesson | 0 | 0 | - | - |
 
 ## Status changes suggested
 

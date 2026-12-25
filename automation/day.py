@@ -9,7 +9,7 @@
 RESULTS.json: a list of
   {"brand", "platform", "topic", "format", "status": "posted" | "error: ...", "id", "hook", "notes",
    "fact": "<facts.json id, if used>", "new": {"idea": "...", "design" or "kind"/"style": ...}}   # new = an experiment
-Topic of a series post: day-<N>-<slug>; of an Instagram carousel: carousel-<slug>. DAY defaults to today in Chicago.
+Topic of a series post: day-<N>-<slug>; of an Instagram carousel: carousel-<slug>; of a post Hasan asked for on top: extra-<slug>. DAY defaults to today in Chicago.
 """
 import csv, json, os, subprocess, sys, tempfile, time, urllib.request
 from collections import defaultdict
@@ -30,7 +30,7 @@ FACTS, CAL = ROOT / "automation/facts.json", ROOT / "automation/calendar.md"
 PLATS = ("linkedin", "instagram", "youtube")
 NOW = datetime.now(ZoneInfo("America/Chicago"))
 SERIES_START = "2026-12-24"   # "Day N of ..." challenge; the four Day 1 clips of 2026-12-23 were a trial and do not count
-series = lambda r: next((k for k in ("day", "carousel") if r["topic"].startswith(k + "-")), "main")   # one post of each kind per brand, platform and day
+series = lambda r: next((k for k in ("day", "carousel", "extra") if r["topic"].startswith(k + "-")), "main")   # one post of each kind per brand, platform and day
 
 
 def git(*a, check=True):

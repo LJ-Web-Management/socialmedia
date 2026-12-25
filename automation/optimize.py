@@ -157,7 +157,7 @@ def pick(today):
     sc, _ = scores(bank, today)
     log = load_log()
     yday = {(r["brand"], r["platform"]): r.get("format") for r in log
-            if r["date"] == str(today - timedelta(days=1)) and not r["topic"].startswith(("day-", "carousel-"))}
+            if r["date"] == str(today - timedelta(days=1)) and not r["topic"].startswith(("day-", "carousel-", "extra-"))}
     rng = random.Random(str(today))
     plan = {b: {} for b in BRANDS}
     for group, plat in (("reel", "instagram"), ("linkedin", "linkedin")):

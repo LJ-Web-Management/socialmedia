@@ -28,7 +28,7 @@ FID, LEVERS = "T01", ("opening", "presenter", "setting", "ending")
 FIELDS = ["date", "brand", "topic", *LEVERS, "hook", "script", "credits", "job_id", "fixes"]
 SPREAD, PULL = .6, 2   # how much single stories bounce around (log scale), and how many "normal" stories a new value starts with
 bank = lambda: json.loads(BANK.read_text())
-turn_of = lambda day: o.BRANDS[(day.toordinal() + 1) % len(o.BRANDS)]   # never the brand with that day's LinkedIn or YouTube experiment
+turn_of = lambda day: o.BRANDS[(day.toordinal() + 3) % len(o.BRANDS)]   # never the brand with that day's LinkedIn or YouTube experiment
 
 
 def stories():
