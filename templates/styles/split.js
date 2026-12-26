@@ -7,7 +7,7 @@ REEL.register('split', {
   css: `
 body[data-style="split"]{background:#EEF1F5}
 body[data-style="split"] .bg{background:linear-gradient(180deg,#E6E9EE 0 50%,color-mix(in srgb,var(--soft) 80%,#fff) 50% 100%)}
-.sp .scene{padding:290px 70px 330px;justify-content:center}
+.sp .scene{padding:290px 140px 330px;justify-content:center}
 .sp-half{width:100%;border-radius:40px;padding:44px 54px;box-sizing:border-box;position:relative;display:flex;flex-direction:column;justify-content:center}
 .sp-before{height:560px;background:#D9DDE3;color:#4A5160}
 .sp-after{height:560px;margin-top:34px;background:var(--ink);color:#fff}

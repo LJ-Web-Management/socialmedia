@@ -94,8 +94,12 @@ CHECK_JS = """
   const kids = [...s.children].filter(k => getComputedStyle(k).display !== 'none');
   const first = kids[0].getBoundingClientRect(), last = kids[kids.length - 1].getBoundingClientRect();
   if (last.bottom > 1600 || first.top < 250) bad.push(s.id + ': content runs into the top or bottom caption zone');
-  if ([...s.querySelectorAll('h1,h2,.result,.big,.cta')].some(el => el.getBoundingClientRect().right > 1060 || el.getBoundingClientRect().left < 20))
-    bad.push(s.id + ': text wider than the frame');
+  const w = document.createTreeWalker(s, NodeFilter.SHOW_TEXT);   // tall phones cut about 100 px off each side
+  while (w.nextNode()) {
+    if (!w.currentNode.data.trim() || w.currentNode.parentElement.closest('style,script')) continue;
+    const r = document.createRange(); r.selectNodeContents(w.currentNode); const b = r.getBoundingClientRect();
+    if (b.width && (b.left < 130 || b.right > 950)) bad.push('text too close to the side: "' + w.currentNode.data.trim().slice(0, 40) + '"');
+  }
   return bad;
 }
 """

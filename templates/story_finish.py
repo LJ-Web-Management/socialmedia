@@ -11,6 +11,7 @@ Exit code 2 = do not post: the spoken words differ from the script, or the clip 
 import difflib, html, json, os, re, subprocess, sys, tempfile, wave
 from pathlib import Path
 
+# Side margins are 140 px: phones taller than 9:16 zoom in and cut about 100 px off each side. The watermark sits top right.
 HERE = Path(__file__).resolve().parent
 BRAND = {"ict": ("#0E1E33", "#B36B00", "ictraining.us", 420), "cei": ("#0F2A52", "#A06A00", "cei.ictraining.us", 820),
          "ai-skills": ("#0B2545", "#0E7376", "ai-skills.work", 720), "lj": ("#081426", "#0B6FA8", "ljwebmanagement.com", 360)}
@@ -76,11 +77,11 @@ def main(spec, clip, out):
     caps, tmp = groups(tw), Path(tempfile.mkdtemp())
     css = f"""<style>@font-face{{font-family:Sora;font-weight:100 800;src:url({(HERE / 'fonts/sora.woff2').as_uri()})}}
     *{{margin:0;box-sizing:border-box}}body{{width:1080px;height:1920px;font:800 84px/1.12 Sora;letter-spacing:-.03em;text-align:center;color:#fff}}
-    .c{{position:absolute;left:90px;right:90px;top:1190px;text-wrap:balance;-webkit-text-stroke:16px #0B0F18;paint-order:stroke fill}}
-    .h{{position:absolute;left:80px;right:80px;top:1000px;font-size:112px;text-wrap:balance;-webkit-text-stroke:20px #0B0F18;paint-order:stroke fill}}
-    .w{{position:absolute;left:48px;top:1440px;background:rgba(255,255,255,.86);border-radius:22px;padding:14px 20px;display:flex}}.w img{{height:{dict(ict=104, lj=120, cei=96).get(s['brand'], 58)}px}}
-    .e{{position:absolute;inset:0;background:#fff;color:{ink};display:flex;flex-direction:column;align-items:center;justify-content:center;gap:70px;padding:0 90px 160px}}
-    .e img{{width:{logo_w}px}}.e p{{font-size:92px;text-wrap:balance}}.e b{{font-size:50px;letter-spacing:0;color:{ink}}}.e em{{font-style:normal;color:{ac}}}</style>"""
+    .c{{position:absolute;left:140px;right:140px;top:1190px;text-wrap:balance;-webkit-text-stroke:16px #0B0F18;paint-order:stroke fill}}
+    .h{{position:absolute;left:140px;right:140px;top:1000px;font-size:104px;text-wrap:balance;-webkit-text-stroke:20px #0B0F18;paint-order:stroke fill}}
+    .w{{position:absolute;right:140px;top:150px;background:rgba(255,255,255,.86);border-radius:20px;padding:12px 16px;display:flex}}.w img{{max-height:100px;max-width:210px}}
+    .e{{position:absolute;inset:0;background:#fff;color:{ink};display:flex;flex-direction:column;align-items:center;justify-content:center;gap:70px;padding:0 140px 160px}}
+    .e img{{width:{logo_w}px;max-width:800px}}.e p{{font-size:92px;text-wrap:balance}}.e b{{font-size:50px;letter-spacing:0;color:{ink}}}.e em{{font-style:normal;color:{ac}}}</style>"""
     rich = lambda x: re.sub(r"\*([^*]+)\*", r"<em>\1</em>", html.escape(x, quote=False))
     pages = {"wm": f'<div class="w"><img src="{logo}"></div>', "hook": f'<div class="h">{html.escape(s["hook"])}</div>',
              "end": f'<div class="e"><img src="{logo}"><p>{rich(s["cta"])}</p><b>{url}</b></div>',

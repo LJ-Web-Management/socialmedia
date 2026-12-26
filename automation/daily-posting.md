@@ -19,6 +19,10 @@ or logos before the closing card. If two things compete, delete one.
 **The first frame is the ad.** People leave after about 3 seconds. Frame one must already show the hook, in at most 7 words, and make sense
 with the sound off. No slow build and no greeting. Total length 6 to 10 seconds, up to 12 for a challenge episode.
 
+**Nothing touches the sides.** Hasan reported clipped text on 2026-12-26. Phones taller than 9:16 zoom a video in and cut about 100 px off each side. In every
+1080 px wide video keep all text and logos, also text on drawn objects, between x = 140 and x = 940. `render` marks anything outside as FIX: never post it.
+Story videos carry the watermark top right with the same margin; `story_finish.py` places it.
+
 **The series is a challenge, not a label.** People should want to follow it, like the "Day 1 of ..." trend. Every episode opens full-screen on
 "Day N of <the challenge>", finds or explores ONE new, specific thing, says why it matters, gives the fix or the fact, and ends by asking what
 comes next. Never repeat an episode's subject. If someone suggests a subject in the comments, use it when it fits; never pretend someone did.
@@ -61,7 +65,7 @@ or shows no number). Do what it prints: it names the brands that get a video and
    employee, and never say the story happened. Always a fictional adult, never a likeness of a real person. No injuries or deaths.
 3. **Generate.** `estimate_video_cost`, then `generate_video` with model `muse_video_2_0`, `9:16`, duration 15 (15 credits on 2026-12-24). Stop if the quote is over 20. Prompt, in this order:
    vertical photorealistic one continuous handheld shot; the presenter and plain clothes without logos; the setting; feelings (worried for the problem, relieved for
-   the fix); chest-up, centred, space above the head; starts speaking at once and finishes a second before the end; `She says exactly: "..."`; accurate lip sync, quiet
+   the fix); chest-up, centred, the top fifth of the frame empty above the head (the logo sits there, top right); starts speaking at once and finishes a second before the end; `She says exactly: "..."`; accurate lip sync, quiet
    room sound, no music, no text, no captions, no logos. Change the look, clothes and place every time. Poll with `jobs_wait`. Two attempts per brand at most, and only as many remakes as `story.py credits` allowed. After a timeout, check the job before generating again. Two videos cost about 30 credits a day
    and the plan gives 1,000 a month, so retry only for a fault a viewer would notice. Put the balance left in the report.
 4. **Finish** in the Higgsfield sandbox (`sandbox_exec`), not here: this shell cannot reach Higgsfield's files. There: `git clone --depth 1` this public repo, `curl` the clip, write

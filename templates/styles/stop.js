@@ -11,7 +11,7 @@ body[data-style="stop"] .brand .word{color:#F5F5F3}
 body[data-style="stop"] .brand img{background:#fff;border-radius:20px;padding:10px 18px;box-sizing:content-box}
 body[data-style="stop"] .progress .seg{background:rgba(255,255,255,.14)}
 body[data-style="stop"] .progress .fill{background:#E5484D}
-.st .scene{padding:320px 80px 360px}
+.st .scene{padding:320px 140px 360px}
 .st-sign{width:300px;height:300px;position:relative;display:grid;place-items:center}
 .st-sign svg{position:absolute;inset:0;width:100%;height:100%}
 .st-sign b{position:relative;font:900 92px/1 "Sora",sans-serif;letter-spacing:-.02em;color:#fff}

@@ -18,6 +18,8 @@
     })
   Series: a spec with "day": N and "series": "finding things to *automate*" opens on a 2.3 s "Day N of ..." title (added here,
   before the design's own 0 s; its number rolls over from yesterday's). Write the design as the episode only.
+  Side margins: phones taller than 9:16 zoom the video in and cut about 100 px off each side. Keep all text, also text on objects,
+  between x = 140 and x = 940. data-fit is capped at 800 px wide, .mid already has the margin, and the check fails anything outside.
   Text that must fit: <div data-fit="920x500" data-max="150">; the font shrinks until it fits (never under 60 px).
   Text that is part of a drawn object, not something to read: add data-prop.
   H: P(t,start,len) 0..1 progress, out / back / inOut easing, lerp, set(el,{x,y,s,r,o}), rich('a *b*'), esc, $, $$.
@@ -36,15 +38,16 @@ body[data-brand="lj"]{--ink:#081426;--ac:#1EB4E6}
 body{--bg:#fff;--fg:var(--ink);background:var(--bg);color:var(--fg);font-family:"Sora",sans-serif;font-weight:800;letter-spacing:-.03em;line-height:1.08;-webkit-font-smoothing:antialiased}
 em{font-style:normal;color:var(--ac)}
 #stage,#end{position:absolute;inset:0;overflow:hidden}
-.mid{position:absolute;left:80px;right:80px;text-align:center;transform-origin:50% 50%}
+.mid{position:absolute;left:140px;right:140px;text-align:center;transform-origin:50% 50%}
 #day{position:absolute;top:250px;left:0;right:0;text-align:center;font:700 46px/1 "Inter",sans-serif;letter-spacing:0;color:var(--fg);opacity:.6;z-index:5}
 #day:empty{display:none}
 #intro{position:absolute;inset:0;background:var(--bg);visibility:hidden;text-align:center}
 #intro .n{position:absolute;top:330px;left:0;right:0;height:640px;overflow:hidden;font-size:600px;line-height:640px;letter-spacing:-.06em;color:var(--ac)}
 #intro .n b{position:absolute;left:0;right:0;font-weight:800}
 #intro .w{position:absolute;top:250px;left:0;right:0;font-size:130px}
-#intro .o{position:absolute;top:1010px;left:80px;right:80px}
-#end{background:#fff;color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:70px;visibility:hidden;padding:0 80px 160px;text-align:center}
+#intro .o{position:absolute;top:1010px;left:140px;right:140px}
+#end{background:#fff;color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:70px;visibility:hidden;padding:0 140px 160px;text-align:center}
+#end img{max-width:800px;object-fit:contain}
 #end img{height:190px;display:none}
 #end .name{font-size:64px}
 body[data-brand="cei"] #end img.cei{display:block;height:230px}
@@ -83,7 +86,7 @@ window.REEL = (() => {
   }
   function init() {
     $$('[data-fit]').forEach(el => {
-      const [w, h] = el.dataset.fit.split('x').map(Number); let f = +(el.dataset.max || 140);
+      let [w, h] = el.dataset.fit.split('x').map(Number); w = Math.min(w, 800); let f = +(el.dataset.max || 140);
       el.style.maxWidth = w + 'px'; el.style.marginInline = 'auto'; el.style.textWrap = 'balance';
       const over = () => { el.style.fontSize = f + 'px'; return el.scrollWidth > w + 1 || el.offsetHeight > h; };
       while (over() && f > 60) f -= 2;
@@ -107,13 +110,15 @@ window.REEL = (() => {
     seek(t); const bad = []; let words = 0;
     const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
     while (w.nextNode()) {
-      const n = w.currentNode, el = n.parentElement; if (!n.data.trim() || el.closest('script,style,[data-prop]')) continue;
+      const n = w.currentNode, el = n.parentElement; if (!n.data.trim() || el.closest('script,style')) continue;
+      const prop = el.closest('[data-prop]');
       let o = 1; for (let e = el; e; e = e.parentElement) o *= +getComputedStyle(e).opacity;
       if (o < .25 || getComputedStyle(el).visibility === 'hidden') continue;
       const r = document.createRange(); r.selectNodeContents(n); const b = r.getBoundingClientRect();
       if (b.bottom < 0 || b.top > 1920 || b.right < 0 || b.left > 1080 || !b.width) continue;
+      if (prop) { if (b.left < 110 || b.right > 970) bad.push(`text on an object is cut off on tall phones at ${t}s: "${n.data.trim().slice(0, 40)}"`); continue; }
       if (el.id !== 'day') words += n.data.trim().split(/\s+/).length;
-      if (b.left < 40 || b.right > 1040 || b.top < 230 || b.bottom > 1560) bad.push(`outside the safe area at ${t}s: "${n.data.trim().slice(0, 40)}"`);
+      if (b.left < 130 || b.right > 950 || b.top < 230 || b.bottom > 1560) bad.push(`outside the safe area at ${t}s: "${n.data.trim().slice(0, 40)}"`);
     }
     if (!words) bad.push(`nothing to read at ${t}s`);
     if (words > 12) bad.push(`${words} words on screen at ${t}s (12 max): split it or cut it`);

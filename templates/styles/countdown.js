@@ -11,7 +11,7 @@ body[data-style="countdown"] .brand img{background:#fff;border-radius:20px;paddi
 body[data-style="countdown"][data-brand="cei"] .brand img.cei{height:96px}
 body[data-style="countdown"] .progress .seg{background:rgba(255,255,255,.16)}
 body[data-style="countdown"] .progress .fill{background:var(--glow)}
-.cd .scene{padding:320px 80px 360px}
+.cd .scene{padding:320px 140px 360px}
 .cd-tag{padding:16px 30px;border-radius:14px;background:var(--glow);color:#0B0F18;font:800 38px/1 "Sora",sans-serif}
 .cd-hook{margin-top:60px;font:800 112px/1.08 "Sora",sans-serif;letter-spacing:-.035em;text-align:center;max-height:620px;overflow:hidden}
 .cd em{font-style:normal;color:var(--glow)}
