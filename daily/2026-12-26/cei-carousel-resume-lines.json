@@ -1,0 +1,34 @@
+{
+ "brand": "cei",
+ "bank_id": "X261226-ig-cei-car",
+ "pages": [
+  {
+   "html": "cei-resume.html",
+   "slide": 1
+  },
+  {
+   "html": "cei-resume.html",
+   "slide": 2
+  },
+  {
+   "html": "cei-resume.html",
+   "slide": 3
+  },
+  {
+   "html": "cei-resume.html",
+   "slide": 4
+  },
+  {
+   "html": "cei-resume.html",
+   "slide": 5
+  },
+  {
+   "html": "cei-resume.html",
+   "slide": 6
+  },
+  {
+   "html": "cei-resume.html",
+   "slide": 7
+  }
+ ]
+}

@@ -1,0 +1,36 @@
+{
+ "brand": "ai-skills",
+ "bank_id": "V03",
+ "style": "calm",
+ "tag1": "The AI gap",
+ "tag2": "Close it",
+ "hook": "Leaders use AI *more than staff*",
+ "detail": "67% of leaders use it a few times a week, against 46% of individual contributors. Gallup, Feb 2026",
+ "fix": "Share *one task*",
+ "steps": [
+  "Pick a task everyone repeats",
+  "Show how you do it with AI",
+  "Let them try it on real work"
+ ],
+ "result": "Now *everyone* can start.",
+ "cta": "Start learning at ai-skills.work",
+ "music": "lofi",
+ "say": [
+  [
+   0.1,
+   "Leaders use A.I. more than their staff."
+  ],
+  [
+   3.5,
+   "Share one task. Show them how you do it."
+  ],
+  [
+   8.1,
+   "Now everyone can start."
+  ],
+  [
+   10.8,
+   "Start learning at A.I. skills dot work."
+  ]
+ ]
+}

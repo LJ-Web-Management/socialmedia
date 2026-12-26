@@ -1,0 +1,38 @@
+{
+ "brand": "ai-skills",
+ "bank_id": "X261226-ig-ai-skills-car",
+ "pages": [
+  {
+   "html": "ai-myths.html",
+   "slide": 1
+  },
+  {
+   "html": "ai-myths.html",
+   "slide": 2
+  },
+  {
+   "html": "ai-myths.html",
+   "slide": 3
+  },
+  {
+   "html": "ai-myths.html",
+   "slide": 4
+  },
+  {
+   "html": "ai-myths.html",
+   "slide": 5
+  },
+  {
+   "html": "ai-myths.html",
+   "slide": 6
+  },
+  {
+   "html": "ai-myths.html",
+   "slide": 7
+  },
+  {
+   "html": "ai-myths.html",
+   "slide": 8
+  }
+ ]
+}
