@@ -11,8 +11,8 @@ Score = views against the brand's own normal on that platform (1.00 = average), 
 | R07 | retired | kinetic / before-after / light | 4 | 4 | 1.27 | 0.91 | 1.54 |
 | R03 | retired | kinetic / myth-fact / dark | 6 | 6 | 1.24 | 1.1 | 1.27 |
 | V04 | testing | typewriter | 7 | 5 | 1.23 | 1.27 | 1.0 |
-| F01 | testing | flash | 2 | 2 | 1.22 | 1.04 | 1.23 |
-| V03 | active | calm | 17 | 17 | 1.21 | 1.14 | 1.22 |
+| F01 | testing | flash | 3 | 2 | 1.22 | 1.04 | 1.23 |
+| V03 | active | calm | 18 | 17 | 1.21 | 1.14 | 1.22 |
 | V05 | testing | notes / dark | 2 | 2 | 1.2 | 1.11 | 1.12 |
 | V01 | active | chat | 6 | 6 | 1.09 | 0.99 | 1.16 |
 | R06 | retired | kinetic / question / bold | 7 | 7 | 1.08 | 0.87 | 1.34 |
@@ -46,7 +46,7 @@ Score = views against the brand's own normal on that platform (1.00 = average), 
 | X261224-ig-cei-car | experiment | carousel | 1 | 0 | - | - | - |
 | X261224-ig-ai-skills-car | experiment | carousel | 1 | 0 | - | - | - |
 | X261224-yt | experiment | sign.js | 1 | 0 | - | - | - |
-| T01 | active | story | 11 | 0 | - | - | - |
+| T01 | active | story | 13 | 0 | - | - | - |
 | X261225-ig-ict-car | experiment | carousel | 1 | 0 | - | - | - |
 | X261225-ig-lj-car | experiment | carousel | 1 | 0 | - | - | - |
 | X261225-yt | experiment | job-ad.js | 1 | 0 | - | - | - |
@@ -54,6 +54,8 @@ Score = views against the brand's own normal on that platform (1.00 = average), 
 | X261225-ig-cei | experiment | elevator.js | 3 | 0 | - | - | - |
 | X261225-ig-ai-skills | experiment | sheet.js | 3 | 0 | - | - | - |
 | X261225-ig-lj | experiment | calendar.js | 3 | 0 | - | - | - |
+| X261226-ig-cei-car | experiment | carousel | 1 | 0 | - | - | - |
+| X261226-ig-ai-skills-car | experiment | carousel | 1 | 0 | - | - | - |
 
 ## Linkedin formats
 

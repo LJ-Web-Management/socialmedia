@@ -505,6 +505,24 @@
       "window": null,
       "idea": "First calendar: one visit hops from day to day with a question mark, then settles with a check when the customer picks.",
       "design": "calendar.js"
+    },
+    {
+      "id": "X261226-ig-cei-car",
+      "status": "experiment",
+      "platform": "instagram",
+      "added": "2026-12-26",
+      "window": null,
+      "idea": "Before-and-after carousel: one everyday resume line struck out per slide, with the stronger version under it on a sheet of paper.",
+      "kind": "carousel"
+    },
+    {
+      "id": "X261226-ig-ai-skills-car",
+      "status": "experiment",
+      "platform": "instagram",
+      "added": "2026-12-26",
+      "window": null,
+      "idea": "Myth-then-fact carousel: the myth alone on a dark slide, the fact on the next light one, ending on 'Which one fooled you?'.",
+      "kind": "carousel"
     }
   ],
   "linkedin": [
