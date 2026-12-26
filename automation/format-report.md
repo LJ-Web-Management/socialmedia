@@ -76,6 +76,10 @@ Score = views against the brand's own normal on that platform (1.00 = average), 
 | X261224-li | experiment | image / redacted | 1 | 0 | - | - |
 | L10 | testing | text / story-lesson | 0 | 0 | - | - |
 | X261225-li | experiment | image / pictogram | 1 | 0 | - | - |
+| X261225-ig-ict | experiment | ladder.js | 1 | 0 | - | - |
+| X261225-ig-cei | experiment | elevator.js | 1 | 0 | - | - |
+| X261225-ig-ai-skills | experiment | sheet.js | 1 | 0 | - | - |
+| X261225-ig-lj | experiment | calendar.js | 1 | 0 | - | - |
 
 ## Status changes suggested
 
