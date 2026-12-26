@@ -298,3 +298,7 @@ date,brand,platform,topic,status,post_id_or_url,notes,format
 2026-12-25,cei,youtube,day-2-elevator-technician,posted,https://www.youtube.com/watch?v=7uAthqnnpGE,experiment; Day 2 of ...,X261225-ig-cei
 2026-12-25,ai-skills,youtube,day-2-spreadsheet-formula,posted,https://www.youtube.com/watch?v=nP-SOpd8USg,experiment; Day 2 of ...,X261225-ig-ai-skills
 2026-12-25,lj,youtube,day-2-rescheduling,posted,https://www.youtube.com/watch?v=HMGj0zgr1KE,experiment; Day 2 of ...,X261225-ig-lj
+2026-12-26,ict,linkedin,temp-workers-who-trains-them,posted,urn:li:share:7542645903761793024,experiment; Who trains the temp? Fill this in before the first shift,X261226-li
+2026-12-26,cei,linkedin,interview-know-the-job,posted,urn:li:ugcPost:7542645958803763200,What do you know about this job?,T01
+2026-12-26,ai-skills,linkedin,leaders-use-ai-more-than-staff,posted,urn:li:share:7542645969180454912,Leaders use AI at work more often than the people they lead,I01
+2026-12-26,lj,linkedin,technician-on-the-way-texts,posted,urn:li:ugcPost:7542646025887346688,Where's my technician?,T01

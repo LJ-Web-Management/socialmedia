@@ -732,6 +732,16 @@
       "kind": "image",
       "style": "pictogram",
       "idea": "First pictogram: 100 dots, 21 coloured, so a survey share is seen as people-sized units instead of bars."
+    },
+    {
+      "id": "X261226-li",
+      "status": "experiment",
+      "platform": "linkedin",
+      "added": "2026-12-26",
+      "window": null,
+      "idea": "First filled-in template: a six-line handover form with example answers, and the blank version in the post to copy.",
+      "kind": "image",
+      "style": "template"
     }
   ],
   "backlog": [
