@@ -1,0 +1,36 @@
+{
+ "brand": "lj",
+ "bank_id": "X261225-ig-lj",
+ "day": 2,
+ "series": "finding things *to automate*",
+ "design": "calendar.js",
+ "found": "Found one: *rescheduling*",
+ "lost": "All that texting to *move one visit*",
+ "after": "Let them *pick a new time.*",
+ "bg": "#FFD84D",
+ "ac": "#B0231A",
+ "cta": "What should we *automate next?*",
+ "music": "marimba",
+ "say": [
+  [
+   0.1,
+   "Day two of finding things to automate."
+  ],
+  [
+   2.4,
+   "Found one: rescheduling."
+  ],
+  [
+   4.7,
+   "All that texting to move one visit."
+  ],
+  [
+   7.1,
+   "Let them pick a new time."
+  ],
+  [
+   9.6,
+   "What should we automate next?"
+  ]
+ ]
+}

@@ -1,0 +1,37 @@
+{
+ "brand": "cei",
+ "bank_id": "X261225-ig-cei",
+ "day": 2,
+ "series": "exploring *different careers*",
+ "design": "elevator.js",
+ "job": "Today: *elevator* technician",
+ "pay": "Median pay: *$109,910* a year",
+ "src": "US Bureau of Labor Statistics, May 2025",
+ "train": "*4-year* apprenticeship, often a *license*",
+ "bg": "#F3C9A5",
+ "ac": "#A8330F",
+ "cta": "Which career should we *explore next?*",
+ "music": "synthwave",
+ "say": [
+  [
+   0.1,
+   "Day two of exploring different careers."
+  ],
+  [
+   2.4,
+   "Today: elevator technician."
+  ],
+  [
+   4.65,
+   "About a hundred and ten thousand a year."
+  ],
+  [
+   7.3,
+   "A four-year apprenticeship, often a license."
+  ],
+  [
+   10.1,
+   "Which career should we explore next?"
+  ]
+ ]
+}

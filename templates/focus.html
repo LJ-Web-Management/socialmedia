@@ -94,7 +94,7 @@ window.REEL = (() => {
     const intro = t < IN; $('#intro').style.visibility = intro ? 'visible' : 'hidden';
     if (intro) {   // the number lands; from day 2 on it rolls over from yesterday's
       const p = day > 1 ? H.inOut(P(t, .15, .5)) : 1;
-      H.set($('#intro .n0'), {y: -640 * p}); H.set($('#intro .n1'), {y: 640 * (1 - p), s: day > 1 ? 1 : 1 + .06 * (1 - H.out(P(t, 0, .35)))});
+      H.set($('#intro .n0'), {y: -640 * p}); H.set($('#intro .n1'), {o: p > 0 ? 1 : 0, y: 640 * (1 - p), s: day > 1 ? 1 : 1 + .06 * (1 - H.out(P(t, 0, .35)))});
     }
     t = Math.max(0, t - IN);
     const end = t >= D().dur;

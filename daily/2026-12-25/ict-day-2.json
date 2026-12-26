@@ -1,0 +1,37 @@
+{
+ "brand": "ict",
+ "bank_id": "X261225-ig-ict",
+ "day": 2,
+ "series": "finding *training gaps*",
+ "design": "ladder.js",
+ "found": "Found one: *the ladder*",
+ "ask": "Who was shown the *right angle?*",
+ "after": "*1 foot out* for every *4 feet up*",
+ "bg": "#12406B",
+ "fg": "#FFFFFF",
+ "ac": "#FFC61A",
+ "cta": "Which gap should we *find next?*",
+ "music": "strings",
+ "say": [
+  [
+   0.1,
+   "Day two of finding training gaps."
+  ],
+  [
+   2.4,
+   "Found one: the ladder."
+  ],
+  [
+   4.7,
+   "Who was shown the right angle?"
+  ],
+  [
+   7.1,
+   "One foot out, for every four feet up."
+  ],
+  [
+   10,
+   "Which gap should we find next?"
+  ]
+ ]
+}

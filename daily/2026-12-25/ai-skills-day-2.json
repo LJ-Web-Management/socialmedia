@@ -1,0 +1,58 @@
+{
+ "brand": "ai-skills",
+ "bank_id": "X261225-ig-ai-skills",
+ "day": 2,
+ "series": "handing work *to AI*",
+ "design": "sheet.js",
+ "found": "Today: the *spreadsheet* formula",
+ "ask": "Ask AI: “*Add up* only the *paid* ones”",
+ "after": "Then *check it* by hand.",
+ "rows": [
+  [
+   120,
+   "Paid"
+  ],
+  [
+   80,
+   "Open"
+  ],
+  [
+   200,
+   "Paid"
+  ],
+  [
+   50,
+   "Open"
+  ],
+  [
+   100,
+   "Paid"
+  ]
+ ],
+ "bg": "#BDEFD0",
+ "ac": "#0A6B4A",
+ "cta": "What should AI *try next?*",
+ "music": "funk",
+ "say": [
+  [
+   0.1,
+   "Day two of handing work to A.I."
+  ],
+  [
+   2.4,
+   "Today: the spreadsheet formula."
+  ],
+  [
+   4.7,
+   "Ask it: add up only the paid ones."
+  ],
+  [
+   7.5,
+   "Then check a few rows by hand."
+  ],
+  [
+   10,
+   "What should A.I. try next?"
+  ]
+ ]
+}
