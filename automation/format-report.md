@@ -50,10 +50,10 @@ Score = views against the brand's own normal on that platform (1.00 = average), 
 | X261225-ig-ict-car | experiment | carousel | 1 | 0 | - | - | - |
 | X261225-ig-lj-car | experiment | carousel | 1 | 0 | - | - | - |
 | X261225-yt | experiment | job-ad.js | 1 | 0 | - | - | - |
-| X261225-ig-ict | experiment | ladder.js | 2 | 0 | - | - | - |
-| X261225-ig-cei | experiment | elevator.js | 2 | 0 | - | - | - |
-| X261225-ig-ai-skills | experiment | sheet.js | 2 | 0 | - | - | - |
-| X261225-ig-lj | experiment | calendar.js | 2 | 0 | - | - | - |
+| X261225-ig-ict | experiment | ladder.js | 3 | 0 | - | - | - |
+| X261225-ig-cei | experiment | elevator.js | 3 | 0 | - | - | - |
+| X261225-ig-ai-skills | experiment | sheet.js | 3 | 0 | - | - | - |
+| X261225-ig-lj | experiment | calendar.js | 3 | 0 | - | - | - |
 
 ## Linkedin formats
 
