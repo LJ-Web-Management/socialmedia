@@ -523,6 +523,15 @@
       "window": null,
       "idea": "Myth-then-fact carousel: the myth alone on a dark slide, the fact on the next light one, ending on 'Which one fooled you?'.",
       "kind": "carousel"
+    },
+    {
+      "id": "X261226-yt",
+      "status": "experiment",
+      "platform": "youtube",
+      "added": "2026-12-26",
+      "window": null,
+      "idea": "First pair of glasses: a question over two empty glasses, they fill to two real survey shares, then the lower one rises to match.",
+      "design": "glasses.js"
     }
   ],
   "linkedin": [
