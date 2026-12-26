@@ -469,6 +469,42 @@
       "window": null,
       "design": "job-ad.js",
       "idea": "First job ad: six lines on a page, every 'preferred' and 'a plus' drops off, two real musts are left, and the viewer is asked again."
+    },
+    {
+      "id": "X261225-ig-ict",
+      "status": "experiment",
+      "platform": "instagram",
+      "added": "2026-12-25",
+      "window": null,
+      "idea": "First ladder: it leans far too flat, then its foot slides in until it stands at the 4 up, 1 out angle, which is then measured on screen.",
+      "design": "ladder.js"
+    },
+    {
+      "id": "X261225-ig-cei",
+      "status": "experiment",
+      "platform": "instagram",
+      "added": "2026-12-25",
+      "window": null,
+      "idea": "First elevator: the doors close and reopen, and each floor holds one answer about the job (what, pay, how to get in).",
+      "design": "elevator.js"
+    },
+    {
+      "id": "X261225-ig-ai-skills",
+      "status": "experiment",
+      "platform": "instagram",
+      "added": "2026-12-25",
+      "window": null,
+      "idea": "First spreadsheet: a total shows an error, the paid rows light up one by one and the right sum lands.",
+      "design": "sheet.js"
+    },
+    {
+      "id": "X261225-ig-lj",
+      "status": "experiment",
+      "platform": "instagram",
+      "added": "2026-12-25",
+      "window": null,
+      "idea": "First calendar: one visit hops from day to day with a question mark, then settles with a check when the customer picks.",
+      "design": "calendar.js"
     }
   ],
   "linkedin": [
@@ -696,42 +732,6 @@
       "kind": "image",
       "style": "pictogram",
       "idea": "First pictogram: 100 dots, 21 coloured, so a survey share is seen as people-sized units instead of bars."
-    },
-    {
-      "id": "X261225-ig-ict",
-      "status": "experiment",
-      "platform": "linkedin",
-      "added": "2026-12-25",
-      "window": null,
-      "idea": "First ladder: it leans far too flat, then its foot slides in until it stands at the 4 up, 1 out angle, which is then measured on screen.",
-      "design": "ladder.js"
-    },
-    {
-      "id": "X261225-ig-cei",
-      "status": "experiment",
-      "platform": "linkedin",
-      "added": "2026-12-25",
-      "window": null,
-      "idea": "First elevator: the doors close and reopen, and each floor holds one answer about the job (what, pay, how to get in).",
-      "design": "elevator.js"
-    },
-    {
-      "id": "X261225-ig-ai-skills",
-      "status": "experiment",
-      "platform": "linkedin",
-      "added": "2026-12-25",
-      "window": null,
-      "idea": "First spreadsheet: a total shows an error, the paid rows light up one by one and the right sum lands.",
-      "design": "sheet.js"
-    },
-    {
-      "id": "X261225-ig-lj",
-      "status": "experiment",
-      "platform": "linkedin",
-      "added": "2026-12-25",
-      "window": null,
-      "idea": "First calendar: one visit hops from day to day with a question mark, then settles with a check when the customer picks.",
-      "design": "calendar.js"
     }
   ],
   "backlog": [
