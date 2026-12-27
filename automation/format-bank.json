@@ -769,6 +769,42 @@
       "idea": "First filled-in template: a six-line handover form with example answers, and the blank version in the post to copy.",
       "kind": "image",
       "style": "template"
+    },
+    {
+      "id": "X261226-ig-ict",
+      "status": "experiment",
+      "platform": "linkedin",
+      "added": "2026-12-26",
+      "window": null,
+      "idea": "First eyelids: boxes hide an eyewash station, then the screen shuts like the viewer's own eyes for the question, and opens on a clear station with the water running.",
+      "design": "eyewash.js"
+    },
+    {
+      "id": "X261226-ig-cei",
+      "status": "experiment",
+      "platform": "linkedin",
+      "added": "2026-12-26",
+      "window": null,
+      "idea": "First typing machine: a court reporter's machine keeps typing and its paper rolls up, each stretch holding one answer about the job.",
+      "design": "steno.js"
+    },
+    {
+      "id": "X261226-ig-ai-skills",
+      "status": "experiment",
+      "platform": "linkedin",
+      "added": "2026-12-26",
+      "window": null,
+      "idea": "First page cut up: one long page of notes splits into five strips and each becomes a numbered slide.",
+      "design": "slides.js"
+    },
+    {
+      "id": "X261226-ig-lj",
+      "status": "experiment",
+      "platform": "linkedin",
+      "added": "2026-12-26",
+      "window": null,
+      "idea": "First paper roll: it unwinds to the bare tube, then is full again because the order sent itself.",
+      "design": "roll.js"
     }
   ],
   "backlog": [
