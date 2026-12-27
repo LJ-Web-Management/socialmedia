@@ -1,0 +1,31 @@
+{
+ "brand": "lj",
+ "bank_id": "X261227-yt",
+ "design": "service-tag.js",
+ "hook": "Who remembers *this date?*",
+ "mid": "Not *your customer*",
+ "after": "Let a reminder *ask them*",
+ "bg": "#C93F1D",
+ "fg": "#FFFFFF",
+ "ac": "#FFE37A",
+ "cta": "Book a free consultation",
+ "music": "synthwave",
+ "say": [
+  [
+   0.1,
+   "Next service, due this month. Who remembers?"
+  ],
+  [
+   3.2,
+   "Probably not your customer."
+  ],
+  [
+   5.6,
+   "So let a reminder ask them."
+  ],
+  [
+   8.3,
+   "Book a free consultation."
+  ]
+ ]
+}

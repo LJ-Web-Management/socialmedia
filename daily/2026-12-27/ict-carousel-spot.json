@@ -1,0 +1,34 @@
+{
+ "brand": "ict",
+ "bank_id": "X261227-ig-ict-car",
+ "pages": [
+  {
+   "html": "ict-spot.html",
+   "slide": 1
+  },
+  {
+   "html": "ict-spot.html",
+   "slide": 2
+  },
+  {
+   "html": "ict-spot.html",
+   "slide": 3
+  },
+  {
+   "html": "ict-spot.html",
+   "slide": 4
+  },
+  {
+   "html": "ict-spot.html",
+   "slide": 5
+  },
+  {
+   "html": "ict-spot.html",
+   "slide": 6
+  },
+  {
+   "html": "ict-spot.html",
+   "slide": 7
+  }
+ ]
+}

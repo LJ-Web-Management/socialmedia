@@ -1,0 +1,26 @@
+{
+ "brand": "lj",
+ "bank_id": "I04",
+ "pages": [
+  {
+   "html": "lj-due.html",
+   "slide": 1
+  },
+  {
+   "html": "lj-due.html",
+   "slide": 2
+  },
+  {
+   "html": "lj-due.html",
+   "slide": 3
+  },
+  {
+   "html": "lj-due.html",
+   "slide": 4
+  },
+  {
+   "html": "lj-due.html",
+   "slide": 5
+  }
+ ]
+}

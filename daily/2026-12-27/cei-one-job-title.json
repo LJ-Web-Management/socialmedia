@@ -1,0 +1,26 @@
+{
+ "brand": "cei",
+ "bank_id": "F04",
+ "design": "switch",
+ "before": "Applying to *everything?*",
+ "after": "Pick *one job title*",
+ "bg": "#17443A",
+ "fg": "#FFFFFF",
+ "ac": "#FFA98F",
+ "cta": "Free Career Match Quiz",
+ "music": "strings",
+ "say": [
+  [
+   0.1,
+   "Applying to everything?"
+  ],
+  [
+   2.8,
+   "Pick one job title, and aim at it."
+  ],
+  [
+   6.1,
+   "Take the free Career Match Quiz."
+  ]
+ ]
+}

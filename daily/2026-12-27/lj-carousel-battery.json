@@ -1,0 +1,34 @@
+{
+ "brand": "lj",
+ "bank_id": "X261227-ig-lj-car",
+ "pages": [
+  {
+   "html": "lj-battery.html",
+   "slide": 1
+  },
+  {
+   "html": "lj-battery.html",
+   "slide": 2
+  },
+  {
+   "html": "lj-battery.html",
+   "slide": 3
+  },
+  {
+   "html": "lj-battery.html",
+   "slide": 4
+  },
+  {
+   "html": "lj-battery.html",
+   "slide": 5
+  },
+  {
+   "html": "lj-battery.html",
+   "slide": 6
+  },
+  {
+   "html": "lj-battery.html",
+   "slide": 7
+  }
+ ]
+}

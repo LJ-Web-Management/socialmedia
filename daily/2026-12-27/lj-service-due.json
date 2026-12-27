@@ -1,0 +1,27 @@
+{
+ "brand": "lj",
+ "bank_id": "F05",
+ "design": "swap",
+ "lead": "Next year's service?",
+ "wrong": "Maybe",
+ "right": "Booked",
+ "bg": "#24124D",
+ "fg": "#FFFFFF",
+ "ac": "#FFB34D",
+ "cta": "Book a free consultation",
+ "music": "marimba",
+ "say": [
+  [
+   0.1,
+   "Next year's service? Maybe they'll call."
+  ],
+  [
+   2.8,
+   "Or, it's already booked."
+  ],
+  [
+   5.95,
+   "Book a free consultation."
+  ]
+ ]
+}
