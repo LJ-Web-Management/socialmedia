@@ -157,11 +157,11 @@ def pick(today):
     sc, _ = scores(bank, today)
     log = load_log()
     yday = {(r["brand"], r["platform"]): r.get("format") for r in log
-            if r["date"] == str(today - timedelta(days=1)) and not r["topic"].startswith(("day-", "carousel-", "extra-"))}
+            if r["date"] == str(today - timedelta(days=1)) and not r["topic"].startswith(("day-", "carousel-", "extra-", "bobby-"))}
     rng = random.Random(str(today))
     plan = {b: {} for b in BRANDS}
     for group, plat in (("reel", "instagram"), ("linkedin", "linkedin")):
-        pool = [e for e in bank[group] if e["status"] in LIVE and in_window(e, today) and e.get("kind") not in ("carousel", "story")]
+        pool = [e for e in bank[group] if e["status"] in LIVE and in_window(e, today) and e.get("kind") not in ("carousel", "story", "bobby")]
         taken, styles_today = set(), defaultdict(int)
         for b in BRANDS:
             def weight(e):

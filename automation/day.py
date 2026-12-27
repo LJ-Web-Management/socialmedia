@@ -9,7 +9,7 @@
 RESULTS.json: a list of
   {"brand", "platform", "topic", "format", "status": "posted" | "error: ...", "id", "hook", "notes",
    "fact": "<facts.json id, if used>", "new": {"idea": "...", "design" or "kind"/"style": ...}}   # new = an experiment
-Topic of a series post: day-<N>-<slug>; of an Instagram carousel: carousel-<slug>; of a post Hasan asked for on top: extra-<slug>. DAY defaults to today in Chicago.
+Topic of a series post: day-<N>-<slug>; of LJ's daily Bobby ad: bobby-<slug>; of an Instagram carousel: carousel-<slug>; of a post Hasan asked for on top: extra-<slug>. DAY defaults to today in Chicago.
 """
 import csv, json, os, subprocess, sys, tempfile, time, urllib.request
 from collections import defaultdict
@@ -19,6 +19,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import bobby
 import optimize as o
 import story
 
@@ -30,7 +31,7 @@ FACTS, CAL = ROOT / "automation/facts.json", ROOT / "automation/calendar.md"
 PLATS = ("linkedin", "instagram", "youtube")
 NOW = datetime.now(ZoneInfo("America/Chicago"))
 SERIES_START = "2026-12-24"   # "Day N of ..." challenge; the four Day 1 clips of 2026-12-23 were a trial and do not count
-series = lambda r: next((k for k in ("day", "carousel", "extra") if r["topic"].startswith(k + "-")), "main")   # one post of each kind per brand, platform and day
+series = lambda r: next((k for k in ("day", "carousel", "extra", "bobby") if r["topic"].startswith(k + "-")), "main")   # one post of each kind per brand, platform and day
 
 
 def git(*a, check=True):
@@ -97,11 +98,15 @@ def start(day):
     due = (["cei", "ai-skills"], ["ict", "lj"])[day.toordinal() % 2]   # carousels: two brands a day, taking turns
     car = [b for b in due if (b, "instagram", "carousel") not in done]
     ser = [f"{b}/{p}" for b in o.BRANDS for p in PLATS if (b, p, "day") not in done]
+    bob = [f"lj/{p}" for p in PLATS if ("lj", p, "bobby") not in done]
     evening = NOW.hour >= 16 or day != NOW.date()
     print(f"# {day} {day:%A}\nTODO main: {', '.join(main) or 'done'}\nTODO carousel (Instagram): {', '.join(car) or 'done'}\nTODO series: "
-          + ((", ".join(ser) or "done") if evening else "not now, the evening run does it"))
-    if not main and not car and (not ser or not evening):
+          + ((", ".join(ser) or "done") if evening else "not now, the evening run does it")
+          + "\nTODO Bobby ad: " + ((", ".join(bob) or "done") if evening else "not now, the evening run does it"))
+    if not main and not car and (not (ser or bob) or not evening):
         return print("Nothing to post. Stop here.")
+    if bob and evening:
+        print("\n## Bobby ad today (LJ only; see The Bobby ad)\n" + json.dumps(bobby.turn(day), indent=1, ensure_ascii=False))
     if main:
         print(f"\nMeasure posts dated {day - timedelta(days=7)} to {day - timedelta(days=3)}"
               + ("\nMONDAY: also do automation/weekly-review.md" if day.weekday() == 0 else ""))

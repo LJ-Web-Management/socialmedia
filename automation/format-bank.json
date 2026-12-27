@@ -532,6 +532,14 @@
       "window": null,
       "idea": "First pair of glasses: a question over two empty glasses, they fill to two real survey shares, then the lower one rises to match.",
       "design": "glasses.js"
+    },
+    {
+      "id": "B01",
+      "kind": "bobby",
+      "status": "active",
+      "added": "2026-12-26",
+      "window": null,
+      "idea": "Daily LJ ad: Bobby, a business owner customers can't find online, then the $49 demo website. bobby.py learns which angle works."
     }
   ],
   "linkedin": [

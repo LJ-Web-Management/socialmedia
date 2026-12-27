@@ -14,6 +14,8 @@ Do this in the main run, after the metrics are in and before planning.
    Then the story videos: `python3 automation/story.py report` and `python3 automation/story.py evolve <today>`. Where it says a lever has room, add one new value to
    `story-bank.json` that differs in kind, built on what the best stories share. Read the scripts in `stories.csv` too: the subject may matter more than the levers. If `T01` was
    retired by the review, story videos do worse than coded ones: they stop by themselves, so tell Hasan, with the numbers.
+   Then the Bobby ad: `python3 automation/bobby.py report`. Once an angle or telling has 5 or more posts and is clearly the weakest, set it to `retired` in `bobby-bank.json` and add one
+   new idea in its place. Hasan asked for this ad, so a weak score changes the script, never stops the ad.
 4. **Restock facts.** `automation/facts.json` needs at least 2 unused facts per brand. Find real data with web search and open the
    page before using it. Prefer government statistics, central banks, large polls and standards bodies over vendor blogs.
    Copy digits exactly and fill in every field the existing entries have, including `checked` (today) and `used` (empty).

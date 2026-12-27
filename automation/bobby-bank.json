@@ -1,0 +1,53 @@
+{
+ "about": "What the daily Bobby ad can vary. bobby.py picks one value per lever and favours what gets views.",
+ "levers": {
+  "angle": {
+   "cant-be-found": {
+    "status": "live",
+    "how": "Customers search online and he is not there, so the leads dry up."
+   },
+   "phone-went-quiet": {
+    "status": "live",
+    "how": "Show the silence: a phone that used to ring all day."
+   },
+   "word-of-mouth-fades": {
+    "status": "live",
+    "how": "His regulars always sent people. Now even a friend's referral looks him up first and finds nothing."
+   },
+   "newer-shop-shows-up": {
+    "status": "live",
+    "how": "Someone newer gets the call, only because they have a website. Never name or mock a real business."
+   },
+   "old-website": {
+    "status": "live",
+    "how": "He has a website, but it is ancient and unreadable on a phone, so people leave."
+   },
+   "see-before-you-buy": {
+    "status": "live",
+    "how": "He puts it off because he fears paying for something he hasn't seen. The demo shows him first."
+   }
+  },
+  "telling": {
+   "meet-bobby": {
+    "status": "live",
+    "how": "Straight introduction: \"This is Bobby.\" Then the trouble, then the offer."
+   },
+   "customer-view": {
+    "status": "live",
+    "how": "From the customer's side: someone has a leaking roof, takes out a phone and searches. Bobby is the one they never see."
+   },
+   "then-and-now": {
+    "status": "live",
+    "how": "Two moments: Bobby's shop back then, and today."
+   },
+   "one-object": {
+    "status": "live",
+    "how": "Tell it all with one object that changes (his phone, his van, the sign on his shop, the yellow pages)."
+   },
+   "question": {
+    "status": "live",
+    "how": "Open with a question to the owner watching: could a customer find you right now? Then Bobby."
+   }
+  }
+ }
+}

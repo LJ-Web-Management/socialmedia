@@ -8,7 +8,7 @@ Two runs a day use this file. `python3 automation/day.py start` says which posts
 | Run | Posts |
 |---|---|
 | Main (late morning) | per brand: 1 LinkedIn post, 1 Instagram Reel, and the same Reel as a YouTube Short. For two brands, taking turns: 1 Instagram carousel. **Two brands a day, in turn, each post a Higgsfield story video instead** (see Story videos) |
-| Evening | per brand: the next episode of its "Day N of ..." challenge, the same Reel on Instagram, LinkedIn and YouTube |
+| Evening | per brand: the next episode of its "Day N of ..." challenge, the same Reel on Instagram, LinkedIn and YouTube. Plus, for lj only, the daily Bobby ad on all three |
 
 ## What good looks like
 
@@ -76,6 +76,24 @@ or shows no number). Do what it prints: it names the brands that get a video and
 
 `story.py` picks the recipe from what earned views before. Do not override it because of a hunch.
 
+## The Bobby ad (lj, every evening)
+
+Hasan asked on 2026-12-26 for a separate daily LJ post: "This is Bobby. He's been in business 43 years, but the leads are drying up because customers can't find him online. Get a
+$49 demo and stop losing leads." Same video on Instagram, LinkedIn and YouTube. This one IS an ad: the no-pitch and no-price rules do not apply to it, all others do.
+
+- `start` prints today's angle, telling, and `make_with`. Write a new script from them, 25 to 40 words, with a new hook and a new visual idea every day. Never reuse one of `last_scripts`.
+- Always: Bobby, his trouble being found, then the offer. Up to 14 seconds. Bobby is a drawn character, a roofer: use `BOBBY.svg({mood})` from `templates/bobby.js` so people recognize him.
+  Never give him a cap, overalls or only a moustache: that looks like a well-known game character.
+- **Offer facts** (ljwebmanagement.com/websites/, read 2026-12-26; read it again on Mondays, and if the offer changed, follow the page and tell Hasan). $49 gets a real working site with the owner's own
+  name, logo, colours and information, online for 30 days. It counts toward the $499 total to keep the site. Hosting and a domain are extra. The demo itself does NOT show in Google and its forms do
+  not collect leads. So never say or show that the demo brings leads, ranks or gets him found. Say "stop losing leads, start with a $49 demo". Show "$499 total to keep" on screen with
+  the price, and put the 30 days, the $499 and the hosting in every caption.
+- Bobby is made up. Never call him a customer, never give him a result or a quote as a review, never promise leads, and say "Bobby is a made-up example" in every caption.
+- `make_with: code`: spec `daily/<today>/lj-bobby-<slug>.json` with `"bank_id": "B01"`, coded like any Reel (no `day` or `series`). Example: `daily/2026-12-26/lj-bobby-not-found.json`.
+- `make_with: higgsfield`: at most once in 7 days, Hasan's limit. Use it only if `story.py credits` says `ok` (no "low", "out" or "unknown" line), with the angle that has done best in `bobby.py report`.
+  Make it as in Story videos steps 2 to 5 (a presenter tells Bobby's story; one attempt, at most 20 credits). If anything goes wrong, make the coded one instead.
+- Post after the challenge episodes, log with topic `bobby-<slug>` and format `B01`, then `python3 automation/bobby.py add FILE` once and push `automation`.
+
 ## Facts and safety
 
 - About the brands, use only the facts below. Never invent customers, testimonials, results, prices or certifications.
@@ -110,7 +128,7 @@ prompt, what to check.
 
 **lj, LJ Web Management** (ljwebmanagement.com). Custom automation connecting the tools a business already uses (CRM, email, scheduling, field
 service): lead follow-up, reminders, billing, reviews, onboarding, HR, compliance, reporting. Small and mid-size businesses in 57 industries.
-CTA: book a free consultation; ROI calculator; AI Readiness Assessment. Challenge: **"Day N of finding things to automate"**, one
+Ready-made websites with a $49 demo (see The Bobby ad). CTA: book a free consultation; ROI calculator; AI Readiness Assessment. Challenge: **"Day N of finding things to automate"**, one
 everyday job per episode and what runs it instead.
 
 ## Accounts (Windsor.ai for Social Media)

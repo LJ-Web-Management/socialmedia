@@ -1,0 +1,15 @@
+{
+ "brand": "lj",
+ "bank_id": "B01",
+ "design": "bobby-not-found.js",
+ "meet": "This is *Bobby.* 43 years in business.",
+ "quiet": "But the leads are *drying up.*",
+ "search": "Customers *can’t find him* online.",
+ "offer": "See *your* website live for *$49*",
+ "terms": "30-day demo. $499 total to keep.",
+ "bg": "#CDE7F7",
+ "ac": "#B3321A",
+ "cta": "Stop losing leads. Start with a *$49 demo.*",
+ "music": "funk",
+ "say": [[0.1, "This is Bobby. Forty-three years in business."], [3.2, "But the leads are drying up."], [5.4, "Customers can't find him online."], [8.2, "See your own website live, for forty-nine dollars."], [11.55, "Stop losing leads. Start with a demo."]]
+}
