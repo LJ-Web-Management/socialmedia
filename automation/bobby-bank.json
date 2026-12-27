@@ -28,25 +28,25 @@
    }
   },
   "telling": {
-   "meet-bobby": {
+   "meet-the-owner": {
     "status": "live",
-    "how": "Straight introduction: \"This is Bobby.\" Then the trouble, then the offer."
+    "how": "Straight introduction: \"This is [name].\" Then the trouble, then the offer."
    },
    "customer-view": {
     "status": "live",
-    "how": "From the customer's side: someone has a leaking roof, takes out a phone and searches. Bobby is the one they never see."
+    "how": "From the customer's side: someone needs the job done, takes out a phone and searches. This owner is the one they never see."
    },
    "then-and-now": {
     "status": "live",
-    "how": "Two moments: Bobby's shop back then, and today."
+    "how": "Two moments: the shop back then, and today."
    },
    "one-object": {
     "status": "live",
-    "how": "Tell it all with one object that changes (his phone, his van, the sign on his shop, the yellow pages)."
+    "how": "Tell it all with one object that changes (a phone, a van, a shop sign, an appointment book)."
    },
    "question": {
     "status": "live",
-    "how": "Open with a question to the owner watching: could a customer find you right now? Then Bobby."
+    "how": "Open with a question to the owner watching: could a customer find you right now? Then the owner's story."
    }
   }
  }

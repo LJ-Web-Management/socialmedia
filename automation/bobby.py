@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""LJ Web Management's daily "Bobby" ad: a business owner customers can't find online, then the $49 demo website. Hasan asked for it on 2026-12-26.
+"""LJ Web Management's daily "Bobby" ad: a made-up business owner customers can't find online, then the $49 demo website. Hasan asked for it on
+2026-12-26, and on 2026-12-27 for a new person, trade and story each day ("switch it up, keep the story new"). Bobby the roofer was only the first.
 
-  bobby.py turn [DAY]     today's angle and telling, whether it is coded or a Higgsfield video, and the last scripts (do not repeat them)
-  bobby.py add FILE.json  after posting: {"angle","telling","made_with": "code"|"higgsfield","hook","script"} -> bobby.csv
+  bobby.py turn [DAY]     today's angle and telling, whether it is coded or a Higgsfield video, and the people, trades and scripts already used (do not repeat them)
+  bobby.py add FILE.json  after posting: {"person","trade","angle","telling","made_with": "code"|"higgsfield","hook","script"} -> bobby.csv
   bobby.py report         what each angle and telling has earned so far
 
 It learns like story.py: a post's views against LJ's own normal on each platform, averaged, then a random draw from what each value
@@ -22,7 +23,7 @@ import story
 HERE = Path(__file__).resolve().parent
 BANK, MADE = HERE / "bobby-bank.json", HERE / "bobby.csv"
 FID, LEVERS = "B01", ("angle", "telling")
-FIELDS = ["date", *LEVERS, "made_with", "hook", "script"]
+FIELDS = ["date", "person", "trade", *LEVERS, "made_with", "hook", "script"]
 bank = lambda: json.loads(BANK.read_text())["levers"]
 
 
@@ -58,7 +59,7 @@ def turn(day):
         free = [v for v in live if v not in {m[lv] for m in rows[-2:]}] or live
         pick[lv] = max(free, key=lambda v: rng.gauss(*story.belief(per[(lv, v)])))
     return {**pick, "how": {lv: b[lv][v]["how"] for lv, v in pick.items()}, "make_with": "higgsfield" if higgsfield(day, rows) else "code",
-            "last_scripts": [m["script"] for m in rows[-10:]]}
+            "used_people": [m["person"] for m in rows[-60:]], "used_trades": [m["trade"] for m in rows[-30:]], "last_scripts": [m["script"] for m in rows[-15:]]}
 
 
 def report(day):
@@ -74,6 +75,7 @@ def add(path):
     if any(x["date"] == str(day) for x in made()):
         return print("today's Bobby post is already recorded")
     assert m["made_with"] in ("code", "higgsfield") and all(m[lv] in bank()[lv] for lv in LEVERS), m
+    assert m.get("person") and m.get("trade") and m["script"] not in {x["script"] for x in made()}, "needs a person, a trade and a script not used before"
     new = not MADE.exists()
     with MADE.open("a", newline="") as f:
         w = csv.DictWriter(f, FIELDS, lineterminator="\n", extrasaction="ignore")
