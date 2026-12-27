@@ -813,6 +813,16 @@
       "window": null,
       "idea": "First paper roll: it unwinds to the bare tube, then is full again because the order sent itself.",
       "design": "roll.js"
+    },
+    {
+      "id": "X261227-li",
+      "status": "experiment",
+      "platform": "linkedin",
+      "added": "2026-12-27",
+      "window": null,
+      "idea": "First annotated message: a ready-to-send message with a margin note beside each line saying why it works.",
+      "kind": "image",
+      "design": "cei-annotated.html"
     }
   ],
   "backlog": [
