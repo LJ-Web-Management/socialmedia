@@ -84,10 +84,10 @@ Score = views against the brand's own normal on that platform (1.00 = average), 
 | L10 | testing | text / story-lesson | 0 | 0 | - | - |
 | X261225-li | experiment | image / pictogram | 1 | 0 | - | - |
 | X261226-li | experiment | image / template | 1 | 0 | - | - |
-| X261226-ig-ict | experiment | eyewash.js | 1 | 0 | - | - |
-| X261226-ig-cei | experiment | steno.js | 1 | 0 | - | - |
-| X261226-ig-ai-skills | experiment | slides.js | 1 | 0 | - | - |
-| X261226-ig-lj | experiment | roll.js | 1 | 0 | - | - |
+| X261226-ig-ict | experiment | eyewash.js | 2 | 0 | - | - |
+| X261226-ig-cei | experiment | steno.js | 2 | 0 | - | - |
+| X261226-ig-ai-skills | experiment | slides.js | 2 | 0 | - | - |
+| X261226-ig-lj | experiment | roll.js | 2 | 0 | - | - |
 
 ## Status changes suggested
 
