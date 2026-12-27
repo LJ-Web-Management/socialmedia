@@ -30,7 +30,7 @@ Score = views against the brand's own normal on that platform (1.00 = average), 
 | X261223-ig-cei | experiment | door | 1 | 1 | 1.0 | 1.0 | - |
 | R08 | retired | kinetic / myth-fact / bold | 4 | 4 | 0.99 | 0.93 | 1.07 |
 | F03 | testing | search | 2 | 2 | 0.99 | 0.99 | 1.0 |
-| F05 | testing | swap | 4 | 2 | 0.99 | 0.98 | 1.0 |
+| F05 | testing | swap | 5 | 2 | 0.99 | 0.98 | 1.0 |
 | X261221-ig | experiment | carousel / kinetic / problem-fix / dark | 1 | 1 | 0.98 | 0.98 | - |
 | R01 | retired | kinetic / problem-fix / light | 50 | 50 | 0.97 | 0.99 | 0.94 |
 | X261224-ig-ai-skills-car | experiment | carousel | 1 | 1 | 0.95 | 0.95 | - |
@@ -41,11 +41,11 @@ Score = views against the brand's own normal on that platform (1.00 = average), 
 | R04 | retired | kinetic / signs / light | 5 | 5 | 0.88 | 0.84 | 0.97 |
 | R05 | retired | kinetic / how-to / light | 4 | 4 | 0.88 | 0.89 | 0.93 |
 | X261219-ig | experiment | showcase | 1 | 1 | 0.87 | 0.87 | - |
-| F04 | testing | switch | 2 | 1 | 0.86 | 0.86 | - |
+| F04 | testing | switch | 3 | 1 | 0.86 | 0.86 | - |
 | X261222-ig | experiment | kinetic / question / winter | 1 | 1 | 0.83 | 0.83 | - |
 | S01 | retired | kinetic / problem-fix / winter | 8 | 8 | 0.8 | 0.89 | 0.78 |
 | X261224-ig-cei-car | experiment | carousel | 1 | 1 | 0.79 | 0.79 | - |
-| T01 | active | story | 17 | 3 | 0.63 | 0.72 | 0.83 |
+| T01 | active | story | 19 | 3 | 0.63 | 0.72 | 0.83 |
 | S02 | retired | kinetic / how-to / newyear | 0 | 0 | - | - | - |
 | X261225-ig-ict-car | experiment | carousel | 1 | 0 | - | - | - |
 | X261225-ig-lj-car | experiment | carousel | 1 | 0 | - | - | - |
@@ -58,6 +58,8 @@ Score = views against the brand's own normal on that platform (1.00 = average), 
 | X261226-ig-ai-skills-car | experiment | carousel | 1 | 0 | - | - | - |
 | X261226-yt | experiment | glasses.js | 1 | 0 | - | - | - |
 | B01 | active | bobby | 3 | 0 | - | - | - |
+| X261227-ig-ict-car | experiment | carousel | 1 | 0 | - | - | - |
+| X261227-ig-lj-car | experiment | carousel | 1 | 0 | - | - | - |
 
 ## Linkedin formats
 

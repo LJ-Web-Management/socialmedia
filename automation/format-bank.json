@@ -540,6 +540,24 @@
       "added": "2026-12-26",
       "window": null,
       "idea": "Daily LJ ad: Bobby, a business owner customers can't find online, then the $49 demo website. bobby.py learns which angle works."
+    },
+    {
+      "id": "X261227-ig-ict-car",
+      "status": "experiment",
+      "platform": "instagram",
+      "added": "2026-12-27",
+      "window": null,
+      "idea": "Spot-the-hazard game carousel: one drawn storeroom with five hazards, each slide zooms in on one and gives the fix.",
+      "kind": "carousel"
+    },
+    {
+      "id": "X261227-ig-lj-car",
+      "status": "experiment",
+      "platform": "instagram",
+      "added": "2026-12-27",
+      "window": null,
+      "idea": "Self-scoring carousel: a battery loses one bar per yes, ending on what your bars left mean.",
+      "kind": "carousel"
     }
   ],
   "linkedin": [
