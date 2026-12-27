@@ -89,6 +89,8 @@ $49 demo and stop losing leads." Same video on Instagram, LinkedIn and YouTube. 
   not collect leads. So never say or show that the demo brings leads, ranks or gets him found. Say "stop losing leads, start with a $49 demo". Show "$499 total to keep" on screen with
   the price, and put the 30 days, the $499 and the hosting in every caption.
 - Bobby is made up. Never call him a customer, never give him a result or a quote as a review, never promise leads, and say "Bobby is a made-up example" in every caption.
+- The LJ logo sits in the top right corner of every Bobby ad (Hasan, 2026-12-26). `"bank_id": "B01"` adds it by itself, and `story_finish.py` does on the Higgsfield version. Start the design's own text and objects
+  at y = 310 or lower, so nothing touches it.
 - `make_with: code`: spec `daily/<today>/lj-bobby-<slug>.json` with `"bank_id": "B01"`, coded like any Reel (no `day` or `series`). Example: `daily/2026-12-26/lj-bobby-not-found.json`.
 - `make_with: higgsfield`: at most once in 7 days, Hasan's limit. Use it only if `story.py credits` says `ok` (no "low", "out" or "unknown" line), with the angle that has done best in `bobby.py report`.
   Make it as in Story videos steps 2 to 5 (a presenter tells Bobby's story; one attempt, at most 20 credits). If anything goes wrong, make the coded one instead.

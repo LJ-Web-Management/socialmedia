@@ -3,7 +3,7 @@
 FOCUS.design({
   dur: 11.6, mood: 'soft', stops: [1.4, 4.2, 6.8, 10.4], cues: {tick: [5.6, 5.8, 6], whoosh: [8.1], ding: [8.7]},
   build(s, H) {
-    const l = (c, k) => `<p class="mid ${c}" style="top:270px"><span data-fit="800x340" data-max="124" style="display:block">${H.rich(k)}</span></p>`;
+    const l = (c, k) => `<p class="mid ${c}" style="top:315px"><span data-fit="800x330" data-max="124" style="display:block">${H.rich(k)}</span></p>`;
     const row = i => `<g class="rw"><rect x="250" y="${960 + i * 180}" width="580" height="150" rx="24" fill="#EEF2F7"/><rect x="280" y="${990 + i * 180}" width="90" height="90" rx="18" fill="#B9C5D4"/><rect x="400" y="${1000 + i * 180}" width="${[300, 240, 340][i]}" height="26" rx="13" fill="#7D8CA0"/><rect x="400" y="${1050 + i * 180}" width="${[380, 320, 260][i]}" height="18" rx="9" fill="#C3CDD9"/></g>`;
     return `<svg data-prop viewBox="0 0 1080 1920" width="1080" height="1920" style="position:absolute;inset:0">
       <g class="A"><g class="bob"></g></g>

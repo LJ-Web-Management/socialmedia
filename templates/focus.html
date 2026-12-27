@@ -46,6 +46,7 @@ em{font-style:normal;color:var(--ac)}
 #intro .n b{position:absolute;left:0;right:0;font-weight:800}
 #intro .w{position:absolute;top:250px;left:0;right:0;font-size:130px}
 #intro .o{position:absolute;top:1010px;left:140px;right:140px}
+#mark{position:absolute;right:140px;top:120px;height:150px;padding:12px 16px;border-radius:20px;background:rgba(255,255,255,.9);display:none;z-index:6}
 #end{background:#fff;color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:70px;visibility:hidden;padding:0 140px 160px;text-align:center}
 #end img{max-width:800px;object-fit:contain}
 #end img{height:190px;display:none}
@@ -56,7 +57,7 @@ body[data-brand="lj"] #end img.lj{display:block}
 </style>
 </head>
 <body>
-<div id="stage"></div><div id="day"></div>
+<div id="stage"></div><div id="day"></div><img id="mark" alt="">
 <div id="intro"><p class="w">Day</p><div class="n"><b class="n0" data-prop></b><b class="n1"></b></div><p class="o"><span data-fit="900x460" data-max="132" style="display:block"></span></p></div>
 <div id="end"><img class="lj" src="brand/lj-logo.png" alt=""><img class="cei" src="brand/cei-logo.png" alt=""><p class="name"></p><p class="cta" data-fit="900x420" data-max="104"></p></div>
 <script src="bobby.js"></script>
@@ -81,6 +82,7 @@ window.REEL = (() => {
     $('#stage').innerHTML = D().build(s, H);
     $('#day').textContent = s.day && !s.series ? 'Day ' + s.day : '';
     if (s.series) { IN = 2.3; day = s.day; if (!day) errors.push('series needs a day number'); $('#intro .n0').textContent = day > 1 ? day - 1 : ''; $('#intro .n1').textContent = day; $('#intro .o span').innerHTML = 'of ' + H.rich(s.series); }
+    if (s.bank_id === 'B01') { $('#mark').src = `brand/${s.brand}-logo.png`; $('#mark').style.display = 'block'; }   // Hasan wants the logo in the top right corner of every Bobby ad
     $('#end .name').textContent = s.brand_name; $('#end .cta').innerHTML = H.rich(s.cta);
     if (/undefined/.test($('#stage').textContent)) errors.push('a text key this design needs is missing from the spec');
     return errors;
@@ -103,6 +105,7 @@ window.REEL = (() => {
     t = Math.max(0, t - IN);
     const end = t >= D().dur;
     $('#end').style.visibility = end ? 'visible' : 'hidden';
+    $('#mark').style.visibility = end ? 'hidden' : 'visible';
     $('#stage').style.visibility = end || intro ? 'hidden' : 'visible'; $('#stage').style.opacity = end || intro ? 0 : 1; $('#intro').style.opacity = intro ? 1 : 0; $('#end').style.opacity = end ? 1 : 0; $('#day').style.visibility = end ? 'hidden' : 'visible';
     if (end) H.set($('#end .cta'), {s: .94 + .06 * H.out(P(t, D().dur, .3))}); else D().seek(t, H);
   }
