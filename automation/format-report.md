@@ -57,6 +57,7 @@ Score = views against the brand's own normal on that platform (1.00 = average), 
 | X261226-ig-cei-car | experiment | carousel | 1 | 0 | - | - | - |
 | X261226-ig-ai-skills-car | experiment | carousel | 1 | 0 | - | - | - |
 | X261226-yt | experiment | glasses.js | 1 | 0 | - | - | - |
+| B01 | active | bobby | 3 | 0 | - | - | - |
 
 ## Linkedin formats
 
