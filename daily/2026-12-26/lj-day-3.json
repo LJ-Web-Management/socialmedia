@@ -1,0 +1,36 @@
+{
+ "brand": "lj",
+ "bank_id": "X261226-ig-lj",
+ "day": 3,
+ "series": "finding things *to automate*",
+ "design": "roll.js",
+ "found": "Found one: *reordering supplies*",
+ "lost": "You only notice when it’s *gone.*",
+ "after": "Low stock? The *order sends itself.*",
+ "bg": "#F9B4CB",
+ "ac": "#8A0F45",
+ "cta": "What should we *automate next?*",
+ "music": "lofi",
+ "say": [
+  [
+   0.1,
+   "Day three of finding things to automate."
+  ],
+  [
+   2.4,
+   "Found one: reordering supplies."
+  ],
+  [
+   4.7,
+   "You only notice when it's gone."
+  ],
+  [
+   7.1,
+   "Low stock? The order sends itself."
+  ],
+  [
+   9.6,
+   "What should we automate next?"
+  ]
+ ]
+}

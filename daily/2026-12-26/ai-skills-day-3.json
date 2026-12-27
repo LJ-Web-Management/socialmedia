@@ -1,0 +1,36 @@
+{
+ "brand": "ai-skills",
+ "bank_id": "X261226-ig-ai-skills",
+ "day": 3,
+ "series": "handing work *to AI*",
+ "design": "slides.js",
+ "found": "Today: the *slide outline*",
+ "ask": "Ask AI: “Turn my notes into *5 slides,* one point each”",
+ "after": "Then *check* every fact.",
+ "bg": "#BFD9FF",
+ "ac": "#1D3FB8",
+ "cta": "What should AI *try next?*",
+ "music": "marimba",
+ "say": [
+  [
+   0.1,
+   "Day three of handing work to A.I."
+  ],
+  [
+   2.4,
+   "Today: the slide outline."
+  ],
+  [
+   4.6,
+   "Ask it: turn my notes into five slides, one point each."
+  ],
+  [
+   8.1,
+   "Then check every fact."
+  ],
+  [
+   10,
+   "What should A.I. try next?"
+  ]
+ ]
+}

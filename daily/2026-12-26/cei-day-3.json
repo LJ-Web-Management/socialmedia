@@ -1,0 +1,38 @@
+{
+ "brand": "cei",
+ "bank_id": "X261226-ig-cei",
+ "day": 3,
+ "series": "exploring *different careers*",
+ "design": "steno.js",
+ "job": "*Court reporter:* types every word in court",
+ "pay": "Median pay: *$72,420* a year",
+ "src": "US Bureau of Labor Statistics, May 2025",
+ "train": "*2 or 3 years* of training, often a *license*",
+ "bg": "#5A1230",
+ "fg": "#FFFFFF",
+ "ac": "#F0B93A",
+ "cta": "Which career should we *explore next?*",
+ "music": "funk",
+ "say": [
+  [
+   0.1,
+   "Day three of exploring different careers."
+  ],
+  [
+   2.4,
+   "Court reporter. Types every word."
+  ],
+  [
+   4.75,
+   "About seventy-two thousand a year."
+  ],
+  [
+   7.35,
+   "Two or three years of training, often a license."
+  ],
+  [
+   10.2,
+   "Which career should we explore next?"
+  ]
+ ]
+}
