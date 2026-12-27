@@ -558,6 +558,15 @@
       "window": null,
       "idea": "Self-scoring carousel: a battery loses one bar per yes, ending on what your bars left mean.",
       "kind": "carousel"
+    },
+    {
+      "id": "X261227-yt",
+      "status": "experiment",
+      "platform": "youtube",
+      "added": "2026-12-27",
+      "window": null,
+      "idea": "First swinging service tag: a due date nobody watches, then the tag turns over and the visit is booked.",
+      "design": "service-tag.js"
     }
   ],
   "linkedin": [

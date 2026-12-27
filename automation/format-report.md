@@ -41,11 +41,11 @@ Score = views against the brand's own normal on that platform (1.00 = average), 
 | R04 | retired | kinetic / signs / light | 5 | 5 | 0.88 | 0.84 | 0.97 |
 | R05 | retired | kinetic / how-to / light | 4 | 4 | 0.88 | 0.89 | 0.93 |
 | X261219-ig | experiment | showcase | 1 | 1 | 0.87 | 0.87 | - |
-| F04 | testing | switch | 3 | 1 | 0.86 | 0.86 | - |
+| F04 | testing | switch | 4 | 1 | 0.86 | 0.86 | - |
 | X261222-ig | experiment | kinetic / question / winter | 1 | 1 | 0.83 | 0.83 | - |
 | S01 | retired | kinetic / problem-fix / winter | 8 | 8 | 0.8 | 0.89 | 0.78 |
 | X261224-ig-cei-car | experiment | carousel | 1 | 1 | 0.79 | 0.79 | - |
-| T01 | active | story | 19 | 3 | 0.63 | 0.72 | 0.83 |
+| T01 | active | story | 21 | 3 | 0.63 | 0.72 | 0.83 |
 | S02 | retired | kinetic / how-to / newyear | 0 | 0 | - | - | - |
 | X261225-ig-ict-car | experiment | carousel | 1 | 0 | - | - | - |
 | X261225-ig-lj-car | experiment | carousel | 1 | 0 | - | - | - |
@@ -60,6 +60,7 @@ Score = views against the brand's own normal on that platform (1.00 = average), 
 | B01 | active | bobby | 3 | 0 | - | - | - |
 | X261227-ig-ict-car | experiment | carousel | 1 | 0 | - | - | - |
 | X261227-ig-lj-car | experiment | carousel | 1 | 0 | - | - | - |
+| X261227-yt | experiment | service-tag.js | 1 | 0 | - | - | - |
 
 ## Linkedin formats
 
