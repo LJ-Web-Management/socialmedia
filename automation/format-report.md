@@ -57,7 +57,7 @@ Score = views against the brand's own normal on that platform (1.00 = average), 
 | X261226-ig-cei-car | experiment | carousel | 1 | 0 | - | - | - |
 | X261226-ig-ai-skills-car | experiment | carousel | 1 | 0 | - | - | - |
 | X261226-yt | experiment | glasses.js | 1 | 0 | - | - | - |
-| B01 | active | bobby | 4 | 0 | - | - | - |
+| B01 | active | bobby | 5 | 0 | - | - | - |
 | X261227-ig-ict-car | experiment | carousel | 1 | 0 | - | - | - |
 | X261227-ig-lj-car | experiment | carousel | 1 | 0 | - | - | - |
 | X261227-yt | experiment | service-tag.js | 1 | 0 | - | - | - |
@@ -93,10 +93,10 @@ Score = views against the brand's own normal on that platform (1.00 = average), 
 | X261226-ig-ai-skills | experiment | slides.js | 3 | 0 | - | - |
 | X261226-ig-lj | experiment | roll.js | 3 | 0 | - | - |
 | X261227-li | experiment | cei-annotated.html | 1 | 0 | - | - |
-| X261227-ig-ict | experiment | trucks.js | 1 | 0 | - | - |
-| X261227-ig-cei | experiment | lens.js | 1 | 0 | - | - |
-| X261227-ig-ai-skills | experiment | compare.js | 1 | 0 | - | - |
-| X261227-ig-lj | experiment | photos.js | 1 | 0 | - | - |
+| X261227-ig-ict | experiment | trucks.js | 2 | 0 | - | - |
+| X261227-ig-cei | experiment | lens.js | 2 | 0 | - | - |
+| X261227-ig-ai-skills | experiment | compare.js | 2 | 0 | - | - |
+| X261227-ig-lj | experiment | photos.js | 2 | 0 | - | - |
 
 ## Status changes suggested
 
