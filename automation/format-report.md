@@ -9,14 +9,14 @@ Score = views against the brand's own normal on that platform (1.00 = average), 
 | X261224-ig-cei | testing | turbine | 3 | 3 | 1.67 | 0.96 | 1.27 |
 | X261221-yt | testing | countdown | 1 | 1 | 1.6 | - | 1.6 |
 | X261224-ig-ict | testing | extinguisher | 3 | 3 | 1.5 | 1.08 | 1.29 |
-| V04 | winner | typewriter | 7 | 7 | 1.44 | 1.48 | 1.1 |
+| V04 | winner | typewriter | 8 | 7 | 1.44 | 1.48 | 1.1 |
 | V02 | winner | notes | 15 | 15 | 1.31 | 1.0 | 1.55 |
 | R07 | retired | kinetic / before-after / light | 4 | 4 | 1.27 | 0.91 | 1.54 |
 | R03 | retired | kinetic / myth-fact / dark | 6 | 6 | 1.24 | 1.1 | 1.27 |
 | F01 | testing | flash | 4 | 2 | 1.24 | 1.04 | 1.26 |
-| T01 | active | story | 23 | 9 | 1.22 | 1.15 | 0.92 |
+| T01 | active | story | 25 | 9 | 1.22 | 1.15 | 0.92 |
 | V03 | active | calm | 18 | 17 | 1.21 | 1.14 | 1.22 |
-| V05 | testing | notes / dark | 2 | 2 | 1.2 | 1.11 | 1.12 |
+| V05 | testing | notes / dark | 3 | 2 | 1.2 | 1.11 | 1.12 |
 | X261224-yt | retired | sign.js | 1 | 1 | 1.16 | - | 1.16 |
 | X261223-ig-lj | retired | sticky | 1 | 1 | 1.15 | 1.15 | - |
 | V01 | active | chat | 6 | 6 | 1.09 | 0.99 | 1.16 |
@@ -61,6 +61,8 @@ Score = views against the brand's own normal on that platform (1.00 = average), 
 | X261227-ig-ict-car | experiment | carousel | 1 | 0 | - | - | - |
 | X261227-ig-lj-car | experiment | carousel | 1 | 0 | - | - | - |
 | X261227-yt | experiment | service-tag.js | 1 | 0 | - | - | - |
+| X261228-ig-cei-car | experiment | carousel | 1 | 0 | - | - | - |
+| X261228-ig-ai-skills-car | experiment | carousel | 1 | 0 | - | - | - |
 
 ## Linkedin formats
 

@@ -654,6 +654,24 @@
       "window": null,
       "idea": "First swinging service tag: a due date nobody watches, then the tag turns over and the visit is booked.",
       "design": "service-tag.js"
+    },
+    {
+      "id": "X261228-ig-cei-car",
+      "status": "experiment",
+      "platform": "instagram",
+      "added": "2026-12-28",
+      "window": null,
+      "idea": "This-or-that carousel: five two-choice slides split top and bottom, then job ideas for mostly tops and mostly bottoms.",
+      "kind": "carousel"
+    },
+    {
+      "id": "X261228-ig-ai-skills-car",
+      "status": "experiment",
+      "platform": "instagram",
+      "added": "2026-12-28",
+      "window": null,
+      "idea": "Build-up carousel: one short prompt grows by one coloured piece per slide until it is complete.",
+      "kind": "carousel"
     }
   ],
   "linkedin": [
