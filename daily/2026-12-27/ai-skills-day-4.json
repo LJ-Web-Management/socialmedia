@@ -1,0 +1,37 @@
+{
+ "brand": "ai-skills",
+ "bank_id": "X261227-ig-ai-skills",
+ "day": 4,
+ "series": "handing work *to AI*",
+ "design": "compare.js",
+ "found": "Today: *comparing* two versions",
+ "ask": "Ask AI: “*List every change* between these two”",
+ "after": "Then *check* each one yourself.",
+ "bg": "#D6F27A",
+ "fg": "#17300A",
+ "ac": "#3B6B00",
+ "cta": "What should AI *try next?*",
+ "music": "synthwave",
+ "say": [
+  [
+   0.1,
+   "Day four of handing work to A.I."
+  ],
+  [
+   2.4,
+   "Today: comparing two versions."
+  ],
+  [
+   4.8,
+   "Ask it: list every change between these two."
+  ],
+  [
+   8.2,
+   "Then check each one yourself."
+  ],
+  [
+   10.4,
+   "What should A.I. try next?"
+  ]
+ ]
+}

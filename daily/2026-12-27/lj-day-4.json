@@ -1,0 +1,38 @@
+{
+ "brand": "lj",
+ "bank_id": "X261227-ig-lj",
+ "day": 4,
+ "series": "finding things *to automate*",
+ "design": "photos.js",
+ "found": "Found one: *job photos*",
+ "lost": "Lost on *someone’s phone*",
+ "after": "Snap it. It *files itself.*",
+ "job": "Job 114",
+ "bg": "#D9D2FF",
+ "fg": "#1E0F4A",
+ "ac": "#4B1FB0",
+ "cta": "What should we *automate next?*",
+ "music": "strings",
+ "say": [
+  [
+   0.1,
+   "Day four of finding things to automate."
+  ],
+  [
+   2.4,
+   "Found one: job photos."
+  ],
+  [
+   4.7,
+   "Lost on someone's phone."
+  ],
+  [
+   7.2,
+   "Snap it. It files itself."
+  ],
+  [
+   9.8,
+   "What should we automate next?"
+  ]
+ ]
+}

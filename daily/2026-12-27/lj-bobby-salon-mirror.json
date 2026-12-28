@@ -1,0 +1,37 @@
+{
+ "brand": "lj",
+ "bank_id": "B01",
+ "design": "bobby-mirror.js",
+ "ask": "Could a new client *find you* right now?",
+ "quiet": "They *can’t find* Owen’s salon.",
+ "story": "See the cut *before you pay.*",
+ "offer": "See *your* website first, for *$49*",
+ "terms": "30-day demo. $499 total to keep.",
+ "bg": "#FFC9B5",
+ "fg": "#2B0B18",
+ "ac": "#9A1B3C",
+ "cta": "Stop losing leads. Start with a *$49 demo.*",
+ "music": "marimba",
+ "say": [
+  [
+   0.1,
+   "Could a new client find you right now?"
+  ],
+  [
+   3,
+   "They can't find Owen's salon."
+  ],
+  [
+   5.3,
+   "With Owen, you see the cut before you pay."
+  ],
+  [
+   8.2,
+   "So see your website first, for forty-nine dollars."
+  ],
+  [
+   11.45,
+   "Stop losing leads. Start with a demo."
+  ]
+ ]
+}

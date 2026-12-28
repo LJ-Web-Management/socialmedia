@@ -1,0 +1,38 @@
+{
+ "brand": "cei",
+ "bank_id": "X261227-ig-cei",
+ "day": 4,
+ "series": "exploring *different careers*",
+ "design": "lens.js",
+ "job": "*Optician:* fits people with the right glasses",
+ "pay": "Median pay: *$47,260* a year",
+ "src": "US Bureau of Labor Statistics, May 2025",
+ "train": "Learn *on the job.* Some states need a *license.*",
+ "bg": "#1F7A85",
+ "fg": "#FFFFFF",
+ "ac": "#FFD25E",
+ "cta": "Which career should we *explore next?*",
+ "music": "lofi",
+ "say": [
+  [
+   0.1,
+   "Day four of exploring different careers."
+  ],
+  [
+   2.4,
+   "Optician. Fits people with glasses."
+  ],
+  [
+   4.75,
+   "About forty-seven thousand a year."
+  ],
+  [
+   7.45,
+   "Learn on the job. Some states need a license."
+  ],
+  [
+   10.4,
+   "Which career should we explore next?"
+  ]
+ ]
+}
