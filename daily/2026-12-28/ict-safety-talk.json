@@ -1,0 +1,37 @@
+{
+ "brand": "ict",
+ "bank_id": "V05",
+ "style": "notes",
+ "look": "dark",
+ "speed": 2,
+ "trim": 1.2,
+ "hook": "Nobody remembers *the safety talk*",
+ "detail": "Ten rules. Five minutes.",
+ "fix": "My next talk",
+ "steps": [
+  "Pick one hazard",
+  "Stand right next to it",
+  "Let someone show it back"
+ ],
+ "result": "One hazard. *Done right.*",
+ "cta": "Find the right program",
+ "music": "funk",
+ "say": [
+  [
+   0.1,
+   "Nobody remembers the talk."
+  ],
+  [
+   2.1,
+   "Pick one hazard. Let someone show it back."
+  ],
+  [
+   5.5,
+   "One hazard. Done right."
+  ],
+  [
+   7.5,
+   "Find the right program."
+  ]
+ ]
+}

@@ -10,17 +10,20 @@
     "presenter": {
       "seasoned": {"status": "live", "how": "Adult in their mid-forties to fifties, calm, has clearly done the job."},
       "young-pro": {"status": "live", "how": "Adult about thirty, quick and friendly."},
-      "elder": {"status": "live", "how": "Adult in their sixties, warm, unhurried, a little dry."}
+      "elder": {"status": "live", "how": "Adult in their sixties, warm, unhurried, a little dry."},
+      "first-timer": {"status": "live", "how": "Adult in their mid-twenties, curious and open, tells it like something they just realised."}
     },
     "setting": {
       "at-work": {"status": "live", "how": "Standing where the story happens (shop floor, office, clinic, van), background softly blurred."},
       "walking": {"status": "live", "how": "Walking slowly toward the camera through the workplace, handheld."},
-      "sitting-close": {"status": "live", "how": "Sitting at a plain table, closer to the camera, like a video call with a friend."}
+      "sitting-close": {"status": "live", "how": "Sitting at a plain table, closer to the camera, like a video call with a friend."},
+      "parked-vehicle": {"status": "live", "how": "Sitting in the driver's seat of a parked car or van, engine off, phone propped on the dashboard."}
     },
     "ending": {
       "next-time": {"status": "live", "how": "Ends on the same moment going right, because of the training or the automation."},
       "one-step": {"status": "live", "how": "Ends with the one thing the viewer can do this week."},
-      "ask": {"status": "live", "how": "Ends by asking the viewer if this would go right at their place."}
+      "ask": {"status": "live", "how": "Ends by asking the viewer if this would go right at their place."},
+      "echo": {"status": "live", "how": "Ends by repeating the opening line or question, which now has a different answer."}
     }
   }
 }

@@ -44,7 +44,10 @@ window.draw = s => {
   } else if (s.kind === 'compare') {       // left, right: headings; pairs: [[left, right], ...]
     M.innerHTML = `<div class="cmp"><h2>${esc(s.left)}</h2><h2 class="on">${esc(s.right)}</h2>` + s.pairs.map(([a, b]) => `<p>${esc(a)}</p><p class="on">${esc(b)}</p>`).join('') + '</div>';
     if (s.pairs.length > 5) bad.push('5 pairs max');
-  } else bad.push('kind must be bars, line, checklist or compare');
+  } else if (s.kind === 'pictogram') {     // value: 0 to 100 of 100 dots coloured; needs source, and a subtitle saying who the 100 are
+    M.innerHTML = '<div style="display:grid;grid-template-columns:repeat(10,1fr);gap:16px;width:720px;margin:0 auto">' + [...Array(100)].map((_, i) => `<i style="aspect-ratio:1;border-radius:50%;background:${i < s.value ? 'var(--ac)' : '#D5DAE1'}"></i>`).join('') + '</div>';
+    if (!s.source || !s.subtitle || !(s.value > 0 && s.value <= 100)) bad.push('a pictogram needs value (1 to 100), source and subtitle');
+  } else bad.push('kind must be bars, line, checklist, compare or pictogram');
   if (/undefined|NaN/.test(document.body.innerHTML.split('<script')[0])) bad.push('missing value in the spec');
   if (M.scrollHeight > M.clientHeight + 2 || $('h1').offsetHeight > 290) bad.push('too much text: shorten it');
   document.querySelectorAll('#main *').forEach(e => { const r = e.getBoundingClientRect(); if (r.right > 1050 || r.left < 20) bad.push('runs off the side: ' + e.textContent.slice(0, 40)); });

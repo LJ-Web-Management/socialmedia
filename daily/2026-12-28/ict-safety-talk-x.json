@@ -1,0 +1,26 @@
+{
+ "brand": "ict",
+ "bank_id": "X261228-yt",
+ "design": "whiteboard.js",
+ "ask": "Ten rules. *What sticks?*",
+ "one": "One hazard. Show it. *Let them try.*",
+ "bg": "#C8452B",
+ "fg": "#FFFFFF",
+ "ac": "#C8452B",
+ "cta": "Find the *right program*",
+ "music": "strings",
+ "say": [
+  [
+   0.1,
+   "Ten rules in one safety talk. What sticks?"
+  ],
+  [
+   4.1,
+   "Pick one hazard. Show it. Let them try."
+  ],
+  [
+   7.6,
+   "Find the right program."
+  ]
+ ]
+}

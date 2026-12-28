@@ -1,0 +1,30 @@
+{
+ "brand": "ict",
+ "bank_id": "I03",
+ "kind": "compare",
+ "title": "A safety talk people can use covers one hazard, not ten",
+ "left": "Sat through",
+ "right": "Used on the job",
+ "pairs": [
+  [
+   "Ten rules read from a sheet",
+   "One hazard from this week's work"
+  ],
+  [
+   "In the break room",
+   "Next to the hazard"
+  ],
+  [
+   "The supervisor talks",
+   "Someone shows it back"
+  ],
+  [
+   "“Any questions?”",
+   "“What would you do if this jammed?”"
+  ],
+  [
+   "Signed, then filed",
+   "Signed, plus who needs more practice"
+  ]
+ ]
+}

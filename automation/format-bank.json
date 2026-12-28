@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-23",
+  "updated": "2026-12-28",
   "rules": {
     "min_uses_to_judge": 4,
     "retire_below": 0.75,
@@ -185,32 +185,41 @@
     {
       "id": "V04",
       "style": "typewriter",
-      "status": "testing",
+      "status": "winner",
       "added": "2026-12-11",
       "window": null,
-      "idea": "Dark screen, monospace text typed out with a caret; steps print like a log. Builds suspense, reads as 'insider'."
+      "idea": "Dark screen, monospace text typed out with a caret; steps print like a log. Builds suspense, reads as 'insider'.",
+      "history": [
+        "2026-12-28: winner (score 1.44, n 7)"
+      ]
     },
     {
       "id": "X261219-ig",
-      "status": "experiment",
+      "status": "retired",
       "platform": "instagram",
       "added": "2026-12-19",
       "style": "showcase",
       "mood": "soft",
-      "idea": "First use of the 'showcase' style (never in the bank): dark studio look, hook typed inside a design-tool selection box, glowing step path, a toggle flipping from the 'before' line to the result, flare into the wordmark."
+      "idea": "First use of the 'showcase' style (never in the bank): dark studio look, hook typed inside a design-tool selection box, glowing step path, a toggle flipping from the 'before' line to the result, flare into the wordmark.",
+      "history": [
+        "2026-12-28: retired (score 0.87, n 1)"
+      ]
     },
     {
       "id": "X261219-yt",
-      "status": "experiment",
+      "status": "retired",
       "platform": "youtube",
       "added": "2026-12-19",
       "style": "stop",
       "mood": "drive",
-      "idea": "First use of the 'stop' style (backlog 'stop doing this' reel): red STOP sign stamps over the mistake, which gets struck through, then 'Do this instead' steps. Also a question-style YouTube title instead of the hook statement."
+      "idea": "First use of the 'stop' style (backlog 'stop doing this' reel): red STOP sign stamps over the mistake, which gets struck through, then 'Do this instead' steps. Also a question-style YouTube title instead of the hook statement.",
+      "history": [
+        "2026-12-28: retired (score 1.0, n 1)"
+      ]
     },
     {
       "id": "X261220-ig",
-      "status": "experiment",
+      "status": "retired",
       "platform": "instagram",
       "added": "2026-12-20",
       "style": "kinetic",
@@ -218,11 +227,14 @@
       "look": "winter",
       "mood": "soft",
       "window": null,
-      "idea": "First kinetic reel with soft music (kinetic has only used drive) and first before-after story on the winter snow look: tests a calmer soundtrack under the fast kinetic visuals."
+      "idea": "First kinetic reel with soft music (kinetic has only used drive) and first before-after story on the winter snow look: tests a calmer soundtrack under the fast kinetic visuals.",
+      "history": [
+        "2026-12-28: retired (score 0.92, n 1)"
+      ]
     },
     {
       "id": "X261220-yt",
-      "status": "experiment",
+      "status": "retired",
       "platform": "youtube",
       "added": "2026-12-20",
       "style": "kinetic",
@@ -230,7 +242,10 @@
       "look": "dark",
       "window": null,
       "title_style": "how-to",
-      "idea": "First how-to story on the dark look (R05 is how-to/light) plus a first 'How to ...' Short title (past titles were statements or one question title)."
+      "idea": "First how-to story on the dark look (R05 is how-to/light) plus a first 'How to ...' Short title (past titles were statements or one question title).",
+      "history": [
+        "2026-12-28: retired (score 1.0, n 1)"
+      ]
     },
     {
       "id": "V05",
@@ -243,7 +258,7 @@
     },
     {
       "id": "X261221-ig",
-      "status": "experiment",
+      "status": "retired",
       "platform": "instagram",
       "added": "2026-12-21",
       "kind": "carousel",
@@ -251,22 +266,28 @@
       "format": "problem-fix",
       "look": "dark",
       "window": null,
-      "idea": "First native Instagram carousel (create_carousel_post): the reel's 4 --slides JPGs cropped to 4:5 as a swipeable post instead of a Reel."
+      "idea": "First native Instagram carousel (create_carousel_post): the reel's 4 --slides JPGs cropped to 4:5 as a swipeable post instead of a Reel.",
+      "history": [
+        "2026-12-28: retired (score 0.98, n 1)"
+      ]
     },
     {
       "id": "X261221-yt",
-      "status": "experiment",
+      "status": "testing",
       "platform": "youtube",
       "added": "2026-12-21",
       "style": "countdown",
       "mood": "drive",
       "window": null,
       "title_style": "listicle",
-      "idea": "First use of the new 'countdown' style (backlog countdown reel): huge 3-2-1 numerals slam in, one tip per number, plus a first listicle Short title ('3 ways to ...')."
+      "idea": "First use of the new 'countdown' style (backlog countdown reel): huge 3-2-1 numerals slam in, one tip per number, plus a first listicle Short title ('3 ways to ...').",
+      "history": [
+        "2026-12-28: testing (score 1.6, n 1)"
+      ]
     },
     {
       "id": "X261222-ig",
-      "status": "experiment",
+      "status": "retired",
       "platform": "instagram",
       "added": "2026-12-22",
       "style": "kinetic",
@@ -274,18 +295,24 @@
       "look": "winter",
       "mood": "calm",
       "window": null,
-      "idea": "First kinetic reel with calm music (kinetic has used drive and once soft) and first question story on the winter snow look, with a seasonal 'Winter break' tag1."
+      "idea": "First kinetic reel with calm music (kinetic has used drive and once soft) and first question story on the winter snow look, with a seasonal 'Winter break' tag1.",
+      "history": [
+        "2026-12-28: retired (score 0.83, n 1)"
+      ]
     },
     {
       "id": "X261222-yt",
-      "status": "experiment",
+      "status": "retired",
       "platform": "youtube",
       "added": "2026-12-22",
       "style": "split",
       "mood": "soft",
       "window": null,
       "title_style": "curiosity-gap",
-      "idea": "First use of the new 'split' style (backlog split-screen before/after): grey 'before' panel and brand-colour 'after' panel on screen at once, steps as the bridge, then the before gets struck out. Plus a first curiosity-gap Short title ('You use AI for 1 thing. Here are 4 more')."
+      "idea": "First use of the new 'split' style (backlog split-screen before/after): grey 'before' panel and brand-colour 'after' panel on screen at once, steps as the bridge, then the before gets struck out. Plus a first curiosity-gap Short title ('You use AI for 1 thing. Here are 4 more').",
+      "history": [
+        "2026-12-28: retired (score 1.07, n 1)"
+      ]
     },
     {
       "id": "F01",
@@ -322,118 +349,157 @@
     {
       "id": "F05",
       "design": "swap",
-      "status": "testing",
+      "status": "active",
       "added": "2026-12-23",
       "window": null,
-      "idea": "A sentence with one wrong word: struck out, drops away, the right word lands."
+      "idea": "A sentence with one wrong word: struck out, drops away, the right word lands.",
+      "history": [
+        "2026-12-28: active (score 0.91, n 4)"
+      ]
     },
     {
       "id": "X261223-yt",
-      "status": "experiment",
+      "status": "retired",
       "platform": "youtube",
       "added": "2026-12-23",
       "window": null,
       "idea": "First receipt: the same small line keeps printing, the total is the surprise (your evening), then it is torn off and the fix stands alone.",
-      "design": "receipt"
+      "design": "receipt",
+      "history": [
+        "2026-12-28: retired (score 1.0, n 1)"
+      ]
     },
     {
       "id": "X261223-ig-ict",
-      "status": "experiment",
+      "status": "retired",
       "platform": "instagram",
       "added": "2026-12-23",
       "window": null,
       "design": "clipboard",
-      "idea": "First clipboard: a signature draws itself, the sheet flips over, and the page underneath asks whether they can do the task; the box is ticked."
+      "idea": "First clipboard: a signature draws itself, the sheet flips over, and the page underneath asks whether they can do the task; the box is ticked.",
+      "history": [
+        "2026-12-28: retired (score 0.92, n 1)"
+      ]
     },
     {
       "id": "X261223-ig-cei",
-      "status": "experiment",
+      "status": "retired",
       "platform": "instagram",
       "added": "2026-12-23",
       "window": null,
       "design": "door",
-      "idea": "First door: a closed door with a job title swings open and the viewer moves through it into the question worth asking."
+      "idea": "First door: a closed door with a job title swings open and the viewer moves through it into the question worth asking.",
+      "history": [
+        "2026-12-28: retired (score 1.0, n 1)"
+      ]
     },
     {
       "id": "X261223-ig-ai-skills",
-      "status": "experiment",
+      "status": "retired",
       "platform": "instagram",
       "added": "2026-12-23",
       "window": null,
       "design": "thermometer",
-      "idea": "First thermometer: a full red thermometer empties while the whole screen cools from red to teal."
+      "idea": "First thermometer: a full red thermometer empties while the whole screen cools from red to teal.",
+      "history": [
+        "2026-12-28: retired (score 0.92, n 1)"
+      ]
     },
     {
       "id": "X261223-ig-lj",
-      "status": "experiment",
+      "status": "retired",
       "platform": "instagram",
       "added": "2026-12-23",
       "window": null,
       "design": "sticky",
-      "idea": "First sticky note: it peels off the monitor and falls away, then the monitor itself shows the reminder. Text sits below the object."
+      "idea": "First sticky note: it peels off the monitor and falls away, then the monitor itself shows the reminder. Text sits below the object.",
+      "history": [
+        "2026-12-28: retired (score 1.15, n 1)"
+      ]
     },
     {
       "id": "X261224-ig-ict",
-      "status": "experiment",
+      "status": "testing",
       "platform": "instagram",
       "added": "2026-12-24",
       "window": null,
       "design": "extinguisher",
-      "idea": "First challenge opener ('Day N of finding training gaps') with voiceover: an extinguisher everyone walks past, the pin flies out and it gets used."
+      "idea": "First challenge opener ('Day N of finding training gaps') with voiceover: an extinguisher everyone walks past, the pin flies out and it gets used.",
+      "history": [
+        "2026-12-28: testing (score 1.5, n 3)"
+      ]
     },
     {
       "id": "X261224-ig-cei",
-      "status": "experiment",
+      "status": "testing",
       "platform": "instagram",
       "added": "2026-12-24",
       "window": null,
       "design": "turbine",
-      "idea": "First career-profile episode ('Day N of exploring different careers') with voiceover: a turning turbine, one fact at a time (job, pay, training)."
+      "idea": "First career-profile episode ('Day N of exploring different careers') with voiceover: a turning turbine, one fact at a time (job, pay, training).",
+      "history": [
+        "2026-12-28: testing (score 1.67, n 3)"
+      ]
     },
     {
       "id": "X261224-ig-ai-skills",
-      "status": "experiment",
+      "status": "retired",
       "platform": "instagram",
       "added": "2026-12-24",
       "window": null,
       "design": "notes",
-      "idea": "First challenge opener ('Day N of handing work to AI') with voiceover: scattered words slide into rows of who, what, when."
+      "idea": "First challenge opener ('Day N of handing work to AI') with voiceover: scattered words slide into rows of who, what, when.",
+      "history": [
+        "2026-12-28: retired (score 1.06, n 3)"
+      ]
     },
     {
       "id": "X261224-ig-lj",
-      "status": "experiment",
+      "status": "retired",
       "platform": "instagram",
       "added": "2026-12-24",
       "window": null,
       "design": "phone",
-      "idea": "First challenge opener ('Day N of finding things to automate') with voiceover: a phone fills with missed calls, then answers by itself."
+      "idea": "First challenge opener ('Day N of finding things to automate') with voiceover: a phone fills with missed calls, then answers by itself.",
+      "history": [
+        "2026-12-28: retired (score 0.92, n 3)"
+      ]
     },
     {
       "id": "X261224-ig-cei-car",
-      "status": "experiment",
+      "status": "retired",
       "platform": "instagram",
       "added": "2026-12-24",
       "window": null,
       "kind": "carousel",
-      "idea": "Guess-then-swipe carousel: a job on one slide, its median pay on the next."
+      "idea": "Guess-then-swipe carousel: a job on one slide, its median pay on the next.",
+      "history": [
+        "2026-12-28: retired (score 0.79, n 1)"
+      ]
     },
     {
       "id": "X261224-ig-ai-skills-car",
-      "status": "experiment",
+      "status": "retired",
       "platform": "instagram",
       "added": "2026-12-24",
       "window": null,
       "kind": "carousel",
-      "idea": "Save-and-copy carousel: one ready-made prompt per slide in a chat bubble."
+      "idea": "Save-and-copy carousel: one ready-made prompt per slide in a chat bubble.",
+      "history": [
+        "2026-12-28: retired (score 0.94, n 1)"
+      ]
     },
     {
       "id": "X261224-yt",
-      "status": "experiment",
+      "status": "retired",
       "platform": "youtube",
       "added": "2026-12-24",
       "window": null,
       "idea": "First warning sign: it asks if the viewer can follow it, but it is in Finnish; its letters flip into plain English. The viewer feels the problem.",
-      "design": "sign.js"
+      "design": "sign.js",
+      "history": [
+        "2026-12-28: retired (score 1.16, n 1)"
+      ]
     },
     {
       "id": "T01",
@@ -445,66 +511,87 @@
     },
     {
       "id": "X261225-ig-ict-car",
-      "status": "experiment",
+      "status": "retired",
       "platform": "instagram",
       "added": "2026-12-25",
       "window": null,
       "kind": "carousel",
-      "idea": "Checklist-to-save carousel: one ticked check per slide, timed for the first day back after the holidays."
+      "idea": "Checklist-to-save carousel: one ticked check per slide, timed for the first day back after the holidays.",
+      "history": [
+        "2026-12-28: retired (score 1.0, n 1)"
+      ]
     },
     {
       "id": "X261225-ig-lj-car",
-      "status": "experiment",
+      "status": "retired",
       "platform": "instagram",
       "added": "2026-12-25",
       "window": null,
       "kind": "carousel",
-      "idea": "Story-in-steps carousel told twice: Day 2, 5, 9 without follow-up (grey), then Day 2 and 5 with it (blue), ending on a rule to copy."
+      "idea": "Story-in-steps carousel told twice: Day 2, 5, 9 without follow-up (grey), then Day 2 and 5 with it (blue), ending on a rule to copy.",
+      "history": [
+        "2026-12-28: retired (score 1.06, n 1)"
+      ]
     },
     {
       "id": "X261225-yt",
-      "status": "experiment",
+      "status": "retired",
       "platform": "youtube",
       "added": "2026-12-25",
       "window": null,
       "design": "job-ad.js",
-      "idea": "First job ad: six lines on a page, every 'preferred' and 'a plus' drops off, two real musts are left, and the viewer is asked again."
+      "idea": "First job ad: six lines on a page, every 'preferred' and 'a plus' drops off, two real musts are left, and the viewer is asked again.",
+      "history": [
+        "2026-12-28: retired (score 0.99, n 1)"
+      ]
     },
     {
       "id": "X261225-ig-ict",
-      "status": "experiment",
+      "status": "retired",
       "platform": "instagram",
       "added": "2026-12-25",
       "window": null,
       "idea": "First ladder: it leans far too flat, then its foot slides in until it stands at the 4 up, 1 out angle, which is then measured on screen.",
-      "design": "ladder.js"
+      "design": "ladder.js",
+      "history": [
+        "2026-12-28: retired (score 0.8, n 3)"
+      ]
     },
     {
       "id": "X261225-ig-cei",
-      "status": "experiment",
+      "status": "retired",
       "platform": "instagram",
       "added": "2026-12-25",
       "window": null,
       "idea": "First elevator: the doors close and reopen, and each floor holds one answer about the job (what, pay, how to get in).",
-      "design": "elevator.js"
+      "design": "elevator.js",
+      "history": [
+        "2026-12-28: retired (score 0.72, n 3)"
+      ]
     },
     {
       "id": "X261225-ig-ai-skills",
-      "status": "experiment",
+      "status": "retired",
       "platform": "instagram",
       "added": "2026-12-25",
       "window": null,
       "idea": "First spreadsheet: a total shows an error, the paid rows light up one by one and the right sum lands.",
-      "design": "sheet.js"
+      "design": "sheet.js",
+      "history": [
+        "2026-12-28: retired (score 0.69, n 3)"
+      ]
     },
     {
       "id": "X261225-ig-lj",
-      "status": "experiment",
+      "status": "retired",
       "platform": "instagram",
       "added": "2026-12-25",
       "window": null,
       "idea": "First calendar: one visit hops from day to day with a question mark, then settles with a check when the customer picks.",
-      "design": "calendar.js"
+      "design": "calendar.js",
+      "history": [
+        "2026-12-28: retired (score 0.78, n 3)"
+      ]
     },
     {
       "id": "X261226-ig-cei-car",
@@ -671,22 +758,28 @@
     },
     {
       "id": "X261219-li",
-      "status": "experiment",
+      "status": "retired",
       "platform": "linkedin",
       "added": "2026-12-19",
       "kind": "multi-image",
       "style": "slides",
-      "idea": "First LinkedIn multi-image post (create_multi_image_post): the reel's 4 --slides JPGs as a swipeable image grid instead of a PDF document or single cover; problem-fix caption."
+      "idea": "First LinkedIn multi-image post (create_multi_image_post): the reel's 4 --slides JPGs as a swipeable image grid instead of a PDF document or single cover; problem-fix caption.",
+      "history": [
+        "2026-12-28: retired (score 0.92, n 1)"
+      ]
     },
     {
       "id": "X261220-li",
-      "status": "experiment",
+      "status": "retired",
       "platform": "linkedin",
       "added": "2026-12-20",
       "kind": "text-link",
       "style": "one-liner",
       "window": null,
-      "idea": "First one-liner post (from backlog): a single line under 40 words plus the link card (create_post), no paragraphs or list. Tests whether very short text gets more impressions."
+      "idea": "First one-liner post (from backlog): a single line under 40 words plus the link card (create_post), no paragraphs or list. Tests whether very short text gets more impressions.",
+      "history": [
+        "2026-12-28: retired (score 1.24, n 1)"
+      ]
     },
     {
       "id": "L09",
@@ -702,23 +795,29 @@
     },
     {
       "id": "X261221-li",
-      "status": "experiment",
+      "status": "retired",
       "platform": "linkedin",
       "added": "2026-12-21",
       "kind": "text-link",
       "style": "timeline",
       "window": null,
-      "idea": "First timeline post: an evening told in clock-time lines (6:00, 7:15, ...) that builds the problem, then the fix; link card (create_post)."
+      "idea": "First timeline post: an evening told in clock-time lines (6:00, 7:15, ...) that builds the problem, then the fix; link card (create_post).",
+      "history": [
+        "2026-12-28: retired (score 0.9, n 1)"
+      ]
     },
     {
       "id": "X261222-li",
-      "status": "experiment",
+      "status": "retired",
       "platform": "linkedin",
       "added": "2026-12-22",
       "kind": "text-link",
       "style": "faq",
       "window": null,
-      "idea": "First FAQ post: a hook, then three short Q: / A: pairs answering the questions a buyer actually asks, CTA, link card (create_post)."
+      "idea": "First FAQ post: a hook, then three short Q: / A: pairs answering the questions a buyer actually asks, CTA, link card (create_post).",
+      "history": [
+        "2026-12-28: retired (score 0.95, n 1)"
+      ]
     },
     {
       "id": "I01",
@@ -758,23 +857,29 @@
     },
     {
       "id": "X261223-li",
-      "status": "experiment",
+      "status": "retired",
       "platform": "linkedin",
       "added": "2026-12-23",
       "window": null,
       "idea": "First decision tree: three yes/no questions in boxes with arrows, each answer leading to a next step the reader can take.",
       "kind": "image",
-      "style": "decision-tree"
+      "style": "decision-tree",
+      "history": [
+        "2026-12-28: retired (score 1.05, n 1)"
+      ]
     },
     {
       "id": "X261224-li",
-      "status": "experiment",
+      "status": "retired",
       "platform": "linkedin",
       "added": "2026-12-24",
       "window": null,
       "idea": "First redacted message: a real-looking email with five numbered details blacked out, each bar naming what to remove before pasting into AI.",
       "kind": "image",
-      "style": "redacted"
+      "style": "redacted",
+      "history": [
+        "2026-12-28: retired (score 0.94, n 1)"
+      ]
     },
     {
       "id": "L10",
@@ -787,13 +892,16 @@
     },
     {
       "id": "X261225-li",
-      "status": "experiment",
+      "status": "testing",
       "platform": "linkedin",
       "added": "2026-12-25",
       "window": null,
       "kind": "image",
       "style": "pictogram",
-      "idea": "First pictogram: 100 dots, 21 coloured, so a survey share is seen as people-sized units instead of bars."
+      "idea": "First pictogram: 100 dots, 21 coloured, so a survey share is seen as people-sized units instead of bars.",
+      "history": [
+        "2026-12-28: testing (score 1.38, n 1)"
+      ]
     },
     {
       "id": "X261226-li",
@@ -891,15 +999,15 @@
   "backlog": [
     "one object drawn large in SVG that breaks, fills up or empties (a jar, a clock, a battery)",
     "a receipt that keeps printing",
-    "a calendar whose days flip over",
     "one emoji-free icon that changes meaning when it rotates",
     "a 4-second loop that ends exactly where it starts",
     "a map route that reroutes",
-    "a wrong answer erased from a whiteboard",
     "a phone lock screen filling with notifications, then one",
     "a two-choice question held on screen, answer at the end",
-    "LinkedIn: annotated screenshot-style diagram of a process",
-    "LinkedIn: decision tree with three questions",
-    "LinkedIn: a filled-in template people can copy"
+    "a pressure gauge whose needle creeps into the red, then drops back",
+    "a row of dominoes where one is taken out and the rest stay standing",
+    "a key ring: many keys tried, one turns the lock",
+    "LinkedIn: one real-looking form with the three fields people get wrong circled",
+    "LinkedIn: a week drawn as five columns, showing where the time goes"
   ]
 }

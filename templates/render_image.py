@@ -11,6 +11,7 @@
              line       rows [{date, label, value}], prefix / suffix, optional max
              checklist  items ["do this", ["do this", "why"]], boxes true = tick boxes instead of numbers
              compare    left, right (headings), pairs [["left", "right"], ...]
+             pictogram  value = how many of 100 dots are coloured; subtitle says who the 100 are, source required
   html       instead of kind: a one-off .html file next to the spec, drawn at 1080x1350
   slide      with html: open file.html#<slide>, so one file can hold a whole carousel (.slide:target)
   pages      a list of the above: writes out-p1.png ... and out.pdf for a document post

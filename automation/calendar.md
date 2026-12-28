@@ -37,7 +37,8 @@ How to use it:
 | Jan (all month) | New budgets, new hires starting | ict, lj | onboarding new hires with the right training; automate onboarding |
 | Jan (all month) | National Mentoring Month ([MENTOR](https://www.mentoring.org/campaigns/national-mentoring-month/)) | cei, ict | learning from experienced people; onboarding new hires well |
 | Jan 18 | Martin Luther King Jr. Day | all | respectful; a day of service. No product promotion on this day |
-| Jan 24-28 | Data Privacy Week ([National Today](https://nationaltoday.com/data-privacy-week/)) (verify) | ai-skills, lj | think before you paste: using AI tools with care for sensitive information (general) |
+| Jan 10-16 | Home Office Safety & Security Week ([J. J. Keller](https://www.jjkellersafety.com/resources/safety-calendar)) | ict, ai-skills | home office setup; safe handling of files (general) |
+| Jan 25-29 | Data Privacy Week (verified, [J. J. Keller](https://www.jjkellersafety.com/resources/safety-calendar)) | ai-skills, lj | think before you paste: using AI tools with care for sensitive information (general) |
 
 ## February 2027
 | Date | Event | Brands | Angle |
@@ -45,6 +46,8 @@ How to use it:
 | Feb (all month) | Career and Technical Education (CTE) Month (verified: held every February, [ACTE](https://www.acteonline.org/cte-month/)) | cei | schools program; job-title training |
 | Feb 1-Apr 30 | OSHA Form 300A posting period (verified, [OSHA ITA](https://www.osha.gov/injuryreporting); [AHCA/NCAL](https://www.ahcancal.org/News-and-Communications/Blog/Pages/Important-Reminder-OSHA-300A-Posting-Deadline-(Feb-1)-and-ITA-Submission-Deadline-(March-2)-%E2%80%93-Resources-Available-.aspx)) | ict | records and completion tracking for compliance (general) |
 | Feb 6 | Lunar New Year (verified, [Punchbowl](https://www.punchbowl.com/holidays/2027/2/6/lunar-new-year)) | all | light greeting only |
+| Feb 7-13 | National Burn Awareness Week (verified, [NSC](https://nsc.org/events/safety-observance-calendar)) | ict | hot surfaces, hot liquids and burn prevention training (general) |
+| Feb 9 | Safer Internet Day ([J. J. Keller](https://www.jjkellersafety.com/resources/safety-calendar)) | ai-skills | checking what you share and what AI tells you |
 | Feb 13-20 | National Entrepreneurship Week ([National Today](https://nationaltoday.com/national-entrepreneurship-week/)) (verify) | lj | owners getting time back from admin |
 | Feb 14 | Valentine's Day; "the big game" weekend (verify) | lj, ai-skills | playful "love your workflow" angles; never the trademark |
 | Feb 15 | Presidents' Day | all | quiet |

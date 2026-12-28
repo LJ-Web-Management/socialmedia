@@ -1,0 +1,38 @@
+{
+ "brand": "cei",
+ "bank_id": "X261228-ig-cei-car",
+ "pages": [
+  {
+   "html": "cei-this-that.html",
+   "slide": 1
+  },
+  {
+   "html": "cei-this-that.html",
+   "slide": 2
+  },
+  {
+   "html": "cei-this-that.html",
+   "slide": 3
+  },
+  {
+   "html": "cei-this-that.html",
+   "slide": 4
+  },
+  {
+   "html": "cei-this-that.html",
+   "slide": 5
+  },
+  {
+   "html": "cei-this-that.html",
+   "slide": 6
+  },
+  {
+   "html": "cei-this-that.html",
+   "slide": 7
+  },
+  {
+   "html": "cei-this-that.html",
+   "slide": 8
+  }
+ ]
+}

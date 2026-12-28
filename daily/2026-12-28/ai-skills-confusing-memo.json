@@ -1,0 +1,38 @@
+{
+ "brand": "ai-skills",
+ "bank_id": "V04",
+ "style": "typewriter",
+ "speed": 2,
+ "trim": 1.6,
+ "tag1": "new memo",
+ "tag2": "ask AI",
+ "hook": "This memo makes *no sense.*",
+ "detail": "Three pages. No clear answer.",
+ "fix": "Ask AI *3 things*",
+ "steps": [
+  "Say it in plain words",
+  "What must I do?",
+  "What is still unclear?"
+ ],
+ "result": "Then check *the original.*",
+ "cta": "Start learning",
+ "music": "lofi",
+ "say": [
+  [
+   0.1,
+   "This memo makes no sense."
+  ],
+  [
+   2.1,
+   "Ask A.I.: say it in plain words. What must I do?"
+  ],
+  [
+   5.4,
+   "Then check the original."
+  ],
+  [
+   7.3,
+   "Start learning."
+  ]
+ ]
+}
