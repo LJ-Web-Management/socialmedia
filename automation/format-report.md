@@ -14,7 +14,7 @@ Score = views against the brand's own normal on that platform (1.00 = average), 
 | R07 | retired | kinetic / before-after / light | 4 | 4 | 1.27 | 0.91 | 1.54 |
 | R03 | retired | kinetic / myth-fact / dark | 6 | 6 | 1.24 | 1.1 | 1.27 |
 | F01 | testing | flash | 4 | 2 | 1.24 | 1.04 | 1.26 |
-| T01 | active | story | 21 | 9 | 1.22 | 1.15 | 0.92 |
+| T01 | active | story | 23 | 9 | 1.22 | 1.15 | 0.92 |
 | V03 | active | calm | 18 | 17 | 1.21 | 1.14 | 1.22 |
 | V05 | testing | notes / dark | 2 | 2 | 1.2 | 1.11 | 1.12 |
 | X261224-yt | retired | sign.js | 1 | 1 | 1.16 | - | 1.16 |
@@ -69,7 +69,7 @@ Score = views against the brand's own normal on that platform (1.00 = average), 
 | X261225-li | testing | image / pictogram | 1 | 1 | 1.38 | 1.38 |
 | X261220-li | retired | text-link / one-liner | 1 | 1 | 1.24 | 1.24 |
 | I02 | testing | image / checklist | 3 | 3 | 1.15 | 1.15 |
-| I03 | testing | image / compare | 2 | 2 | 1.12 | 1.12 |
+| I03 | testing | image / compare | 3 | 2 | 1.12 | 1.12 |
 | I04 | testing | document / mini-guide | 2 | 1 | 1.1 | 1.1 |
 | L01 | retired | text-link / problem-fix | 32 | 32 | 1.07 | 1.07 |
 | X261223-li | retired | image / decision-tree | 1 | 1 | 1.05 | 1.05 |
@@ -97,42 +97,8 @@ Score = views against the brand's own normal on that platform (1.00 = average), 
 | X261227-ig-cei | experiment | lens.js | 3 | 0 | - | - |
 | X261227-ig-ai-skills | experiment | compare.js | 3 | 0 | - | - |
 | X261227-ig-lj | experiment | photos.js | 3 | 0 | - | - |
+| X261228-li | experiment | ai-memo.html | 1 | 0 | - | - |
 
-## Status changes applied
+## Status changes suggested
 
-- V04: testing -> winner (score 1.44, n 7)
-- X261219-ig: experiment -> retired (score 0.87, n 1)
-- X261219-yt: experiment -> retired (score 1.0, n 1)
-- X261220-ig: experiment -> retired (score 0.92, n 1)
-- X261220-yt: experiment -> retired (score 1.0, n 1)
-- X261221-ig: experiment -> retired (score 0.98, n 1)
-- X261221-yt: experiment -> testing (score 1.6, n 1)
-- X261222-ig: experiment -> retired (score 0.83, n 1)
-- X261222-yt: experiment -> retired (score 1.07, n 1)
-- F05: testing -> active (score 0.91, n 4)
-- X261223-yt: experiment -> retired (score 1.0, n 1)
-- X261223-ig-ict: experiment -> retired (score 0.92, n 1)
-- X261223-ig-cei: experiment -> retired (score 1.0, n 1)
-- X261223-ig-ai-skills: experiment -> retired (score 0.92, n 1)
-- X261223-ig-lj: experiment -> retired (score 1.15, n 1)
-- X261224-ig-ict: experiment -> testing (score 1.5, n 3)
-- X261224-ig-cei: experiment -> testing (score 1.67, n 3)
-- X261224-ig-ai-skills: experiment -> retired (score 1.06, n 3)
-- X261224-ig-lj: experiment -> retired (score 0.92, n 3)
-- X261224-ig-cei-car: experiment -> retired (score 0.79, n 1)
-- X261224-ig-ai-skills-car: experiment -> retired (score 0.94, n 1)
-- X261224-yt: experiment -> retired (score 1.16, n 1)
-- X261225-ig-ict-car: experiment -> retired (score 1.0, n 1)
-- X261225-ig-lj-car: experiment -> retired (score 1.06, n 1)
-- X261225-yt: experiment -> retired (score 0.99, n 1)
-- X261225-ig-ict: experiment -> retired (score 0.8, n 3)
-- X261225-ig-cei: experiment -> retired (score 0.72, n 3)
-- X261225-ig-ai-skills: experiment -> retired (score 0.69, n 3)
-- X261225-ig-lj: experiment -> retired (score 0.78, n 3)
-- X261219-li: experiment -> retired (score 0.92, n 1)
-- X261220-li: experiment -> retired (score 1.24, n 1)
-- X261221-li: experiment -> retired (score 0.9, n 1)
-- X261222-li: experiment -> retired (score 0.95, n 1)
-- X261223-li: experiment -> retired (score 1.05, n 1)
-- X261224-li: experiment -> retired (score 0.94, n 1)
-- X261225-li: experiment -> testing (score 1.38, n 1)
+- none

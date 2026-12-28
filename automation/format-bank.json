@@ -994,6 +994,16 @@
       "window": null,
       "idea": "First instant photo: one job photo gets lost in a phone full of photos, then photos drop into the job folder by themselves.",
       "design": "photos.js"
+    },
+    {
+      "id": "X261228-li",
+      "status": "experiment",
+      "platform": "linkedin",
+      "added": "2026-12-28",
+      "window": null,
+      "idea": "First process diagram: one confusing memo on top, three questions under it, an arrow from each to the answer it gives.",
+      "kind": "image",
+      "design": "ai-memo.html"
     }
   ],
   "backlog": [
