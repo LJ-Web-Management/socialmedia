@@ -850,6 +850,42 @@
       "idea": "First annotated message: a ready-to-send message with a margin note beside each line saying why it works.",
       "kind": "image",
       "design": "cei-annotated.html"
+    },
+    {
+      "id": "X261227-ig-ict",
+      "status": "experiment",
+      "platform": "linkedin",
+      "added": "2026-12-27",
+      "window": null,
+      "idea": "First forklift pair: the truck people trained on rolls off, a different type rolls in, and a gate drops in front of it.",
+      "design": "trucks.js"
+    },
+    {
+      "id": "X261227-ig-cei",
+      "status": "experiment",
+      "platform": "linkedin",
+      "added": "2026-12-27",
+      "window": null,
+      "idea": "First eye-test lens: each click of the lens snaps one answer about the job into focus.",
+      "design": "lens.js"
+    },
+    {
+      "id": "X261227-ig-ai-skills",
+      "status": "experiment",
+      "platform": "linkedin",
+      "added": "2026-12-27",
+      "window": null,
+      "idea": "First two-page compare: a reading line runs down two near-identical pages and the lines that differ light up, then get ticked.",
+      "design": "compare.js"
+    },
+    {
+      "id": "X261227-ig-lj",
+      "status": "experiment",
+      "platform": "linkedin",
+      "added": "2026-12-27",
+      "window": null,
+      "idea": "First instant photo: one job photo gets lost in a phone full of photos, then photos drop into the job folder by themselves.",
+      "design": "photos.js"
     }
   ],
   "backlog": [
