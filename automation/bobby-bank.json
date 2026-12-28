@@ -25,6 +25,14 @@
    "see-before-you-buy": {
     "status": "live",
     "how": "He puts it off because he fears paying for something he hasn't seen. The demo shows him first."
+   },
+   "visitors-leave": {
+    "status": "live",
+    "how": "People do reach the website, but nothing tells them what to do next: no quote button, no way to book, no clear price. They leave. The fix shown is one obvious button. Added from Hasan's website brief, 2026-12-28."
+   },
+   "five-second-test": {
+    "status": "live",
+    "how": "A stranger gives a website about five seconds of patience. Can they tell what this owner does, and what to press? Present it as a test to try, never as a statistic. Added from Hasan's website brief, 2026-12-28."
    }
   },
   "telling": {
@@ -47,6 +55,14 @@
    "question": {
     "status": "live",
     "how": "Open with a question to the owner watching: could a customer find you right now? Then the owner's story."
+   },
+   "website-makeover": {
+    "status": "live",
+    "how": "The screen IS the owner's website. The dated, crowded page wipes away and a premium one for the same business takes its place. Draw a believable website for that trade: big photo-like picture area, bold headline, one button (Get a quote, Book a visit or Shop now). Navy, electric blue and off-white, lots of empty space, no cartoon street, no robots. Only the headline and the button are readable. Made-up business, so put 'Design concept' in small type on screen. The button shows a design: never show or say that the demo brought a lead, booking or sale. Added from Hasan's website brief, 2026-12-28."
+   },
+   "desktop-to-phone": {
+    "status": "live",
+    "how": "One premium website in a browser window; the window narrows into a phone and everything still fits, then a thumb rests on the one button. Draw a believable website for that trade: big photo-like picture area, bold headline, one button (Get a quote, Book a visit or Shop now). Navy, electric blue and off-white, lots of empty space, no cartoon street, no robots. Only the headline and the button are readable. Made-up business, so put 'Design concept' in small type on screen. The button shows a design: never show or say that the demo brought a lead, booking or sale. Added from Hasan's website brief, 2026-12-28."
    }
   }
  }
