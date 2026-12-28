@@ -672,6 +672,15 @@
       "window": null,
       "idea": "Build-up carousel: one short prompt grows by one coloured piece per slide until it is complete.",
       "kind": "carousel"
+    },
+    {
+      "id": "X261228-yt",
+      "status": "experiment",
+      "platform": "youtube",
+      "added": "2026-12-28",
+      "window": null,
+      "idea": "First whiteboard: ten rules get wiped by the eraser and one short instruction is left on the clean board.",
+      "design": "whiteboard.js"
     }
   ],
   "linkedin": [
