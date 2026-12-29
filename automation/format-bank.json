@@ -681,6 +681,24 @@
       "window": null,
       "idea": "First whiteboard: ten rules get wiped by the eraser and one short instruction is left on the clean board.",
       "design": "whiteboard.js"
+    },
+    {
+      "id": "X261229-ig-ict-car",
+      "status": "experiment",
+      "platform": "instagram",
+      "added": "2026-12-29",
+      "window": null,
+      "idea": "Stop-or-go carousel: three drawn work scenes to judge, each answered by a full red or full green slide.",
+      "kind": "carousel"
+    },
+    {
+      "id": "X261229-ig-lj-car",
+      "status": "experiment",
+      "platform": "instagram",
+      "added": "2026-12-29",
+      "window": null,
+      "idea": "Choose-your-path carousel: three yes/no questions send the reader to one of four result slides.",
+      "kind": "carousel"
     }
   ],
   "linkedin": [
