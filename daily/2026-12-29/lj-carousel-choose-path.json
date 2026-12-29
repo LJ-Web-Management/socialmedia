@@ -1,0 +1,38 @@
+{
+ "brand": "lj",
+ "bank_id": "X261229-ig-lj-car",
+ "pages": [
+  {
+   "html": "lj-path.html",
+   "slide": 1
+  },
+  {
+   "html": "lj-path.html",
+   "slide": 2
+  },
+  {
+   "html": "lj-path.html",
+   "slide": 3
+  },
+  {
+   "html": "lj-path.html",
+   "slide": 4
+  },
+  {
+   "html": "lj-path.html",
+   "slide": 5
+  },
+  {
+   "html": "lj-path.html",
+   "slide": 6
+  },
+  {
+   "html": "lj-path.html",
+   "slide": 7
+  },
+  {
+   "html": "lj-path.html",
+   "slide": 8
+  }
+ ]
+}

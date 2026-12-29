@@ -1,0 +1,31 @@
+{
+ "brand": "lj",
+ "bank_id": "X261224-ig-ict",
+ "design": "extinguisher",
+ "found": "Putting out the *same fire* daily?",
+ "ask": "“Is my order *ready yet?”*",
+ "after": "Send that text *automatically*",
+ "bg": "#0F5C4A",
+ "fg": "#FFFFFF",
+ "ac": "#FFD84D",
+ "cta": "Book a free consultation",
+ "music": "strings",
+ "say": [
+  [
+   0.1,
+   "Putting out the same fire every day?"
+  ],
+  [
+   2.4,
+   "Is my order ready yet?"
+  ],
+  [
+   4.7,
+   "Send that text automatically."
+  ],
+  [
+   7.3,
+   "Book a free consultation."
+  ]
+ ]
+}

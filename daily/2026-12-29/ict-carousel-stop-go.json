@@ -1,0 +1,38 @@
+{
+ "brand": "ict",
+ "bank_id": "X261229-ig-ict-car",
+ "pages": [
+  {
+   "html": "ict-stopgo.html",
+   "slide": 1
+  },
+  {
+   "html": "ict-stopgo.html",
+   "slide": 2
+  },
+  {
+   "html": "ict-stopgo.html",
+   "slide": 3
+  },
+  {
+   "html": "ict-stopgo.html",
+   "slide": 4
+  },
+  {
+   "html": "ict-stopgo.html",
+   "slide": 5
+  },
+  {
+   "html": "ict-stopgo.html",
+   "slide": 6
+  },
+  {
+   "html": "ict-stopgo.html",
+   "slide": 7
+  },
+  {
+   "html": "ict-stopgo.html",
+   "slide": 8
+  }
+ ]
+}

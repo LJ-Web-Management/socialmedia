@@ -1,0 +1,31 @@
+{
+ "brand": "cei",
+ "kind": "bars",
+ "title": "At 25 to 34, a typical worker has been with their employer 3 years",
+ "subtitle": "Median years with current employer, by age, January 2026",
+ "suffix": " years",
+ "highlight": "25 to 34",
+ "rows": [
+  {
+   "label": "20 to 24",
+   "value": 1.5
+  },
+  {
+   "label": "25 to 34",
+   "value": 3.0
+  },
+  {
+   "label": "35 to 44",
+   "value": 4.7
+  },
+  {
+   "label": "45 to 54",
+   "value": 7.0
+  },
+  {
+   "label": "55 to 64",
+   "value": 9.6
+  }
+ ],
+ "source": "US Bureau of Labor Statistics, Employee Tenure in 2026, Sept 2026"
+}

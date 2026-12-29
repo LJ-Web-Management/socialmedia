@@ -1,0 +1,31 @@
+{
+ "brand": "cei",
+ "bank_id": "X261229-yt",
+ "design": "reroute.js",
+ "a": "Wrong *first job?*",
+ "b": "Turn. *Don't start over.*",
+ "c": "Your skills *come with you*",
+ "bg": "#CFE6D4",
+ "fg": "#12352A",
+ "ac": "#B3321B",
+ "cta": "Take the free *Career Match Quiz*",
+ "music": "synthwave",
+ "say": [
+  [
+   0.1,
+   "Picked the wrong first job?"
+  ],
+  [
+   2.6,
+   "Take a turn. Don't start over."
+  ],
+  [
+   5.1,
+   "Your skills come with you."
+  ],
+  [
+   7.7,
+   "Take the free quiz."
+  ]
+ ]
+}
