@@ -1067,6 +1067,16 @@
       "window": null,
       "idea": "First agreement: days and nights pass over a blank signature line, then the name writes itself.",
       "design": "daily/2026-12-28/sign.js"
+    },
+    {
+      "id": "X261229-li",
+      "status": "experiment",
+      "platform": "linkedin",
+      "added": "2026-12-29",
+      "window": null,
+      "idea": "First week in columns: five days drawn as boxes, one per interruption; the one that repeats every day is coloured, the rest are grey.",
+      "kind": "image",
+      "style": "week-columns"
     }
   ],
   "backlog": [
