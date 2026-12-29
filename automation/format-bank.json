@@ -1031,6 +1031,42 @@
       "idea": "First process diagram: one confusing memo on top, three questions under it, an arrow from each to the answer it gives.",
       "kind": "image",
       "design": "ai-memo.html"
+    },
+    {
+      "id": "X261228-ig-ict",
+      "status": "experiment",
+      "platform": "linkedin",
+      "added": "2026-12-28",
+      "window": null,
+      "idea": "First padlock: it snaps onto a machine switch, someone tugs the lever anyway, and a stop tag swings down.",
+      "design": "daily/2026-12-28/lockout.js"
+    },
+    {
+      "id": "X261228-ig-cei",
+      "status": "experiment",
+      "platform": "linkedin",
+      "added": "2026-12-28",
+      "window": null,
+      "idea": "First radar screen: the beam sweeps and planes keep their distance while three answers about the job appear.",
+      "design": "daily/2026-12-28/radar.js"
+    },
+    {
+      "id": "X261228-ig-ai-skills",
+      "status": "experiment",
+      "platform": "linkedin",
+      "added": "2026-12-28",
+      "window": null,
+      "idea": "First knotted string: it pulls straight into four numbered steps, then each gets ticked.",
+      "design": "daily/2026-12-28/tangle.js"
+    },
+    {
+      "id": "X261228-ig-lj",
+      "status": "experiment",
+      "platform": "linkedin",
+      "added": "2026-12-28",
+      "window": null,
+      "idea": "First agreement: days and nights pass over a blank signature line, then the name writes itself.",
+      "design": "daily/2026-12-28/sign.js"
     }
   ],
   "backlog": [
