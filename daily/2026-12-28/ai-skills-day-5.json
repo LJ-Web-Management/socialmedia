@@ -1,0 +1,37 @@
+{
+ "brand": "ai-skills",
+ "bank_id": "X261228-ig-ai-skills",
+ "day": 5,
+ "series": "handing work *to AI*",
+ "design": "tangle.js",
+ "found": "Today: *writing a how-to*",
+ "ask": "Ask AI: “Make this *numbered steps.* Ask me what’s missing”",
+ "after": "Then *follow it yourself,* once.",
+ "bg": "#FFF1F5",
+ "fg": "#2A0E3A",
+ "ac": "#B02A5B",
+ "cta": "What should AI *try next?*",
+ "music": "funk",
+ "say": [
+  [
+   0.1,
+   "Day five of handing work to A.I."
+  ],
+  [
+   2.4,
+   "Today: writing a how-to."
+  ],
+  [
+   4.9,
+   "Ask it: make this numbered steps. Ask me what is missing."
+  ],
+  [
+   8.5,
+   "Then follow it yourself, once."
+  ],
+  [
+   10.8,
+   "What should A.I. try next?"
+  ]
+ ]
+}

@@ -1,0 +1,44 @@
+{
+ "brand": "lj",
+ "bank_id": "B01",
+ "design": "bobby-engine-light.js",
+ "hook": "Engine light on. *Who do you call?*",
+ "friend": "“I always go *to Denise*”",
+ "look": "You look her up. *Nothing.*",
+ "quiet": "20 years fixing cars. *You never call.*",
+ "offer": "See *your* website live first",
+ "terms": [
+  "30-day demo. $499 total to keep."
+ ],
+ "bg": "#1B1D29",
+ "fg": "#FFFFFF",
+ "ac": "#FFA51F",
+ "cta": "Stop losing leads. Start with a *$49 demo.*",
+ "music": "industrial",
+ "say": [
+  [
+   0.1,
+   "Your engine light's on. Who do you call?"
+  ],
+  [
+   2.5,
+   "A friend says, I always go to Denise."
+  ],
+  [
+   4.8,
+   "You look her up. Nothing."
+  ],
+  [
+   7.05,
+   "Twenty years fixing cars. You never call."
+  ],
+  [
+   9.65,
+   "See your website live for forty-nine dollars."
+  ],
+  [
+   11.95,
+   "Stop losing leads. Start with a demo."
+  ]
+ ]
+}

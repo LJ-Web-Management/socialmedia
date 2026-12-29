@@ -1,0 +1,37 @@
+{
+ "brand": "ict",
+ "bank_id": "X261228-ig-ict",
+ "day": 5,
+ "series": "finding *training gaps*",
+ "design": "lockout.js",
+ "found": "Found one: *the lock on the switch*",
+ "ask": "Does everyone know *what it means?*",
+ "after": "Teach *everyone nearby,* not only maintenance",
+ "bg": "#FFCB1F",
+ "fg": "#1A1D24",
+ "ac": "#A81414",
+ "cta": "Which gap should we *find next?*",
+ "music": "synthwave",
+ "say": [
+  [
+   0.1,
+   "Day five of finding training gaps."
+  ],
+  [
+   2.4,
+   "Found one: the lock on the switch."
+  ],
+  [
+   4.9,
+   "Does everyone know what it means?"
+  ],
+  [
+   7.3,
+   "Teach everyone nearby, not only maintenance."
+  ],
+  [
+   10.1,
+   "Which gap should we find next?"
+  ]
+ ]
+}

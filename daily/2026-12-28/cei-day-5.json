@@ -1,0 +1,38 @@
+{
+ "brand": "cei",
+ "bank_id": "X261228-ig-cei",
+ "day": 5,
+ "series": "exploring *different careers*",
+ "design": "radar.js",
+ "job": "*Air traffic controller:* keeps planes safely apart",
+ "pay": "Median pay: *$148,080* a year",
+ "src": "US Bureau of Labor Statistics, May 2025",
+ "train": "FAA academy first. *Certificate required.*",
+ "bg": "#BFE4FF",
+ "fg": "#0B2238",
+ "ac": "#0B5E8A",
+ "cta": "Which career should we *explore next?*",
+ "music": "marimba",
+ "say": [
+  [
+   0.1,
+   "Day five of exploring different careers."
+  ],
+  [
+   2.4,
+   "Air traffic controller. Keeps planes apart."
+  ],
+  [
+   4.85,
+   "About a hundred forty-eight thousand a year."
+  ],
+  [
+   7.5,
+   "F.A.A. academy first. Certificate required."
+  ],
+  [
+   10.4,
+   "Which career should we explore next?"
+  ]
+ ]
+}
