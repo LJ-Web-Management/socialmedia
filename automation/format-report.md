@@ -57,7 +57,7 @@ Score = views against the brand's own normal on that platform (1.00 = average), 
 | X261226-ig-cei-car | experiment | carousel | 1 | 0 | - | - | - |
 | X261226-ig-ai-skills-car | experiment | carousel | 1 | 0 | - | - | - |
 | X261226-yt | experiment | glasses.js | 1 | 0 | - | - | - |
-| B01 | active | bobby | 8 | 0 | - | - | - |
+| B01 | active | bobby | 9 | 0 | - | - | - |
 | X261227-ig-ict-car | experiment | carousel | 1 | 0 | - | - | - |
 | X261227-ig-lj-car | experiment | carousel | 1 | 0 | - | - | - |
 | X261227-yt | experiment | service-tag.js | 1 | 0 | - | - | - |
@@ -101,10 +101,10 @@ Score = views against the brand's own normal on that platform (1.00 = average), 
 | X261227-ig-ai-skills | experiment | compare.js | 3 | 0 | - | - |
 | X261227-ig-lj | experiment | photos.js | 3 | 0 | - | - |
 | X261228-li | experiment | ai-memo.html | 1 | 0 | - | - |
-| X261228-ig-ict | experiment | daily/2026-12-28/lockout.js | 2 | 0 | - | - |
-| X261228-ig-cei | experiment | daily/2026-12-28/radar.js | 2 | 0 | - | - |
-| X261228-ig-ai-skills | experiment | daily/2026-12-28/tangle.js | 2 | 0 | - | - |
-| X261228-ig-lj | experiment | daily/2026-12-28/sign.js | 2 | 0 | - | - |
+| X261228-ig-ict | experiment | daily/2026-12-28/lockout.js | 3 | 0 | - | - |
+| X261228-ig-cei | experiment | daily/2026-12-28/radar.js | 3 | 0 | - | - |
+| X261228-ig-ai-skills | experiment | daily/2026-12-28/tangle.js | 3 | 0 | - | - |
+| X261228-ig-lj | experiment | daily/2026-12-28/sign.js | 3 | 0 | - | - |
 
 ## Status changes suggested
 
