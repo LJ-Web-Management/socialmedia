@@ -699,6 +699,15 @@
       "window": null,
       "idea": "Choose-your-path carousel: three yes/no questions send the reader to one of four result slides.",
       "kind": "carousel"
+    },
+    {
+      "id": "X261229-yt",
+      "status": "experiment",
+      "platform": "youtube",
+      "added": "2026-12-29",
+      "window": null,
+      "idea": "First street map: the dot drives up to a closed road, turns at the corner and still reaches the pin.",
+      "design": "daily/2026-12-29/reroute.js"
     }
   ],
   "linkedin": [
