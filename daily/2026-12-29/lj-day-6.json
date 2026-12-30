@@ -1,0 +1,37 @@
+{
+ "brand": "lj",
+ "bank_id": "X261229-ig-lj",
+ "day": 6,
+ "series": "finding things *to automate*",
+ "design": "receipt.js",
+ "found": "Found one: *typing in receipts*",
+ "wait": "One by one, *every month*",
+ "after": "Snap a photo. *It files itself*",
+ "bg": "#FF9A4D",
+ "fg": "#1D1408",
+ "ac": "#7A1F00",
+ "cta": "What should we *automate next?*",
+ "music": "funk",
+ "say": [
+  [
+   0.1,
+   "Day six of finding things to automate."
+  ],
+  [
+   2.4,
+   "Found one: typing in receipts."
+  ],
+  [
+   4.8,
+   "One by one, every month."
+  ],
+  [
+   7.3,
+   "Snap a photo. It files itself."
+  ],
+  [
+   10.1,
+   "What should we automate next?"
+  ]
+ ]
+}

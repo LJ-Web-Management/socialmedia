@@ -1,0 +1,38 @@
+{
+ "brand": "cei",
+ "bank_id": "X261229-ig-cei",
+ "day": 6,
+ "series": "exploring *different careers*",
+ "design": "crown.js",
+ "job": "*Dental lab technician:* makes crowns for teeth",
+ "pay": "Median pay: *$49,610* a year",
+ "src": "US Bureau of Labor Statistics, May 2025",
+ "train": "High school diploma, then *training on the job*",
+ "bg": "#5B2A86",
+ "fg": "#FFFFFF",
+ "ac": "#FFD23F",
+ "cta": "Which career should we *explore next?*",
+ "music": "strings",
+ "say": [
+  [
+   0.1,
+   "Day six of exploring different careers."
+  ],
+  [
+   2.4,
+   "Dental lab technician. Makes crowns."
+  ],
+  [
+   4.95,
+   "Just under fifty thousand dollars a year."
+  ],
+  [
+   7.7,
+   "High school diploma, then training on the job."
+  ],
+  [
+   10.5,
+   "Which career should we explore next?"
+  ]
+ ]
+}

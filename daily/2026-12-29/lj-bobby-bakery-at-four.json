@@ -1,0 +1,45 @@
+{
+ "brand": "lj",
+ "bank_id": "B01",
+ "design": "bobby-bakery.js",
+ "hook": "4 a.m. *Nadia is baking*",
+ "noon": "Noon. *Still on the shelf*",
+ "look": "People search. *She’s not there*",
+ "offer": "See *your* website first",
+ "terms": [
+  "30-day demo",
+  "$499 total to keep"
+ ],
+ "head": [
+  "Fresh bread,",
+  "every morning"
+ ],
+ "btn": "Shop now",
+ "bg": "#F6F3EC",
+ "fg": "#0B1A3A",
+ "ac": "#1F5BFF",
+ "cta": "Stop losing leads. Start with a *$49 demo.*",
+ "music": "marimba",
+ "say": [
+  [
+   0.1,
+   "Four A.M. Nadia is already baking."
+  ],
+  [
+   2.7,
+   "By noon, half is still on the shelf."
+  ],
+  [
+   5,
+   "People search for a bakery. She's not there."
+  ],
+  [
+   7.6,
+   "See your own website first, for forty-nine dollars."
+  ],
+  [
+   11.95,
+   "Stop losing leads. Start with a demo."
+  ]
+ ]
+}

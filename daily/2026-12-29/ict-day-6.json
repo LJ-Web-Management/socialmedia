@@ -1,0 +1,37 @@
+{
+ "brand": "ict",
+ "bank_id": "X261229-ig-ict",
+ "day": 6,
+ "series": "finding *training gaps*",
+ "design": "spill.js",
+ "found": "Found one: *a small spill*",
+ "ask": "Who knows *what to do?*",
+ "after": "Teach *when to clean it,* when to walk away",
+ "bg": "#D9F0E3",
+ "fg": "#0E1E33",
+ "ac": "#B5410B",
+ "cta": "Which gap should we *find next?*",
+ "music": "industrial",
+ "say": [
+  [
+   0.1,
+   "Day six of finding training gaps."
+  ],
+  [
+   2.4,
+   "Found one: a small spill."
+  ],
+  [
+   4.9,
+   "Who knows what to do?"
+  ],
+  [
+   7.4,
+   "Teach when to clean it, and when to walk away."
+  ],
+  [
+   10.1,
+   "Which gap should we find next?"
+  ]
+ ]
+}
