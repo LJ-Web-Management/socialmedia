@@ -708,6 +708,24 @@
       "window": null,
       "idea": "First street map: the dot drives up to a closed road, turns at the corner and still reaches the pin.",
       "design": "daily/2026-12-29/reroute.js"
+    },
+    {
+      "id": "X261230-ig-cei-car",
+      "status": "experiment",
+      "platform": "instagram",
+      "added": "2026-12-30",
+      "window": null,
+      "kind": "carousel",
+      "idea": "Phrasebook carousel: one job-ad phrase per slide like a dictionary entry, with what it can mean and the question to ask."
+    },
+    {
+      "id": "X261230-ig-ai-skills-car",
+      "status": "experiment",
+      "platform": "instagram",
+      "added": "2026-12-30",
+      "window": null,
+      "kind": "carousel",
+      "idea": "Proofread-it carousel: real notes, then an AI summary with three planted mistakes to find, each revealed on its own slide."
     }
   ],
   "linkedin": [
