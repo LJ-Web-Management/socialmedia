@@ -1,0 +1,37 @@
+{
+ "brand": "lj",
+ "bank_id": "X261229-ig-lj-orders",
+ "design": "bakery-orders.js",
+ "hook": "4 a.m. *Nadia is baking*",
+ "ways": "Orders come by *text, call and note*",
+ "missed": "One *slips through*",
+ "after": "Automation puts them *on one list*",
+ "list": "Today’s orders",
+ "bg": "#F6F3EC",
+ "fg": "#0B1A3A",
+ "ac": "#1F5BFF",
+ "cta": "What would you *automate first?*",
+ "music": "marimba",
+ "say": [
+  [
+   0.1,
+   "Four A.M. Nadia is already baking."
+  ],
+  [
+   2.6,
+   "Orders come by text, by call, on notes."
+  ],
+  [
+   5.4,
+   "And one slips through."
+  ],
+  [
+   7.5,
+   "Automation puts every order on one list."
+  ],
+  [
+   10.5,
+   "What would you automate first?"
+  ]
+ ]
+}
