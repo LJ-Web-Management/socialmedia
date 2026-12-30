@@ -726,6 +726,15 @@
       "window": null,
       "kind": "carousel",
       "idea": "Proofread-it carousel: real notes, then an AI summary with three planted mistakes to find, each revealed on its own slide."
+    },
+    {
+      "id": "X261230-yt",
+      "status": "experiment",
+      "platform": "youtube",
+      "added": "2026-12-30",
+      "window": null,
+      "design": "haystack.js",
+      "idea": "First haystack: the straw blows away piece by piece until one needle is left, with a survey share on search time over it."
     }
   ],
   "linkedin": [

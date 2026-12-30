@@ -12,7 +12,7 @@ Score = views against the brand's own normal on that platform (1.00 = average), 
 | V04 | winner | typewriter | 9 | 7 | 1.44 | 1.48 | 1.1 |
 | V02 | winner | notes | 15 | 15 | 1.34 | 1.04 | 1.55 |
 | X261225-ig-ict | retired | ladder.js | 3 | 3 | 1.34 | 1.36 | 1.19 |
-| T01 | active | story | 37 | 21 | 1.3 | 1.37 | 1.06 |
+| T01 | active | story | 39 | 21 | 1.3 | 1.37 | 1.06 |
 | R07 | retired | kinetic / before-after / light | 4 | 4 | 1.27 | 0.91 | 1.54 |
 | R03 | retired | kinetic / myth-fact / dark | 6 | 6 | 1.24 | 1.1 | 1.27 |
 | F01 | testing | flash | 4 | 4 | 1.24 | 0.97 | 1.4 |
@@ -30,7 +30,7 @@ Score = views against the brand's own normal on that platform (1.00 = average), 
 | X261225-ig-lj-car | retired | carousel | 1 | 1 | 1.07 | 1.07 | - |
 | X261224-ig-ai-skills | retired | notes | 3 | 3 | 1.06 | 1.0 | 1.0 |
 | X261227-ig-lj-car | experiment | carousel | 1 | 1 | 1.06 | 1.06 | - |
-| F02 | testing | pile | 2 | 1 | 1.03 | 1.03 | - |
+| F02 | testing | pile | 3 | 1 | 1.03 | 1.03 | - |
 | X261225-ig-cei | retired | elevator.js | 3 | 3 | 1.01 | 1.0 | 1.11 |
 | X261219-yt | retired | stop | 1 | 1 | 1.0 | - | 1.0 |
 | X261220-yt | retired | kinetic / how-to / dark | 1 | 1 | 1.0 | - | 1.0 |
@@ -69,6 +69,7 @@ Score = views against the brand's own normal on that platform (1.00 = average), 
 | X261229-yt | experiment | daily/2026-12-29/reroute.js | 1 | 0 | - | - | - |
 | X261230-ig-cei-car | experiment | carousel | 1 | 0 | - | - | - |
 | X261230-ig-ai-skills-car | experiment | carousel | 1 | 0 | - | - | - |
+| X261230-yt | experiment | haystack.js | 1 | 0 | - | - | - |
 
 ## Linkedin formats
 
