@@ -1,0 +1,32 @@
+{
+ "brand": "ai-skills",
+ "bank_id": "X261230-yt",
+ "design": "haystack.js",
+ "hook": "Digging for *one answer?*",
+ "mid": "52% spend *less time* searching",
+ "src": "Frequent AI users. Gallup, Aug 2026",
+ "after": "Ask AI. *Then open the source.*",
+ "bg": "#CFE3F7",
+ "fg": "#0B2545",
+ "ac": "#A8321F",
+ "cta": "Learn AI *for your job*",
+ "music": "marimba",
+ "say": [
+  [
+   0.1,
+   "Digging for one answer?"
+  ],
+  [
+   1.75,
+   "Fifty-two percent of frequent A.I. users spend less time searching."
+  ],
+  [
+   6.1,
+   "Ask A.I. Then open the source."
+  ],
+  [
+   8.45,
+   "Learn A.I. for your job."
+  ]
+ ]
+}

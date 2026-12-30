@@ -1,0 +1,34 @@
+{
+ "brand": "ai-skills",
+ "bank_id": "X261230-ig-ai-skills-car",
+ "pages": [
+  {
+   "html": "ai-catch.html",
+   "slide": 1
+  },
+  {
+   "html": "ai-catch.html",
+   "slide": 2
+  },
+  {
+   "html": "ai-catch.html",
+   "slide": 3
+  },
+  {
+   "html": "ai-catch.html",
+   "slide": 4
+  },
+  {
+   "html": "ai-catch.html",
+   "slide": 5
+  },
+  {
+   "html": "ai-catch.html",
+   "slide": 6
+  },
+  {
+   "html": "ai-catch.html",
+   "slide": 7
+  }
+ ]
+}

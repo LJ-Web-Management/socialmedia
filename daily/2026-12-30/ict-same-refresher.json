@@ -1,0 +1,35 @@
+{
+ "brand": "ict",
+ "bank_id": "F02",
+ "design": "pile",
+ "hook": "Same refresher *every year?*",
+ "items": [
+  "Same slides",
+  "Same quiz",
+  "Same video"
+ ],
+ "after": "Teach *what changed*",
+ "bg": "#F6D9CF",
+ "fg": "#0E1E33",
+ "ac": "#C23B22",
+ "cta": "Find the *right program*",
+ "music": "funk",
+ "say": [
+  [
+   0.1,
+   "Same refresher, every year?"
+  ],
+  [
+   2.2,
+   "Same slides. Same quiz."
+  ],
+  [
+   4.7,
+   "Teach what changed."
+  ],
+  [
+   7.3,
+   "Find the right program."
+  ]
+ ]
+}

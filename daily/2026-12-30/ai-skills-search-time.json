@@ -1,0 +1,37 @@
+{
+ "brand": "ai-skills",
+ "bank_id": "X261221-yt",
+ "style": "countdown",
+ "speed": 1.9,
+ "trim": 0.9,
+ "tag1": "Gallup, August 2026",
+ "hook": "3 tasks that *shrink* with AI",
+ "detail": "Share of frequent AI users who now spend less time on each.",
+ "fix": "Less time *spent on*",
+ "steps": [
+  "Analyzing data: 38%",
+  "Writing and drafting: 47%",
+  "Finding information: 52%"
+ ],
+ "result": "Try a *search first*",
+ "cta": "Learn AI for your job",
+ "music": "lofi",
+ "say": [
+  [
+   0.1,
+   "Three tasks that shrink with A.I."
+  ],
+  [
+   2.5,
+   "Analyzing data. Writing. Finding information."
+  ],
+  [
+   5.9,
+   "So try a search first."
+  ],
+  [
+   8.0,
+   "Learn A.I. for your job."
+  ]
+ ]
+}
