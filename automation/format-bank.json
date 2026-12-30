@@ -1104,6 +1104,42 @@
       "idea": "First week in columns: five days drawn as boxes, one per interruption; the one that repeats every day is coloured, the rest are grey.",
       "kind": "image",
       "style": "week-columns"
+    },
+    {
+      "id": "X261229-ig-ict",
+      "status": "experiment",
+      "platform": "linkedin",
+      "added": "2026-12-29",
+      "window": null,
+      "idea": "First leaking drum: the puddle keeps growing under it until an absorbent ring closes around it.",
+      "design": "daily/2026-12-29/spill.js"
+    },
+    {
+      "id": "X261229-ig-cei",
+      "status": "experiment",
+      "platform": "linkedin",
+      "added": "2026-12-29",
+      "window": null,
+      "idea": "First tooth crown: an empty outline fills up from the bottom, then the crown drops onto the tooth it was made for.",
+      "design": "daily/2026-12-29/crown.js"
+    },
+    {
+      "id": "X261229-ig-ai-skills",
+      "status": "experiment",
+      "platform": "linkedin",
+      "added": "2026-12-29",
+      "window": null,
+      "idea": "First loose notes: a heap of coloured notes sorts into one numbered column, then the last two are moved aside.",
+      "design": "daily/2026-12-29/notes-sort.js"
+    },
+    {
+      "id": "X261229-ig-lj",
+      "status": "experiment",
+      "platform": "linkedin",
+      "added": "2026-12-29",
+      "window": null,
+      "idea": "First receipt printer: a receipt keeps printing longer, then one photo flash drops it into the right folder.",
+      "design": "daily/2026-12-29/receipt.js"
     }
   ],
   "backlog": [
