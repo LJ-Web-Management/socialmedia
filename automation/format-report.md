@@ -56,7 +56,7 @@ Score = views against the brand's own normal on that platform (1.00 = average), 
 | X261222-ig | retired | kinetic / question / winter | 1 | 1 | 0.83 | 0.83 | - |
 | S01 | retired | kinetic / problem-fix / winter | 8 | 8 | 0.8 | 0.89 | 0.78 |
 | X261224-ig-cei-car | retired | carousel | 1 | 1 | 0.79 | 0.79 | - |
-| B01 | active | bobby | 10 | 3 | 0.77 | 0.81 | 1.0 |
+| B01 | active | bobby | 11 | 3 | 0.77 | 0.81 | 1.0 |
 | S02 | retired | kinetic / how-to / newyear | 0 | 0 | - | - | - |
 | X261227-ig-ict-car | experiment | carousel | 1 | 0 | - | - | - |
 | X261227-ig-lj-car | experiment | carousel | 1 | 0 | - | - | - |
@@ -109,10 +109,10 @@ Score = views against the brand's own normal on that platform (1.00 = average), 
 | X261228-ig-ai-skills | experiment | daily/2026-12-28/tangle.js | 3 | 0 | - | - |
 | X261228-ig-lj | experiment | daily/2026-12-28/sign.js | 3 | 0 | - | - |
 | X261229-li | experiment | image / week-columns | 1 | 0 | - | - |
-| X261229-ig-ict | experiment | daily/2026-12-29/spill.js | 1 | 0 | - | - |
-| X261229-ig-cei | experiment | daily/2026-12-29/crown.js | 1 | 0 | - | - |
-| X261229-ig-ai-skills | experiment | daily/2026-12-29/notes-sort.js | 1 | 0 | - | - |
-| X261229-ig-lj | experiment | daily/2026-12-29/receipt.js | 1 | 0 | - | - |
+| X261229-ig-ict | experiment | daily/2026-12-29/spill.js | 2 | 0 | - | - |
+| X261229-ig-cei | experiment | daily/2026-12-29/crown.js | 2 | 0 | - | - |
+| X261229-ig-ai-skills | experiment | daily/2026-12-29/notes-sort.js | 2 | 0 | - | - |
+| X261229-ig-lj | experiment | daily/2026-12-29/receipt.js | 2 | 0 | - | - |
 
 ## Status changes suggested
 
