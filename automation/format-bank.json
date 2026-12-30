@@ -1140,6 +1140,15 @@
       "window": null,
       "idea": "First receipt printer: a receipt keeps printing longer, then one photo flash drops it into the right folder.",
       "design": "daily/2026-12-29/receipt.js"
+    },
+    {
+      "id": "X261229-ig-lj-orders",
+      "status": "experiment",
+      "platform": "linkedin",
+      "added": "2026-12-29",
+      "window": null,
+      "idea": "First order notes: sticky notes pile up around a loaf, one slips off the shelf, then every order lands on one list.",
+      "design": "daily/2026-12-29/bakery-orders.js"
     }
   ],
   "backlog": [

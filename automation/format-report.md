@@ -113,6 +113,7 @@ Score = views against the brand's own normal on that platform (1.00 = average), 
 | X261229-ig-cei | experiment | daily/2026-12-29/crown.js | 2 | 0 | - | - |
 | X261229-ig-ai-skills | experiment | daily/2026-12-29/notes-sort.js | 2 | 0 | - | - |
 | X261229-ig-lj | experiment | daily/2026-12-29/receipt.js | 2 | 0 | - | - |
+| X261229-ig-lj-orders | experiment | daily/2026-12-29/bakery-orders.js | 2 | 0 | - | - |
 
 ## Status changes suggested
 
