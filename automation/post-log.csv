@@ -416,3 +416,7 @@ date,brand,platform,topic,status,post_id_or_url,notes,format
 2026-12-29,lj,youtube,bobby-bakery-at-four,error: quota,,4 a.m. Nadia is baking,B01
 2026-12-29,lj,linkedin,extra-bakery-orders,posted,urn:li:ugcPost:7543884496861913088,experiment; 4 a.m. Nadia is baking; Hasan asked for automation instead of the website ad; replaces bobby-bakery-at-four,X261229-ig-lj-orders
 2026-12-29,lj,instagram,extra-bakery-orders,posted,18086534693556545,experiment; 4 a.m. Nadia is baking; Hasan asked for automation instead of the website ad; replaces bobby-bakery-at-four,X261229-ig-lj-orders
+2026-12-30,ict,linkedin,annual-refresher-same-slides,posted,urn:li:share:7544096831811584000,experiment; A one-hour refresher that isn't last year's slides,X261230-li
+2026-12-30,ai-skills,linkedin,searching-for-information,posted,urn:li:share:7544096843153006592,Half of frequent AI users now spend less time searching for information,I01
+2026-12-30,lj,linkedin,won-job-never-scheduled,posted,urn:li:ugcPost:7544096899151196160,Quote approved. Nobody booked the job.,T01
+2026-12-30,cei,linkedin,back-to-work-after-years,posted,urn:li:ugcPost:7544096939311689728,Back to work. What's changed?,T01

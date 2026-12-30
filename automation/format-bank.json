@@ -1149,6 +1149,16 @@
       "window": null,
       "idea": "First order notes: sticky notes pile up around a loaf, one slips off the shelf, then every order lands on one list.",
       "design": "daily/2026-12-29/bakery-orders.js"
+    },
+    {
+      "id": "X261230-li",
+      "status": "experiment",
+      "platform": "linkedin",
+      "added": "2026-12-30",
+      "window": null,
+      "kind": "image",
+      "style": "dial",
+      "idea": "First hour dial: a 60-minute ring cut into four slices, each saying what to spend that part of a session on."
     }
   ],
   "backlog": [
