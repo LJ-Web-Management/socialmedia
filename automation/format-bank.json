@@ -1186,6 +1186,42 @@
       "kind": "image",
       "style": "dial",
       "idea": "First hour dial: a 60-minute ring cut into four slices, each saying what to spend that part of a session on."
+    },
+    {
+      "id": "X261230-ig-ict",
+      "status": "experiment",
+      "platform": "linkedin",
+      "added": "2026-12-30",
+      "window": null,
+      "idea": "First earplugs on a face: a worker faces us with foam plugs sticking out, then they roll thin, slide in and swell to fit.",
+      "design": "daily/2026-12-30/earplug.js"
+    },
+    {
+      "id": "X261230-ig-cei",
+      "status": "experiment",
+      "platform": "linkedin",
+      "added": "2026-12-30",
+      "window": null,
+      "idea": "First glass of water: murky water clears from the top down, then the glass is drunk down while three answers about the job appear.",
+      "design": "daily/2026-12-30/glass.js"
+    },
+    {
+      "id": "X261230-ig-ai-skills",
+      "status": "experiment",
+      "platform": "linkedin",
+      "added": "2026-12-30",
+      "window": null,
+      "idea": "First chart that changes shape: a pie of near-equal slices comes apart into sorted bars, then every bar gets a tick.",
+      "design": "daily/2026-12-30/pie-bars.js"
+    },
+    {
+      "id": "X261230-ig-lj",
+      "status": "experiment",
+      "platform": "linkedin",
+      "added": "2026-12-30",
+      "window": null,
+      "idea": "First time card: an empty card waits in a punch clock, then each day stamps itself and the total appears.",
+      "design": "daily/2026-12-30/timecard.js"
     }
   ],
   "backlog": [

@@ -56,7 +56,7 @@ Score = views against the brand's own normal on that platform (1.00 = average), 
 | R05 | retired | kinetic / how-to / light | 4 | 4 | 0.88 | 0.89 | 0.93 |
 | X261219-ig | retired | showcase | 1 | 1 | 0.87 | 0.87 | - |
 | F05 | active | swap | 5 | 5 | 0.85 | 0.77 | 1.06 |
-| B01 | active | bobby | 11 | 6 | 0.85 | 0.89 | 1.0 |
+| B01 | active | bobby | 12 | 6 | 0.85 | 0.89 | 1.0 |
 | X261222-ig | retired | kinetic / question / winter | 1 | 1 | 0.83 | 0.83 | - |
 | S01 | retired | kinetic / problem-fix / winter | 8 | 8 | 0.8 | 0.89 | 0.78 |
 | X261224-ig-cei-car | retired | carousel | 1 | 1 | 0.79 | 0.79 | - |
@@ -118,6 +118,10 @@ Score = views against the brand's own normal on that platform (1.00 = average), 
 | X261229-ig-lj | experiment | daily/2026-12-29/receipt.js | 2 | 0 | - | - |
 | X261229-ig-lj-orders | experiment | daily/2026-12-29/bakery-orders.js | 2 | 0 | - | - |
 | X261230-li | experiment | image / dial | 1 | 0 | - | - |
+| X261230-ig-ict | experiment | daily/2026-12-30/earplug.js | 1 | 0 | - | - |
+| X261230-ig-cei | experiment | daily/2026-12-30/glass.js | 1 | 0 | - | - |
+| X261230-ig-ai-skills | experiment | daily/2026-12-30/pie-bars.js | 1 | 0 | - | - |
+| X261230-ig-lj | experiment | daily/2026-12-30/timecard.js | 1 | 0 | - | - |
 
 ## Status changes suggested
 
