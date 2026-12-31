@@ -1,0 +1,37 @@
+{
+ "brand": "lj",
+ "bank_id": "X261230-ig-lj",
+ "day": 7,
+ "series": "finding things *to automate*",
+ "design": "timecard.js",
+ "found": "Found one: *chasing timesheets*",
+ "wait": "Friday again. *Who forgot theirs?*",
+ "after": "Clock in by phone. *Hours add themselves up*",
+ "bg": "#B0182B",
+ "fg": "#FFFFFF",
+ "ac": "#FFD98A",
+ "cta": "What should we *automate next?*",
+ "music": "industrial",
+ "say": [
+  [
+   0.1,
+   "Day seven of finding things to automate."
+  ],
+  [
+   2.4,
+   "Found one: chasing timesheets."
+  ],
+  [
+   4.85,
+   "Friday again. Who forgot theirs?"
+  ],
+  [
+   7.4,
+   "Clock in by phone. The hours add themselves up."
+  ],
+  [
+   10.6,
+   "What should we automate next?"
+  ]
+ ]
+}

@@ -1,0 +1,42 @@
+{
+ "brand": "lj",
+ "bank_id": "B01",
+ "design": "bobby-groomer.js",
+ "hook": "5 seconds. What does *this business* do?",
+ "reveal": "Theo grooms dogs. *His site never says*",
+ "offer": "See *your* website first",
+ "deal": "Start with a demo",
+ "terms": [
+  "30-day demo",
+  "$499 total to keep"
+ ],
+ "vague": [
+  "Welcome to",
+  "our website"
+ ],
+ "head": "We groom dogs",
+ "btn": "Book a groom",
+ "bg": "#C9F0E4",
+ "fg": "#123A36",
+ "ac": "#C2185B",
+ "cta": "Stop losing leads. Start with a *$49 demo.*",
+ "music": "lofi",
+ "say": [
+  [
+   0.1,
+   "You have five seconds. What does this business do?"
+  ],
+  [
+   4.3,
+   "Theo grooms dogs. His website never says so."
+  ],
+  [
+   7.1,
+   "See your own website first, for forty-nine dollars."
+  ],
+  [
+   11.75,
+   "Stop losing leads. Start with a demo."
+  ]
+ ]
+}

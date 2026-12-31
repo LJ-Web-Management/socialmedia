@@ -1,0 +1,45 @@
+{
+ "brand": "ict",
+ "bank_id": "X261230-ig-ict",
+ "day": 7,
+ "series": "finding *training gaps*",
+ "design": "earplug.js",
+ "found": "Found one: *foam earplugs*",
+ "ask": "Sticking out? *It isn’t sealed*",
+ "after": "Teach *roll, pull, hold*",
+ "bg": "#123B5D",
+ "fg": "#FFFFFF",
+ "ac": "#FFB454",
+ "cta": "Which gap should we *find next?*",
+ "music": "synthwave",
+ "say": [
+  [
+   0.1,
+   "Day seven of finding training gaps."
+  ],
+  [
+   2.4,
+   "Found one: foam earplugs."
+  ],
+  [
+   4.9,
+   "Sticking out? Then it isn't sealed."
+  ],
+  [
+   7.4,
+   "Teach people to roll it, pull the ear, and hold."
+  ],
+  [
+   10.3,
+   "Which gap should we find next?"
+  ]
+ ],
+ "look": {
+  "skin": "#8D5A3B",
+  "hair": "#22181A",
+  "cut": "short",
+  "shirt": "#E9EEF3",
+  "over": "vest",
+  "overColor": "#D7E021"
+ }
+}

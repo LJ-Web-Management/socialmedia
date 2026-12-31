@@ -1,0 +1,37 @@
+{
+ "brand": "ai-skills",
+ "bank_id": "X261230-ig-ai-skills",
+ "day": 7,
+ "series": "handing work *to AI*",
+ "design": "pie-bars.js",
+ "found": "Today: *picking a chart*",
+ "ask": "Ask AI: “Which chart shows this *best,* and why?”",
+ "after": "Then check *every number*",
+ "bg": "#EFE8FF",
+ "fg": "#1C1140",
+ "ac": "#5B2BE0",
+ "cta": "What should AI *try next?*",
+ "music": "strings",
+ "say": [
+  [
+   0.1,
+   "Day seven of handing work to A.I."
+  ],
+  [
+   2.4,
+   "Today: picking a chart."
+  ],
+  [
+   4.8,
+   "Ask it: which chart shows this best, and why?"
+  ],
+  [
+   8.6,
+   "Then check every number yourself."
+  ],
+  [
+   10.9,
+   "What should A.I. try next?"
+  ]
+ ]
+}

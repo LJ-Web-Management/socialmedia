@@ -1,0 +1,38 @@
+{
+ "brand": "cei",
+ "bank_id": "X261230-ig-cei",
+ "day": 7,
+ "series": "exploring *different careers*",
+ "design": "glass.js",
+ "job": "*Water treatment operator:* makes water safe to drink",
+ "pay": "Median pay: *$60,020* a year",
+ "src": "US Bureau of Labor Statistics, May 2025",
+ "train": "High school diploma, and usually *a state license*",
+ "bg": "#FFE08A",
+ "fg": "#0F2A52",
+ "ac": "#0A5FA8",
+ "cta": "Which career should we *explore next?*",
+ "music": "marimba",
+ "say": [
+  [
+   0.1,
+   "Day seven of exploring different careers."
+  ],
+  [
+   2.4,
+   "Water treatment operator."
+  ],
+  [
+   4.95,
+   "About sixty thousand dollars a year."
+  ],
+  [
+   7.95,
+   "High school diploma, and usually a state license."
+  ],
+  [
+   10.8,
+   "Which career should we explore next?"
+  ]
+ ]
+}
