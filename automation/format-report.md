@@ -118,10 +118,10 @@ Score = views against the brand's own normal on that platform (1.00 = average), 
 | X261229-ig-lj | experiment | daily/2026-12-29/receipt.js | 2 | 0 | - | - |
 | X261229-ig-lj-orders | experiment | daily/2026-12-29/bakery-orders.js | 2 | 0 | - | - |
 | X261230-li | experiment | image / dial | 1 | 0 | - | - |
-| X261230-ig-ict | experiment | daily/2026-12-30/earplug.js | 2 | 0 | - | - |
-| X261230-ig-cei | experiment | daily/2026-12-30/glass.js | 2 | 0 | - | - |
+| X261230-ig-ict | experiment | daily/2026-12-30/earplug.js | 3 | 0 | - | - |
+| X261230-ig-cei | experiment | daily/2026-12-30/glass.js | 3 | 0 | - | - |
 | X261230-ig-ai-skills | experiment | daily/2026-12-30/pie-bars.js | 2 | 0 | - | - |
-| X261230-ig-lj | experiment | daily/2026-12-30/timecard.js | 2 | 0 | - | - |
+| X261230-ig-lj | experiment | daily/2026-12-30/timecard.js | 3 | 0 | - | - |
 
 ## Status changes suggested
 
