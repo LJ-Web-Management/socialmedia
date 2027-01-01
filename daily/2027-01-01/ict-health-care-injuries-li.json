@@ -1,0 +1,26 @@
+{
+ "brand": "ict",
+ "kind": "bars",
+ "title": "Health care reported 231,300 more injuries than manufacturing",
+ "subtitle": "Nonfatal workplace injuries and illnesses reported by private employers, 2025 (selected industries)",
+ "highlight": "Health care and social assistance",
+ "rows": [
+  {
+   "label": "Health care and social assistance",
+   "value": 535500
+  },
+  {
+   "label": "Retail trade",
+   "value": 319600
+  },
+  {
+   "label": "Manufacturing",
+   "value": 304200
+  },
+  {
+   "label": "Warehousing and storage",
+   "value": 72800
+  }
+ ],
+ "source": "US Bureau of Labor Statistics, Employer-Reported Workplace Injuries and Illnesses 2025, Nov 2026"
+}

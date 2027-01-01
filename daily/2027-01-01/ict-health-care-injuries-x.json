@@ -1,0 +1,37 @@
+{
+ "brand": "ict",
+ "bank_id": "X270101-yt",
+ "design": "scale.js",
+ "hook": "More injuries than *factories:*",
+ "mid": "Health care",
+ "num": "*535,500* vs 304,200",
+ "src": "Reported cases, private employers, 2025. BLS",
+ "after": "Lifting people is *a hazard too*",
+ "bg": "#D8EFE9",
+ "fg": "#0E1E33",
+ "ac": "#B3261E",
+ "cta": "Find the *right program*",
+ "music": "strings",
+ "say": [
+  [
+   0.1,
+   "Which job reports more injuries than factories?"
+  ],
+  [
+   2.9,
+   "Health care."
+  ],
+  [
+   4.3,
+   "Over half a million, in one year."
+  ],
+  [
+   6.7,
+   "Lifting people is a hazard too."
+  ],
+  [
+   9.2,
+   "Find the right program."
+  ]
+ ]
+}

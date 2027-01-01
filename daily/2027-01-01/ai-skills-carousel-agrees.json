@@ -1,0 +1,38 @@
+{
+ "brand": "ai-skills",
+ "bank_id": "X270101-ig-ai-skills-car",
+ "pages": [
+  {
+   "html": "ai-agrees.html",
+   "slide": 1
+  },
+  {
+   "html": "ai-agrees.html",
+   "slide": 2
+  },
+  {
+   "html": "ai-agrees.html",
+   "slide": 3
+  },
+  {
+   "html": "ai-agrees.html",
+   "slide": 4
+  },
+  {
+   "html": "ai-agrees.html",
+   "slide": 5
+  },
+  {
+   "html": "ai-agrees.html",
+   "slide": 6
+  },
+  {
+   "html": "ai-agrees.html",
+   "slide": 7
+  },
+  {
+   "html": "ai-agrees.html",
+   "slide": 8
+  }
+ ]
+}

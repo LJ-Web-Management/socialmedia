@@ -1,0 +1,34 @@
+{
+ "brand": "cei",
+ "bank_id": "X270101-ig-cei-car",
+ "pages": [
+  {
+   "html": "cei-passion.html",
+   "slide": 1
+  },
+  {
+   "html": "cei-passion.html",
+   "slide": 2
+  },
+  {
+   "html": "cei-passion.html",
+   "slide": 3
+  },
+  {
+   "html": "cei-passion.html",
+   "slide": 4
+  },
+  {
+   "html": "cei-passion.html",
+   "slide": 5
+  },
+  {
+   "html": "cei-passion.html",
+   "slide": 6
+  },
+  {
+   "html": "cei-passion.html",
+   "slide": 7
+  }
+ ]
+}

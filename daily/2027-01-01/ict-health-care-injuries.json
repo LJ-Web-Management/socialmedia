@@ -1,0 +1,28 @@
+{
+ "brand": "ict",
+ "bank_id": "F03",
+ "design": "search",
+ "query": "health care reports more injuries than factories",
+ "from": 0.62,
+ "answer": "True. *535,500* cases",
+ "src": "2025, BLS",
+ "bg": "#FFFFFF",
+ "fg": "#0E1E33",
+ "ac": "#B3261E",
+ "cta": "Train for *your* hazards",
+ "music": "lofi",
+ "say": [
+  [
+   0.1,
+   "Health care reports more injuries than factories."
+  ],
+  [
+   3.3,
+   "It's true. Is your training only for hard hats?"
+  ],
+  [
+   6.8,
+   "Train for your hazards."
+  ]
+ ]
+}

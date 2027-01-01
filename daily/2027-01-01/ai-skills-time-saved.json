@@ -1,0 +1,28 @@
+{
+ "brand": "ai-skills",
+ "bank_id": "F05",
+ "design": "swap",
+ "lead": "Most AI users save",
+ "wrong": "8 hours",
+ "right": "2 hours, *tops*",
+ "src": "a week. Census Bureau, 2026",
+ "bg": "#FFF1DC",
+ "fg": "#0B2545",
+ "ac": "#0B6B6E",
+ "cta": "Learn AI *for your job*",
+ "music": "funk",
+ "say": [
+  [
+   0.1,
+   "Most A.I. users save eight hours?"
+  ],
+  [
+   2.7,
+   "No. Two hours a week, tops."
+  ],
+  [
+   6.0,
+   "Learn A.I. for your job."
+  ]
+ ]
+}
