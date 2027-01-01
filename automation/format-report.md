@@ -17,7 +17,7 @@ Score = views against the brand's own normal on that platform (1.00 = average), 
 | F01 | testing | flash | 4 | 4 | 1.25 | 0.97 | 1.41 |
 | X261229-yt | experiment | daily/2026-12-29/reroute.js | 1 | 1 | 1.25 | - | 1.25 |
 | R03 | retired | kinetic / myth-fact / dark | 6 | 6 | 1.24 | 1.1 | 1.27 |
-| T01 | active | story | 43 | 33 | 1.24 | 1.39 | 1.03 |
+| T01 | active | story | 45 | 33 | 1.24 | 1.39 | 1.03 |
 | F04 | testing | switch | 4 | 4 | 1.22 | 1.24 | 1.02 |
 | V03 | active | calm | 18 | 18 | 1.21 | 1.14 | 1.22 |
 | X261224-yt | retired | sign.js | 1 | 1 | 1.18 | - | 1.18 |
@@ -44,7 +44,7 @@ Score = views against the brand's own normal on that platform (1.00 = average), 
 | X261227-yt | experiment | service-tag.js | 1 | 1 | 1.0 | - | 1.0 |
 | R08 | retired | kinetic / myth-fact / bold | 4 | 4 | 0.99 | 0.93 | 1.07 |
 | X261221-ig | retired | carousel / kinetic / problem-fix / dark | 1 | 1 | 0.98 | 0.98 | - |
-| F05 | active | swap | 6 | 5 | 0.98 | 0.93 | 1.06 |
+| F05 | active | swap | 7 | 5 | 0.98 | 0.93 | 1.06 |
 | X261224-ig-lj | retired | phone | 3 | 3 | 0.97 | 0.87 | 1.0 |
 | X261227-ig-ict-car | experiment | carousel | 1 | 1 | 0.97 | 0.97 | - |
 | X261224-ig-ai-skills-car | retired | carousel | 1 | 1 | 0.96 | 0.96 | - |
@@ -72,6 +72,7 @@ Score = views against the brand's own normal on that platform (1.00 = average), 
 | X261230-yt | experiment | haystack.js | 1 | 0 | - | - | - |
 | X270101-ig-cei-car | experiment | carousel | 1 | 0 | - | - | - |
 | X270101-ig-ai-skills-car | experiment | carousel | 1 | 0 | - | - | - |
+| X270101-yt | experiment | scale | 1 | 0 | - | - | - |
 
 ## Linkedin formats
 

@@ -753,6 +753,15 @@
       "window": null,
       "idea": "First side-by-side demo: one plan asked two ways gets opposite answers, then three prompts that fix it.",
       "kind": "carousel"
+    },
+    {
+      "id": "X270101-yt",
+      "status": "experiment",
+      "platform": "youtube",
+      "added": "2027-01-01",
+      "window": null,
+      "idea": "First balance scale: a hard hat sits on one pan until a stethoscope lands on the other and the beam tips its way.",
+      "design": "scale"
     }
   ],
   "linkedin": [
