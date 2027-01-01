@@ -735,6 +735,24 @@
       "window": null,
       "design": "haystack.js",
       "idea": "First haystack: the straw blows away piece by piece until one needle is left, with a survey share on search time over it."
+    },
+    {
+      "id": "X270101-ig-cei-car",
+      "status": "experiment",
+      "platform": "instagram",
+      "added": "2027-01-01",
+      "window": null,
+      "idea": "First contrarian argument: attacks a piece of advice everyone repeats, says why it fails, then swaps in a better question.",
+      "kind": "carousel"
+    },
+    {
+      "id": "X270101-ig-ai-skills-car",
+      "status": "experiment",
+      "platform": "instagram",
+      "added": "2027-01-01",
+      "window": null,
+      "idea": "First side-by-side demo: one plan asked two ways gets opposite answers, then three prompts that fix it.",
+      "kind": "carousel"
     }
   ],
   "linkedin": [
