@@ -1222,6 +1222,16 @@
       "window": null,
       "idea": "First time card: an empty card waits in a punch clock, then each day stamps itself and the total appears.",
       "design": "daily/2026-12-30/timecard.js"
+    },
+    {
+      "id": "X270101-li",
+      "status": "experiment",
+      "platform": "linkedin",
+      "added": "2027-01-01",
+      "window": null,
+      "idea": "First worked sum: a school-style subtraction takes the hidden steps off a claimed saving until the real number is left.",
+      "kind": "image",
+      "style": "worked-sum"
     }
   ],
   "backlog": [
