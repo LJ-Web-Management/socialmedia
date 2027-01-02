@@ -1,0 +1,52 @@
+{
+ "brand": "lj",
+ "bank_id": "B01",
+ "design": "bobby-florist.js",
+ "hook": "This is Marcus. *Nine years a florist*",
+ "trouble": "People find his site. *No order button*",
+ "leave": "So *they leave*",
+ "offer": "See *your own* site live for 30 days",
+ "deal": "Start with a demo",
+ "terms": [
+  "$499 total to keep",
+  "Hosting is extra"
+ ],
+ "shop": "Our roses",
+ "btn": "Order now",
+ "look": {
+  "skin": "#7A4A2E",
+  "hair": "#1E1715",
+  "cut": "short",
+  "beard": "#1E1715",
+  "shirt": "#F3E9D8",
+  "over": "apron",
+  "overColor": "#C2185B"
+ },
+ "bg": "#1F5B45",
+ "fg": "#FFFFFF",
+ "ac": "#FFC1D3",
+ "cta": "Stop losing leads. Start with a *$49 demo.*",
+ "music": "marimba",
+ "say": [
+  [
+   0.1,
+   "This is Marcus. Nine years a florist."
+  ],
+  [
+   2.85,
+   "People find his website. But there's no order button."
+  ],
+  [
+   5.95,
+   "So they leave."
+  ],
+  [
+   7.15,
+   "See your own site live for thirty days, for forty-nine dollars."
+  ],
+  [
+   11.55,
+   "Stop losing leads. Start with a demo."
+  ]
+ ]
+}

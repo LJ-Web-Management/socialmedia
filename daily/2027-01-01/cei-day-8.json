@@ -1,0 +1,38 @@
+{
+ "brand": "cei",
+ "bank_id": "X270101-ig-cei",
+ "day": 8,
+ "series": "exploring *different careers*",
+ "design": "contour-map.js",
+ "job": "*Cartographer:* makes and updates maps",
+ "pay": "Median pay: *$81,390* a year",
+ "src": "US Bureau of Labor Statistics, May 2025",
+ "train": "Usually a bachelor’s degree. *Sometimes a license*",
+ "bg": "#FBD3C0",
+ "fg": "#0F2A52",
+ "ac": "#A8320F",
+ "cta": "Which career should we *explore next?*",
+ "music": "strings",
+ "say": [
+  [
+   0.1,
+   "Day eight of exploring different careers."
+  ],
+  [
+   2.4,
+   "Cartographer. They make and update maps."
+  ],
+  [
+   5.05,
+   "About eighty-one thousand dollars a year."
+  ],
+  [
+   8.15,
+   "Usually a bachelor's degree, and sometimes a license."
+  ],
+  [
+   11,
+   "Which career should we explore next?"
+  ]
+ ]
+}

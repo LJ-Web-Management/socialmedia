@@ -1,0 +1,56 @@
+{
+ "brand": "ai-skills",
+ "bank_id": "X270101-ig-ai-skills",
+ "day": 8,
+ "series": "handing work *to AI*",
+ "design": "flap-dates.js",
+ "found": "Today: *messy dates*",
+ "ask": "Ask AI: “Use one format. *List unclear dates.*”",
+ "after": "March 4 or April 3? *You decide*",
+ "rows": [
+  [
+   "7.MAY.26",
+   "07 MAY 26"
+  ],
+  [
+   "MAY 12 26",
+   "12 MAY 26"
+  ],
+  [
+   "20260519",
+   "19 MAY 26"
+  ],
+  [
+   "3/4/26",
+   "04 MAR 26",
+   "03 APR 26"
+  ]
+ ],
+ "bg": "#111216",
+ "fg": "#FFFFFF",
+ "ac": "#FFC21A",
+ "cta": "What should AI *try next?*",
+ "music": "synthwave",
+ "say": [
+  [
+   0.1,
+   "Day eight of handing work to A.I."
+  ],
+  [
+   2.4,
+   "Today: messy dates."
+  ],
+  [
+   4.9,
+   "Ask it: use one format, and list any dates that are unclear."
+  ],
+  [
+   8.6,
+   "March fourth, or April third? You decide."
+  ],
+  [
+   11.8,
+   "What should A.I. try next?"
+  ]
+ ]
+}

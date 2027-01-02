@@ -1,0 +1,41 @@
+{
+ "brand": "lj",
+ "bank_id": "X270101-ig-lj",
+ "day": 8,
+ "series": "finding things *to automate*",
+ "design": "pegboard.js",
+ "found": "Found one: *tracking shared tools*",
+ "ask": "Who took *the drill?*",
+ "after": "Scan it out. *The list updates itself*",
+ "tag": [
+  "Sam",
+  "Van 2"
+ ],
+ "bg": "#BFE3F5",
+ "fg": "#081426",
+ "ac": "#B93A0B",
+ "cta": "What should we *automate next?*",
+ "music": "funk",
+ "say": [
+  [
+   0.1,
+   "Day eight of finding things to automate."
+  ],
+  [
+   2.4,
+   "Found one: tracking shared tools."
+  ],
+  [
+   4.9,
+   "Who took the drill? Nobody knows."
+  ],
+  [
+   7.4,
+   "Scan it out, and the list updates itself."
+  ],
+  [
+   10.4,
+   "What should we automate next?"
+  ]
+ ]
+}
