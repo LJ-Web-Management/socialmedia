@@ -1259,6 +1259,42 @@
       "idea": "First worked sum: a school-style subtraction takes the hidden steps off a claimed saving until the real number is left.",
       "kind": "image",
       "style": "worked-sum"
+    },
+    {
+      "id": "X270101-ig-ict",
+      "status": "experiment",
+      "platform": "linkedin",
+      "added": "2027-01-01",
+      "window": null,
+      "idea": "First chain of power strips: two more plug into the first, it glows hot, then one strip is left in the wall.",
+      "design": "daily/2027-01-01/power-chain.js"
+    },
+    {
+      "id": "X270101-ig-cei",
+      "status": "experiment",
+      "platform": "linkedin",
+      "added": "2027-01-01",
+      "window": null,
+      "idea": "First map that draws itself: contours, river, road and pin appear while three answers about the job show.",
+      "design": "daily/2027-01-01/contour-map.js"
+    },
+    {
+      "id": "X270101-ig-ai-skills",
+      "status": "experiment",
+      "platform": "linkedin",
+      "added": "2027-01-01",
+      "window": null,
+      "idea": "First split-flap board: dates typed four ways turn until they match, and the unclear one flips between two readings.",
+      "design": "daily/2027-01-01/flap-dates.js"
+    },
+    {
+      "id": "X270101-ig-lj",
+      "status": "experiment",
+      "platform": "linkedin",
+      "added": "2027-01-01",
+      "window": null,
+      "idea": "First tool wall: the drill leaves only its painted outline, then a tag drops in saying who has it.",
+      "design": "daily/2027-01-01/pegboard.js"
     }
   ],
   "backlog": [
