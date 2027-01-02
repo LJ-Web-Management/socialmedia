@@ -56,7 +56,7 @@ Score = views against the brand's own normal on that platform (1.00 = average), 
 | X261223-ig-ict | retired | clipboard | 1 | 1 | 0.92 | 0.92 | - |
 | X261223-ig-ai-skills | retired | thermometer | 1 | 1 | 0.92 | 0.92 | - |
 | X261226-ig-ai-skills-car | experiment | carousel | 1 | 1 | 0.92 | 0.92 | - |
-| B01 | active | bobby | 14 | 11 | 0.92 | 1.03 | 1.0 |
+| B01 | active | bobby | 15 | 11 | 0.92 | 1.03 | 1.0 |
 | X261226-ig-cei-car | experiment | carousel | 1 | 1 | 0.9 | 0.9 | - |
 | R04 | retired | kinetic / signs / light | 5 | 5 | 0.88 | 0.84 | 0.97 |
 | R05 | retired | kinetic / how-to / light | 4 | 4 | 0.88 | 0.89 | 0.93 |
@@ -126,10 +126,10 @@ Score = views against the brand's own normal on that platform (1.00 = average), 
 | X261230-ig-ai-skills | experiment | daily/2026-12-30/pie-bars.js | 2 | 0 | - | - |
 | X261230-ig-lj | experiment | daily/2026-12-30/timecard.js | 3 | 0 | - | - |
 | X270101-li | experiment | image / worked-sum | 1 | 0 | - | - |
-| X270101-ig-ict | experiment | daily/2027-01-01/power-chain.js | 1 | 0 | - | - |
-| X270101-ig-cei | experiment | daily/2027-01-01/contour-map.js | 1 | 0 | - | - |
-| X270101-ig-ai-skills | experiment | daily/2027-01-01/flap-dates.js | 1 | 0 | - | - |
-| X270101-ig-lj | experiment | daily/2027-01-01/pegboard.js | 1 | 0 | - | - |
+| X270101-ig-ict | experiment | daily/2027-01-01/power-chain.js | 2 | 0 | - | - |
+| X270101-ig-cei | experiment | daily/2027-01-01/contour-map.js | 2 | 0 | - | - |
+| X270101-ig-ai-skills | experiment | daily/2027-01-01/flap-dates.js | 2 | 0 | - | - |
+| X270101-ig-lj | experiment | daily/2027-01-01/pegboard.js | 2 | 0 | - | - |
 
 ## Status changes suggested
 
